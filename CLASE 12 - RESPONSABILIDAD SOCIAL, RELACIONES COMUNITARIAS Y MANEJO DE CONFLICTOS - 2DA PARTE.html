@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y apertura de la sesión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación inicial del curso y del profesor a los asistentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se saluda a los participantes y se identifica al moderador o presentador encargado de dar inicio a la sesión del diplomado.</div>
+                  <div class="content-text">El profesor Juan toma la palabra para iniciar la exposición y abrir las láminas correspondientes a la clase.</div>
+                  <div class="content-text">Se verifica la calidad del sonido y la visibilidad de la presentación con la participación de los alumnos conectados.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=747" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Tema central de la clase: conflicto sociambiental y su relación con actividades productivas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La clase se enfoca en responsabilidad social, relaciones comunitarias y gestión de conflictos, iniciando con conflicto sociambiental como eje principal.</div>
+                  <div class="content-text">Se indica que la Defensoría del Pueblo clasifica conflictos y que la mayoría (cerca del 90%) son socioambientales relacionados con uso de recursos y percepciones de incumplimiento.</div>
+                  <div class="content-text">Se señala que la minería es el sector con mayor fiscalización y reclamos a nivel nacional, por su impacto sobre recursos y comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=927" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Metodología y estructura de la sesión: definiciones, causas y casos prácticos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se plantea abordar la identificación de conflictividad, presentar casos y estadísticas institucionales relacionadas con conflictos socioambientales.</div>
+                  <div class="content-text">Se anuncia que se revisarán definiciones, causas estructurales, institucionales y culturales, y se verán ejemplos para comprender dinámicas de conflicto.</div>
+                  <div class="content-text">Se indica que también se cubrirán procesos de gestión, mesas de trabajo y roles de actores estatales y privados en la prevención y manejo de conflictos.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1013" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:53)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Definición y naturaleza del conflicto socioambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Concepto de conflicto como parte del relacionamiento social y sus características</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El conflicto se define como parte natural del relacionamiento entre personas con objetivos mutuamente incompatibles y acciones entre sí.</div>
+                  <div class="content-text">Se enfatiza que el problema frecuentemente recibe más atención que la búsqueda de soluciones, lo que mantiene conflictos latentes.</div>
+                  <div class="content-text">Se identifica la necesidad frecuente de un tercero (estado u organismo mediador) para facilitar diálogo y negociación entre las partes.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1074" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Conflicto por uso, control y acceso a recursos naturales y ejemplos de cuencas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El conflicto se asocia a disputas por uso, control, acceso y manejo de recursos naturales, con ejemplos en cabeceras de cuenca por temor a impactos en calidad del agua.</div>
+                  <div class="content-text">Se expone la importancia de un diálogo desde la llegada de la empresa para explicar posiciones empresariales y beneficios de inversión a la zona.</div>
+                  <div class="content-text">Se reconoce la validez de las preocupaciones comunitarias, que requieren manejo responsable y comunicación técnica por parte de la empresa.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1188" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:19:48)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Causas del conflicto: estructurales, institucionales y culturales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Causas estructurales: pobreza, desigualdad, exclusión y presencia de proyectos en zonas con poblaciones escasas y condiciones adversas.</div>
+                  <div class="content-text">Causas institucionales: desempeño estatal insuficiente, ausencia del Estado y atribución de responsabilidades a la empresa privada sin retribución adecuada.</div>
+                  <div class="content-text">Causas culturales: racismo, discriminación y diferencias en visiones de desarrollo que generan brechas y malestar hacia actores externos, incluidos ejemplos de barreras lingüísticas.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1252" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Tipos de afectaciones y fuentes de conflicto ambientales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Conflictos vinculados al agua: calidad, caudal y gestión hídrica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los conflictos por agua comprenden calidad y reducción de caudales, así como incremento de caudales en canales que afectan cultivos por desbordes.</div>
+                  <div class="content-text">Se destaca la importancia de un plan de gestión de aguas desde el inicio de operaciones para evitar rebasamientos y daños agrícolas.</div>
+                  <div class="content-text">Se resalta la necesidad de monitoreos participativos para transparentar la información sobre calidad y manejo del recurso hídrico.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1527" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:25:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Conflictos por afectaciones al suelo, relaves e invasiones de concesiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El suelo puede verse afectado por salidas de líquidos con metales presentes en geología local o por aportes derivados de la actividad extractiva, generando disputas sobre origen y causales.</div>
+                  <div class="content-text">Invasiones a áreas concesionadas por mineros informales son fuente común de conflicto entre formalidad e informalidad.</div>
+                  <div class="content-text">Se menciona la importancia de monitoreos y clarificación técnica para dirimir si las afectaciones se deben a la operación minera o a condiciones geológicas naturales.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1599" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:26:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Conflictos por afectaciones a flora y fauna y ejemplo de cambios en uso de relaves</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La operación minera desplaza especies y modifica hábitats, lo que puede generar conflicto pero también oportunidades de recuperación o nuevos usos, como refugios para aves migratorias.</div>
+                  <div class="content-text">Se cita el caso histórico de relaves que generaron conflicto pero que con el tiempo se convirtieron en áreas de descanso para aves, mostrando transformaciones de impacto ambiental.</div>
+                  <div class="content-text">Se enfatiza la necesidad de estudios técnicos sobre biodiversidad y mitigación para orientar diálogos con comunidades y autoridades.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1679" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:59)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Posiciones, intereses y cumplimiento en procesos de diálogo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Identificación de posturas y exigencias de las partes en conflicto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las posturas incluyen demandas concretas como paralizar actividades, basadas en incumplimientos o resultados de monitoreos ambientales que exceden límites permisibles.</div>
+                  <div class="content-text">También pueden derivar de tensiones entre minería formal e informal, o de percepciones sobre distribución de beneficios y compromisos incumplidos.</div>
+                  <div class="content-text">Se subraya que cada parte suele plantear una postura antagónica que el diálogo busca transformar en coincidencias y acuerdos.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1758" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:29:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Diferenciación entre intereses y necesidades y su influencia en la negociación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es esencial identificar si la agenda de la contraparte expresa necesidades (con aval comunitario) o intereses personales de dirigentes que podrían carecer de respaldo popular.</div>
+                  <div class="content-text">Comprender la razón profunda de demandas como "no contaminar el agua" permite diseñar respuestas más ajustadas y duraderas.</div>
+                  <div class="content-text">Se recomienda investigar antecedentes de incumplimientos de actores externos para evitar rechazos a futuros proyectos por desconfianza acumulada.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1832" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Importancia del cumplimiento de compromisos y mecanismos de control</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplos de empresas que incumplen contratos o dejan deudas (subcontratistas no pagados), lo que genera resentimiento y dificulta la llegada de nuevas inversiones.</div>
+                  <div class="content-text">Prácticas de monitoreo de deudas y cláusulas contractuales para obligar a subcontratistas a demostrar pagos como condición para ejecutar contratos.</div>
+                  <div class="content-text">El cumplimiento efectivo de compromisos es clave para evitar retrocesos y reactivar conflictividad latente.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=1895" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:31:35)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Proceso de conflicto y gestión operativa durante crisis</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Metáfora del conflicto y necesidad de diálogo con técnicos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se usa la metáfora de dos burros compitiendo por alimento para ilustrar que diálogo y diseño técnico permiten compartir soluciones y evitar estancamiento.</div>
+                  <div class="content-text">Se diferencia entre mesas de diálogo que solo discuten y mesas de trabajo que incluyen técnicos capaces de proponer soluciones concretas.</div>
+                  <div class="content-text">Se advierte que mesas de diálogo sin técnicos pueden prolongar conflictos sin resultados, y que la presencia técnica facilita acuerdos operativos.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2043" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:34:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Etapas del conflicto: latente, manifiesto, crisis y maduración</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Conflicto latente: molestias no expresadas que crecen con el tiempo; ejemplo de polvo por tránsito de camiones que se tolera varios años.</div>
+                  <div class="content-text">Conflicto manifiesto: señales visibles en prensa o asambleas que anticipan crisis; la comunidad puede emitir comunicados y paralizaciones.</div>
+                  <div class="content-text">Crisis y maduración: la crisis puede llevar a bloqueos y protestas; con desgaste, las partes pueden entrar en maduración y buscar acercamientos para negociar.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2242" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:37:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Comité de crisis, bitácora y registro de eventos como herramienta operativa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se debe conformar un comité de crisis liderado por la máxima autoridad o persona designada para gestionar la emergencia.</div>
+                  <div class="content-text">Llevar una bitácora con anotaciones cronológicas y detalladas de eventos, asistencia policial, bloqueos y acciones permite planificar respuestas y aprendizajes futuros.</div>
+                  <div class="content-text">La bitácora sirve para coordinar recursos, solicitar refuerzos y diseñar estrategias logísticas y de comunicación durante la crisis.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2414" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:40:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Rol del relacionista comunitario y dinámicas de apoyo durante protestas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Funciones del relacionista comunitario en todo el ciclo de conflicto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Debe acompañar y no evadir procesos de confrontación no violenta, apoyar en la negociación y en la transformación de reclamos en acuerdos.</div>
+                  <div class="content-text">Participa en monitoreo, comunicación, articulación con autoridades y en la implementación de medidas preventivas y de respuesta.</div>
+                  <div class="content-text">Su rol es fundamental para mantener interlocución constante con la comunidad y facilitar cumplimiento de compromisos.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2750" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Apoyo logístico y económico a protestas y su impacto en duración de conflictos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La población en protesta necesita respaldo para prolongar acciones, que puede provenir de empresas locales que reciben contratos de la minera.</div>
+                  <div class="content-text">Las empresas locales pueden proveer alimentación, transporte y otros insumos, lo que permite resistir por períodos prolongados como 60 días en casos.</div>
+                  <div class="content-text">Conocer esta dinámica permite anticipar la duración de una protesta y diseñar estrategias de atención y mitigación.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2732" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Transformación de confrontación no violenta en acuerdos y riesgos de incumplimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Negociación y acuerdos transforman reclamos en soluciones, pero el incumplimiento de acuerdos genera reactivación de conflictividad latente.</div>
+                  <div class="content-text">Se señala que firmar muchos puntos de acuerdos que luego no se cumplen es fuente de nuevos conflictos.</div>
+                  <div class="content-text">El cumplimiento real y verificable de los acuerdos es la pieza clave para romper ciclos de conflicto recurrentes.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2807" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:46:47)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Estrategias estatales y la institucionalización de la gestión de conflictos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Creación de oficinas y comisiones para gestión y prevención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El Estado ha institucionalizado la gestión mediante oficinas de gestión social y diálogo en ministerios para prevenir y acompañar conflictos.</div>
+                  <div class="content-text">Se mencionan la Comisión Multisectorial de Prevención de Conflictos (desde 2006) y resoluciones y lineamientos aprobados entre 2011 y 2015 para articular esfuerzos.</div>
+                  <div class="content-text">También se plantea la conformación de redes de alerta temprana para identificar señales de posible conflictividad.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2883" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:48:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Articulación entre instrumentos de gestión ambiental y gestión de conflictos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La estrategia busca vincular la gestión ambiental (monitoreos, estándares de calidad) con la prevención y tratamiento de conflictos socioambientales.</div>
+                  <div class="content-text">Monitoreos ambientales participativos son relevantes para generar confianza y evidencia técnica frente a reclamos por agua, suelo y aire.</div>
+                  <div class="content-text">El cumplimiento de normas y la transparencia en monitoreos pueden desactivar reclamos si la evidencia demuestra conformidad con estándares.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=2932" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:48:52)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Normativa, políticas y objetivos orientados a gobernanza ambiental y reducción de conflictos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Políticas públicas incluyen ejes estratégicos para gobernanza ambiental, promoción del diálogo y construcción de cultura de paz social.</div>
+                  <div class="content-text">Planes de acción ambiental y agendas sectoriales fijan metas como la reducción del número de conflictos en comunidades nativas y mejora del diálogo preventivo.</div>
+                  <div class="content-text">A pesar de la normativa, se reconoce que la tasa de resolución efectiva de conflictos sigue siendo baja según estadísticas oficiales.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3005" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:50:05)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Operativos y funciones de oficinas especializadas en conflicto socioambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Funciones de las oficinas de gestión en ministerios y su reglamentación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las oficinas (por ejemplo Oficina de Asuntos Sociales u oficinas de gestión en ministerios) tienen funciones de asesoría, coordinación y monitoreo de potenciales conflictos.</div>
+                  <div class="content-text">Deben articular acciones con los tres niveles de gobierno, efectuar seguimiento de la conflictividad y proponer medidas de alerta temprana.</div>
+                  <div class="content-text">Estas oficinas están implementadas en diversas regiones con estrategias de prevención, tratamiento y seguimiento del conflicto.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3230" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:53:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Modalidades de intervención: prevención, tratamiento y seguimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Prevención: identificación de factores de riesgo, acciones tempranas y articulación institucional para evitar escalamiento.</div>
+                  <div class="content-text">Tratamiento: mesas de trabajo, mediación, y propuestas técnicas para resolver afectaciones detectadas.</div>
+                  <div class="content-text">Seguimiento: verificación del cumplimiento de acuerdos, monitoreos continuos y evaluación de medidas a largo plazo.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3287" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:54:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Dilema práctico: quién previene, Estado o empresa privada</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se discute si la prevención corresponde al Estado por su función pública o a la empresa privada por su responsabilidad directa en la actividad.</div>
+                  <div class="content-text">Se concluye que la prevención requiere trabajo conjunto y articulado entre Estado y empresa privada, y que sin coordinación ambos hacen esfuerzos aislados.</div>
+                  <div class="content-text">La articulación efectiva permite responder oportunamente a necesidades y demandas que la empresa sola puede desconocer.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3300" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:55:00)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Experiencias, cooperación técnica y transferencia de buenas prácticas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Opiniones estudiantiles sobre la responsabilidad compartida en gestión preventiva</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estudiantes señalan que el Estado, junto con sectores como Energía y Minas, debe contar con lineamientos, mientras que la empresa privada colabora en prevención y seguimiento.</div>
+                  <div class="content-text">Se enfatiza la necesidad de una articulación coordinada para lograr alertas tempranas y acciones correctivas antes de la crisis.</div>
+                  <div class="content-text">Se reconoce que la ausencia de comunicación entre entidades estatales y la empresa impide el control preventivo efectivo.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3393" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:56:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Uso de casos exitosos externos y cooperación técnica para replicar buenas prácticas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se propone copiar experiencias exitosas de otras ciudades o países mediante cooperación técnica, tanto pública como privada, para adaptarlas al contexto local.</div>
+                  <div class="content-text">La transferencia de lecciones aprendidas puede ayudar a implementar modelos de gestión socioambiental más eficaces en el país.</div>
+                  <div class="content-text">La incorporación de ejemplos internacionales debe ajustarse a la realidad socioambiental y normativa local para ser aplicable.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3490" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:58:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Clausura de la parte temática y preparación para continuar con material adicional</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se concluye la discusión sobre roles y estrategias, remarcando la importancia de la articulación entre Estado y sector privado y la utilidad de cooperación técnica.</div>
+                  <div class="content-text">Se sugiere que el material adicional y casos prácticos complementarán la formación en gestión de conflictos en sesiones posteriores.</div>
+                  <div class="content-text">Se prepara el terreno para integrar las láminas y materiales de apoyo que los docentes y asistentes vayan aportando en futuras clases.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3596" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:59:56)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Inicio: problemas de continuidad en proyectos y experiencias exitosas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Falta de continuidad entre gestiones municipales y proyectos de cultivo o minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se inicia con ejemplos donde proyectos municipales se rehacen desde cero tras cambios de autoridades, evitando aprovechar lo ya construido.</div>
+                  <div class="content-text">Señala la necesidad de no repetir procesos si existe una fórmula previamente establecida por un alcalde anterior.</div>
+                  <div class="content-text">Advierte que repetir procesos implica pérdida de eficacia y recursos cuando podría aprovecharse experiencia previa.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3604" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:00:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Importancia de registrar y difundir experiencias exitosas para replicarlas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Propone generar un abanico de experiencias exitosas, aunque sea limitado a cinco o seis casos, para orientar nuevas intervenciones.</div>
+                  <div class="content-text">Menciona el caso de Antapacay como ejemplo con diálogo abierto que luego dejó cabos sueltos y retrocesos.</div>
+                  <div class="content-text">Indica que difundir experiencias ayudaría a evitar reinvenciones innecesarias en proyectos similares.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3643" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:00:43)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Diferencias culturales y contextuales entre regiones al negociar con comunidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cada empresa y comunidad tiene una cultura e idiosincrasia distinta que afecta la negociación y gestión de conflictos.</div>
+                  <div class="content-text">Ejemplifica con Cusco: Chumbivilcas no es igual que Chinchero; algunas zonas son más difíciles para la negociación.</div>
+                  <div class="content-text">Recomienda que empresas privadas promuevan y formen diálogos para conocer soluciones a conflictos en distintas regiones.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3671" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:01:11)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Prevención, tratamiento y seguimiento de conflictos sociales con herramientas y protocolos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Componentes de prevención: fortalecimiento de capacidades e información permanente</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Propone el fortalecimiento de capacidades institucionales y la existencia de información permanente para prevenir conflictos.</div>
+                  <div class="content-text">Sugiere establecer redes de alerta temprana que deben ser conocidas por las empresas y comunidades.</div>
+                  <div class="content-text">Indica la necesidad de generar información constante que alimente la gestión de conflictos en oficinas especializadas.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3733" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Tratamiento: protocolos, plataformas informáticas y participación en mesas de trabajo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Señala que para el tratamiento hay protocolos establecidos y plataformas informáticas que facilitan coordinación y seguimiento.</div>
+                  <div class="content-text">Resalta la importancia de la participación en grupos de trabajo y mesas de diálogo como mecanismos de tratamiento.</div>
+                  <div class="content-text">Menciona que la interacción de datos y plataformas ayuda a la toma de decisiones en procesos de resolución.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3753" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Seguimiento: plataformas, redes de alerta y boletines para mantener la trazabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El seguimiento requiere mantener plataformas informáticas y redes de alerta temprana operativas.</div>
+                  <div class="content-text">Recomienda la emisión de boletines y generación de informes periódicos para mantener la colación de información.</div>
+                  <div class="content-text">Enfatiza que la oficina de gestión de conflictos debe consolidar toda la información generada para la toma de decisiones.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3764" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Caso específico: Tía María y la paralización por rechazo social</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Historia del estudio de impacto y su cuestionamiento público</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona que el estudio de impacto ambiental fue aprobado por instancias estatales pero luego cuestionado por autoridades y ONG.</div>
+                  <div class="content-text">Cita que el 8 de abril el Ministerio de Energía y Minas declaró inadmisible el estudio ambiental del proyecto Tía María.</div>
+                  <div class="content-text">Indica que la decisión fue motivada por la posición de autoridades y amplios sectores de la población.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3804" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:03:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Razones del rechazo: proximidad a zonas agrícolas y pecuarias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El proyecto está muy cercano a zonas agrícolas y de actividades pecuarias vitales para la población local.</div>
+                  <div class="content-text">La cercanía al agro generó rechazo por el posible impacto en las actividades productivas y medios de vida.</div>
+                  <div class="content-text">A pesar de noticias que indican el inicio de operaciones, el proyecto sigue sin aceptación social.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3873" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:04:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Recomendación para revisión y estudio del caso por estudiantes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Propone que los estudiantes revisen el caso de Tía María como ejemplo de conflicto no resuelto.</div>
+                  <div class="content-text">Anuncia que se continuará el tema de conflictos en la siguiente lámina tras el receso breve.</div>
+                  <div class="content-text">Indica disponibilidad de material adicional (láminas) para profundizar el análisis del caso.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=3898" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:04:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Estadísticas y tipología de conflictos sociales registrados por la Defensoría del Pueblo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Tipología amplia de conflictos sociales y ámbitos de gobierno implicados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Presenta una tipología que incluye asuntos de gobierno local, regional y nacional, y temas socioambientales con componentes múltiples.</div>
+                  <div class="content-text">Los temas socioambientales abarcan control, uso y acceso a recursos naturales y concentran la mayor cantidad de conflictos.</div>
+                  <div class="content-text">Otros tipos incluyen demarcación territorial, cultivo ilegal de hoja de coca, narcotráfico y conflictos laborales y estudiantiles.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=4596" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:16:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Rol y limitaciones de la Defensoría del Pueblo en la gestión de conflictos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La Defensoría interviene cuando se vulneran derechos y afecta la gobernabilidad; su papel es supervisar, prevenir e intermediar.</div>
+                  <div class="content-text">Registra, analiza y advierte sobre riesgos, pero no resuelve directamente los conflictos ni ejecuta soluciones.</div>
+                  <div class="content-text">Es una fuente estadística relevante aunque no ejecutora de medidas de resolución.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=4709" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:18:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Datos estadísticos de octubre de 2023 sobre conflictos sociales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En ese mes se registraron 224 conflictos, con 78% (176) activos y 21% (48) latentes; dos conflictos nuevos y dos resueltos en el periodo.</div>
+                  <div class="content-text">El registro muestra que mensualmente se resuelven entre uno y dos conflictos, evidenciando una elevada cantidad de casos sin resolución.</div>
+                  <div class="content-text">Se indica que 105 casos estaban en proceso de diálogo, 97 mediante mesas de diálogo y 87 con presencia de la Defensoría del Pueblo.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=4789" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:19:49)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Gestión práctica de conflictos: prioridades, diálogo y formalización en minería artesanal</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Ejercicio de priorización: seleccionar aspectos clave para la gestión del conflicto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se propone elegir tres ideas fundamentales para la gestión de conflictos, con énfasis en el diálogo como prioridad.</div>
+                  <div class="content-text">Participante Edgar resalta que la voluntad de diálogo entre las partes es condición necesaria para avanzar.</div>
+                  <div class="content-text">Señala que la falta de voluntad de líderes empresariales dificulta el avance en la resolución.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=4950" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Problemas y soluciones en la minería informal: mercurio, formalización y fiscalización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se discute el uso indiscriminado de mercurio en minería ilegal y la necesidad de soluciones estatales y tecnológicas para reemplazar su uso.</div>
+                  <div class="content-text">Propone una formalización accesible para mineros artesanales, sin exigirles estándares imposibles, y campañas de largo plazo.</div>
+                  <div class="content-text">Menciona la dificultad de fiscalización por inseguridad y falta de presencia estatal en terreno, y la necesidad de equipos competentes y seguros.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=5082" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:24:42)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Propuesta de integración del minero artesanal con empresas formales para trazar y formalizar el oro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sugiere que el minero artesanal venda su producción a empresas privadas formales, permitiendo la trazabilidad y formalización del mineral.</div>
+                  <div class="content-text">Indica que la empresa formal podría procesar y pagar precios justos, reduciendo la informalidad en cadenas de comercialización.</div>
+                  <div class="content-text">Se plantea la vigilancia de rondas campesinas como apoyo a la seguridad y control territorial en procesos de formalización.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=5546" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:32:26)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Mapas regionales, actores y vasos comunicantes en la generación de conflictividad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Estadísticas regionales y predominio de conflictos socioambientales por región</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Presenta distribución regional de conflictos: Loreto 13%, Cusco 8%, Apurímac 7%, Ancash y otras 6%, destacando concentración en sur del país.</div>
+                  <div class="content-text">Reitera que los conflictos socioambientales constituyen aproximadamente 61% del total, con impacto en gobernabilidad.</div>
+                  <div class="content-text">Remarca que el informe (200 páginas) ofrece detalle por región y casos representativos que sirven como referencia.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=5729" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:35:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Concepto de vasos comunicantes y actores que amplifican conflictos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Introduce el análisis de "vasos comunicantes" de Jaime Tauro y consultoras, señalando conexiones entre actores políticos y operadores que generan confrontación.</div>
+                  <div class="content-text">Define vasos comunicantes como operadores políticos, asesores o personajes que articulan discursos y acciones para movilizar comunidades.</div>
+                  <div class="content-text">Señala que estos operadores pueden coordinar agendas comunes y utilizar narrativas como contaminación o beneficios económicos para movilizar población.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=5864" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:37:44)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Ejemplos de casos locales con presencia de operadores y discursos movilizadores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cita casos: Cajone, Quellaveco, Antacori, Las Bambas, Apumayo, Payancata, y actores como frentes de defensa y autoridades regionales.</div>
+                  <div class="content-text">Expone cómo reclamos sobre contaminación, reconocimiento de áreas de influencia y compromisos incumplidos generaron paralizaciones y demandas.</div>
+                  <div class="content-text">Menciona situaciones donde comunidades lejanas buscan convertirse en área de influencia para obtener beneficios, incrementando la conflictividad.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=5927" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:38:47)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Operadores, manuales de acción y tácticas en protestas sociales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Identificación de operadores y campañas discursivas contra la minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Señala la identificación de operadores: medios, congresistas, asesores y líderes que fomentan discursos anti-mineros.</div>
+                  <div class="content-text">Ejemplifica con la existencia de manuales que instruyen cómo enfrentar a representantes de la minería en comunidades.</div>
+                  <div class="content-text">Recomienda conocer a fondo a los interlocutores para diseñar estrategias adecuadas de interacción y negociación.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=6407" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:46:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Tácticas de protesta actuales: predominio de mujeres en la primera línea y uso de bebés como estrategia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Observa la tendencia de que la mayoría de los reclamantes en protestas son mujeres, muchas con bebés en la espalda.</div>
+                  <div class="content-text">Advierte que esta táctica busca minimizar la represión y cambia la estrategia de intervención de fuerzas de seguridad.</div>
+                  <div class="content-text">Sugiere que ante estas circunstancias se debe prever contingentes policiales con presencia femenina para reducir confrontación.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=6594" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:49:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Ejemplo operativo: manejo de campamentos, comité de crisis y retirada pacífica tras actas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Describe intervención donde campamento fue desalojado en 30-40 minutos y diálogo con representantes finalizó con firma de acta.</div>
+                  <div class="content-text">Señala la utilidad de un comité de crisis con información en tiempo real para tomar decisiones y priorizar el diálogo.</div>
+                  <div class="content-text">Indica que la planificación previa y la disponibilidad de información facilitan soluciones rápidas y pacíficas.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=6657" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:50:57)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Conflictos violentos por minería ilegal y efectos sobre inversión y producción formal</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Caso Patas: violencia, muertes y protagonismo de minería ilegal</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona el caso mediático de Patas con 20 muertos relacionado a minería ilegal y disputas por control de bodegas y seguridad.</div>
+                  <div class="content-text">Describe cómo grupos inicialmente contratados para seguridad se apropiaron de actividades delictivas, atacando a trabajadores.</div>
+                  <div class="content-text">Señala que la cobertura mediática fue limitada y no reflejó la magnitud del conflicto.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=6769" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:52:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Intervenciones de fuerzas armadas, interdicciones y resiliencia de redes ilegales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Explica que la interdicción estatal incluye destrucción de equipos e ingreso militar a bocaminas, pero que redes ilegales se reponen por recursos financieros.</div>
+                  <div class="content-text">Considera que la interdicción no soluciona la raíz del problema y requiere medidas complementarias de largo plazo.</div>
+                  <div class="content-text">Indica que la inseguridad persistente desalienta inversión y lleva a empresas formales a detener o evitar proyectos.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=6934" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:55:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Consecuencias económicas: desvío de inversiones y paralización de proyectos mineros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Afirma que la complejidad y crisis continúan, provocando que inversiones mineras se vayan a otros países.</div>
+                  <div class="content-text">Observa que la reducción de proyectos grandes y la incertidumbre por seguridad afectan la producción y las perspectivas del sector.</div>
+                  <div class="content-text">Concluye que es necesario manejar la seguridad y la conflictividad para reactivar inversiones y mantener actividad minera.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7072" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Evidencias visuales y material gráfico complementario en las láminas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Fotografías y esquemas que ilustran interacciones entre mineros formales e informales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se muestran imágenes del mineral extraído en bruto, almacenado en costales, y esquemas de acceso a socavones y túneles.</div>
+                  <div class="content-text">Las fotos sirven para comprender la logística y la vulnerabilidad de operaciones frente a incursiones ilegales.</div>
+                  <div class="content-text">Nota final de dificultad técnica: algunos asistentes no pudieron ver las diapositivas completas desde sus dispositivos.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7164" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:59:24)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Contexto y uso de sacos y almacenamiento en minería informal</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Descripción de los sacos utilizados por mineros informales y su función</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los sacos se emplean para almacenar mineral en el terrado y facilitar su transporte por parte de mineros informales, siendo un elemento clave en la cadena logística informal.</div>
+                  <div class="content-text">Se muestra evidencia fotográfica y explicación de cómo se interceptó el socabón de la minera por parte de los mineros ilegales, ilustrando prácticas y riesgos asociados.</div>
+                  <div class="content-text">El almacenamiento en sacos permite movilizar material de baja ley que, aunque no rentable para los mineros informales, puede ser aprovechado por la empresa minera con procesos adecuados.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7204" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Intervención policial, dinamita y rescate de personas capturadas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En la acción se intervinieron áreas con uso de dinamita por parte de los capturados, y la policía realizó rescates de personas detenidas en esas circunstancias.</div>
+                  <div class="content-text">Se documentó la interdicción de zonas dedicadas a la minería informal, implicando voladuras controladas para desmantelar actividades clandestinas.</div>
+                  <div class="content-text">La intervención mostró tanto riesgos para la seguridad como la necesidad de coordinación entre la empresa y las fuerzas del orden.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7228" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title">Negociación directa con mineros informales dentro del socabón</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La comunidad de mineros informales exigió una parte de la zona de producción para explotar mineral de baja ley, ofreciendo parte del mineral a la empresa como acuerdo.</div>
+                  <div class="content-text">Se negoció in situ dentro del socabón con acompañamiento policial, comenzando por trasladar la conversación a un lugar más seguro por disparidad numérica entre las partes.</div>
+                  <div class="content-text">El diálogo permitió llegar a acuerdos posteriores que beneficiaron tanto a los invasores como a la empresa, mostrando la posibilidad de soluciones negociadas.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7291" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="20">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">20</span>
+              <span class="section-title">Identificación del líder de conflicto y perfil adecuado del vocero empresarial</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.1</span>
+                  <span class="subsection-title">Selección del líder de conversaciones en una crisis y criterios de idoneidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es necesario decidir quién liderará el manejo del conflicto, considerando jerarquía, conocimiento técnico y capacidad de diálogo a todos los niveles.</div>
+                  <div class="content-text">El vocero debe tener representatividad suficiente para expresar la posición de la empresa y autorización para tomar decisiones o dar respuestas públicas.</div>
+                  <div class="content-text">No importa el área de procedencia (relaciones comunitarias, recursos humanos, salud y seguridad), sino que la persona reúna conocimiento técnico y habilidades comunicacionales.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7462" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.2</span>
+                  <span class="subsection-title">Importancia del conocimiento técnico y experiencia en el proyecto para el vocero</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El vocero ideal posee experiencia en el proyecto y puede explicar la situación en palabras sencillas y comprensibles para la comunidad y medios.</div>
+                  <div class="content-text">Casos como el de Rexol demuestran el error de elegir portavoces sin preparación técnica, lo que puede llevar a minimizar la magnitud del problema frente a la prensa.</div>
+                  <div class="content-text">Debe existir una comisión o acuerdo previo que reconozca oficialmente a esa persona como portavoz de la empresa.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7541" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.3</span>
+                  <span class="subsection-title">Autoridad y rango jerárquico necesarios para comunicar decisiones empresariales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El vocero debe tener un rango dentro de la empresa (superintendente, gerente) que le permita dar opiniones autorizadas y comprometer a la compañía ante terceros.</div>
+                  <div class="content-text">La carencia de autorización o rango puede limitar la capacidad de respuesta de la empresa y aumentar la desconfianza pública.</div>
+                  <div class="content-text">La selección del vocero requiere criterio estratégico para balancear técnica, representatividad y capacidad de negociación.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7587" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:27)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="21">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">21</span>
+              <span class="section-title">Análisis de vulnerabilidades y factores internos y externos en crisis minera</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.1</span>
+                  <span class="subsection-title">Evaluación de vulnerabilidades internas: despidos, riesgos laborales y comunicación interna</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Internamente, deben identificarse vulnerabilidades como despidos de personal, accidentes derivados de protestas y problemas económicos que puedan agravar la crisis.</div>
+                  <div class="content-text">La mala comunicación interna y la exclusión de trabajadores locales del flujo informativo aumentan frustración y riesgo de conflictos.</div>
+                  <div class="content-text">Es necesario preparar respuestas y planes de contingencia que consideren estas debilidades para evitar que sean explotadas por adversarios.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7722" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:42)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.2</span>
+                  <span class="subsection-title">Evaluación de vulnerabilidades externas: fake news, activistas y demandas legales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Externamente, hay que analizar la creación de fake news, la actuación de activistas ambientales y la posibilidad de disputas legales con propietarios o terceros.</div>
+                  <div class="content-text">Identificar quiénes son los detractores, influencers y activistas permite anticipar movilizaciones y diseñar estrategias de respuesta.</div>
+                  <div class="content-text">Las demandas de terceros y la reputación en redes influyen en la percepción pública y en el curso de la crisis.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7734" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.3</span>
+                  <span class="subsection-title">Análisis de redes sociales, trolls y embajadores sectoriales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se debe mapear presencia en redes, identificar perfiles de seguidores activos, trolls, embajadores de la industria y posibles aliados que puedan equilibrar la narrativa.</div>
+                  <div class="content-text">Conocer las plataformas más influyentes para la empresa (Facebook, LinkedIn, Twitter) y su estado de seguridad para evitar boicots o mensajes no autorizados.</div>
+                  <div class="content-text">El análisis comunicacional debe incluir estadísticas de actividad, palabras claves asociadas a la empresa y momentos de mayor interacción para planificar mensajes.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7791" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:51)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="22">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">22</span>
+              <span class="section-title">Estrategias de comunicación en crisis y gestión de plataformas digitales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.1</span>
+                  <span class="subsection-title">Diseño de mensajes trabajados y canales de comunicación unificados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los mensajes de crisis no deben improvisarse; deben ser elaborados por especialistas en comunicación y coordinados con el vocero autorizado.</div>
+                  <div class="content-text">Se recomienda manejar un canal de comunicación unificado para evitar discrepancias entre cuentas oficiales en distintos países o plataformas.</div>
+                  <div class="content-text">Contar con notas de prensa y una narrativa consistente reduce el riesgo de contradicciones y facilita la gestión de la opinión pública.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7836" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.2</span>
+                  <span class="subsection-title">Creación de políticas de redes sociales y prevención de boicots digitales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Desarrollar políticas claras en redes sociales sobre quién gestiona cuentas, protocolos de respuesta y medidas de seguridad para evitar boicots.</div>
+                  <div class="content-text">Mantener control sobre cuentas oficiales y asegurar credenciales para prevenir suplantación o uso malicioso por parte de detractores.</div>
+                  <div class="content-text">Preparar sitios web informativos y plataformas que permitan a la opinión pública acceder a información oficial y, si procede, a canales de participación o donación cuando el conflicto lo exige.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7930" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.3</span>
+                  <span class="subsection-title">Monitorización de reputación y análisis de ciberactivismo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Realizar vigilancia constante de la reputación en internet, identificando influencers, trolls, activistas y posibles auspiciadores detrás de campañas.</div>
+                  <div class="content-text">Evaluar el ciberactivismo y la existencia de sitios web opositores que informan y movilizan a la opinión pública, considerando su alcance y recursos.</div>
+                  <div class="content-text">Usar herramientas y especialistas para medir la intensidad de la conversación online y orientar la campaña comunicacional según datos reales.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=7910" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:50)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="23">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">23</span>
+              <span class="section-title">Fortalecimiento de comunicación interna y vínculos con comunidades locales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.1</span>
+                  <span class="subsection-title">Inclusión de la fuerza laboral local en la comunicación interna</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La comunicación interna no debe limitarse al staff administrativo; debe incluir a todos los trabajadores y pobladores que forman parte de la fuerza laboral.</div>
+                  <div class="content-text">Informar a todos los niveles y mantenerlos alineados con los mensajes reduce rumores y mejora la capacidad de respuesta ante conflictos.</div>
+                  <div class="content-text">Los trabajadores locales pueden ser aliados clave para difundir información y contener tensiones en sus comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=8059" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:14:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.2</span>
+                  <span class="subsection-title">Respuesta rápida a reclamos locales y rehabilitación de servicios afectados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Actuar con rapidez ante reclamos de la comunidad, como daños por circulación de camiones, buscando soluciones concretas y cumplimiento de acuerdos.</div>
+                  <div class="content-text">Negociaciones ágiles y cumplimiento de compromisos simples (rehabilitar vías, mejorar acceso) evitan escaladas de conflicto y descontento generalizado.</div>
+                  <div class="content-text">Evitar postergar respuestas ante cartas y reclamos, ya que la acumulación de demandas genera frustración y movilizaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=8193" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:16:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.3</span>
+                  <span class="subsection-title">Generación de aliados y rutas alternativas para mantener operaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En situaciones donde no es posible transitar por una zona por 60 días, identificar y negociar con comunidades aliadas que permitan seguir operando por vías alternativas.</div>
+                  <div class="content-text">Contar con aliados locales que brinden seguridad y faciliten tránsito del personal evita paralizaciones operativas prolongadas.</div>
+                  <div class="content-text">Mantener relaciones con comunidades vecinas y trabajar alianzas previas provee opciones estratégicas en caso de bloqueo o conflicto.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=8287" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:18:07)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="24">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">24</span>
+              <span class="section-title">Ejemplos prácticos, cierre de la sesión y recomendaciones finales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">24.1</span>
+                  <span class="subsection-title">Casos ilustrativos presentados y resultados obtenidos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se presentaron casos prácticos (negociaciones en socabón, interdicciones, acuerdos comunitarios, transito por zonas aliadas) que ejemplificaron las estrategias descritas.</div>
+                  <div class="content-text">En los ejemplos, la negociación, el diálogo y el cumplimiento de acuerdos permitieron solucionar conflictos sin paralizar operaciones.</div>
+                  <div class="content-text">También se explicó cómo acciones comunicacionales y un vocero adecuado contribuyeron a manejar crisis y expectativas de la comunidad.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=8287" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:18:07)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">24.2</span>
+                  <span class="subsection-title">Indicaciones sobre grabación, canales de atención y próximas sesiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se informó a los asistentes que la grabación de la clase será enviada para repaso y se proyectaron los canales de atención de DOM para consultas posteriores.</div>
+                  <div class="content-text">Se reiteró el envío del link de asistencia y la importancia de registrarse, además de recomendar conectarse minutos antes de la próxima clase.</div>
+                  <div class="content-text">Se anunció la siguiente sesión para el día viernes en el mismo horario, con indicaciones logísticas para los participantes.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=8374" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">24.3</span>
+                  <span class="subsection-title">Cierre y agradecimientos finales a los participantes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El cierre incluyó agradecimientos por la atención, reconocimiento del ritmo rápido por la cantidad de información y despedida cordial del docente.</div>
+                  <div class="content-text">Se invitó a los participantes a revisar el material y a contactar los canales de atención ante dudas o consultas adicionales.</div>
+                  <div class="content-text">La sesión finalizó formalmente con el recordatorio de fechas y la despedida de los asistentes, concluyendo la clase sobre gestión de conflictos y comunicación en minería.</div>
+                  <a href="https://www.youtube.com/watch?v=9fRZUDSCX2w&start=8389" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:49)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 12: RESPONSABILIDAD SOCIAL, RELACIONES COMUNITARIAS Y MANEJO DE CONFLICTOS - 2dA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

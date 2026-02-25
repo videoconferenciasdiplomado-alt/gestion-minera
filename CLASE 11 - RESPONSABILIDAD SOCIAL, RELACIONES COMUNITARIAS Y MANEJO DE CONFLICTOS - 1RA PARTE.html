@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción a la sesión y objetivos generales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación de la sesión número 11 del diplomado gestión minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Inicio de la clase por el profesor Juan con apoyo de la asesora académica, indicando canales de consulta y participación en el chat.</div>
+                  <div class="content-text">Anuncio de continuar con la segunda parte pendiente sobre minería responsable y principios relacionados con este concepto.</div>
+                  <div class="content-text">Verificación técnica de la presentación y preparación para desarrollar contenidos teóricos y casos prácticos.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=206" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:03:26)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Enfoque en visión más allá del cumplimiento normativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Reflexión sobre la necesidad de una visión del mundo minero que trascienda el mero cumplimiento legal y busque impactar positivamente a futuras generaciones.</div>
+                  <div class="content-text">Introducción al tema de desarrollo sostenible como marco conceptual para la minería responsable.</div>
+                  <div class="content-text">Mención de autores y teorías relacionadas que sustentan los conceptos que se desarrollarán en la sesión.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=325" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:05:25)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Participación y dinámica con los estudiantes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Invitación a los estudiantes a compartir experiencias sobre rechazo a proyectos mineros y casos locales.</div>
+                  <div class="content-text">Desarrollo de un diálogo con intervenciones de varios alumnos para ilustrar situaciones reales de negociación con comunidades y conflicto social.</div>
+                  <div class="content-text">Pausa técnica y retorno posterior para continuar la clase.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=992" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Desarrollo sostenible, gobernabilidad y principios aplicables a la minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Definición de desarrollo sostenible y justicia intergeneracional aplicada a minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Desarrollo sostenible orientado a asegurar el bienestar de las futuras generaciones, denominado justicia intergeneracional.</div>
+                  <div class="content-text">Importancia del equilibrio y respeto a derechos legítimos de las personas en la gestión de recursos mineros.</div>
+                  <div class="content-text">Relación con metas globales y compromisos adquiridos por países para reducir emisiones y proteger el medio ambiente.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=363" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:06:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Gobernabilidad y participación ciudadana en la gestión minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Gobernabilidad entendida como la cualidad de instituciones que actúan eficazmente y con legitimidad ante la ciudadanía.</div>
+                  <div class="content-text">Ejemplos internacionales de participación ciudadana previa a elecciones y selección de autoridades con trayectoria de servicio.</div>
+                  <div class="content-text">Aplicación de la gobernanza ambiental que involucra políticas de Estado, sector privado y mecanismos de evaluación y reporte.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=397" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:06:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Objetivos y metas relacionadas con la sostenibilidad hasta 2030</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Relación de la minería con metas como reducción de pobreza, hambre cero, salud, educación, igualdad, agua limpia, consumo responsable y energía renovable.</div>
+                  <div class="content-text">Observación de cómo empresas mineras incorporan algunos de estos objetivos en sus políticas corporativas y declaraciones de adhesión.</div>
+                  <div class="content-text">Importancia de revisar las políticas empresariales antes de trabajar en una compañía minera y la práctica de firmar compromisos durante inducciones.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=671" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:11:11)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Demanda de metales, posición del Perú y crítica social al sector</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Incremento de la demanda de metales y rol de ciudades emergentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Datos históricos: desde 1992 la demanda de metales aumentó significativamente, impulsada por el crecimiento urbano, especialmente en China.</div>
+                  <div class="content-text">Enfoque particular en el cobre como metal de alta demanda y subida de precios continuada.</div>
+                  <div class="content-text">Mención de proyectos mineros relevantes en Perú y creciente interés por formar bloques comerciales con Chile para potenciar exportaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=786" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:13:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Paradoja social: riqueza en recursos versus rechazo local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existencia de una visión crítica y rechazo a la minería en algunas regiones pese a la generación de impuestos y contribución al PIB.</div>
+                  <div class="content-text">Ejemplos de proyectos estancados que podrían aumentar el PIB si se pusieran en valor, generando tensiones entre desarrollo y oposición social.</div>
+                  <div class="content-text">Invitación a los estudiantes a compartir experiencias de rechazo y negociación con comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=916" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Experiencias y testimonios sobre conflictos y negociación con comunidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Intervenciones de alumnos describiendo negociaciones en concesiones y la necesidad de acuerdos con dueños de superficie para acceder al subsuelo.</div>
+                  <div class="content-text">Caso de Huancayo donde mala gestión de representantes temporales provocó corrupción local y oposición comunitaria.</div>
+                  <div class="content-text">Importancia de equipos sociales, asesoría legal y monitoreo para mantener la paz social y cumplir acuerdos.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=1035" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:15)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Temporalidad de proyectos, empleo local y efectos socioeconómicos de la reubicación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Temporalidad de explotaciones y expectativas de empleo local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las explotaciones mineras tienen duraciones variables (10 a más de 70 años), generando expectativas temporales en las comunidades.</div>
+                  <div class="content-text">Empleo local alto durante la construcción, reducido durante operación; ejemplo de 40% en construcción y 5% en operación como aproximación.</div>
+                  <div class="content-text">Necesidad de comunicar claramente la temporalidad y limitaciones del empleo local para evitar reclamos posteriores.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=1860" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:31:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Residuos, estándares ambientales y responsabilidad corporativa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existencia de normas y controles ambientales, estándares de calidad y sanciones que impulsan a las empresas a cumplir la normativa.</div>
+                  <div class="content-text">Problemas asociados a gestión de residuos y la importancia de seguimiento para minimizar impactos ambientales.</div>
+                  <div class="content-text">Papel de la regulación y monitoreo en asegurar prácticas responsables por parte de las compañías mineras.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=1994" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:33:14)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Reubicación de poblaciones y efectos sociales observados en estudios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso de Las Bambas: reubicación a Fuerabamba con pago y cambio en actividades económicas, seguido por efectos sociales como violencia familiar y cambios en dinámicas ocupacionales.</div>
+                  <div class="content-text">Estudio de la Universidad Mayor de San Marcos que analiza cómo el ingreso repentino sin actividad productiva puede generar problemas familiares.</div>
+                  <div class="content-text">Ejemplo de reubicación gestionada por Social Capital para Lumina Copper, donde se buscó ubicar familias en la costa con servicios mínimos y monitoreo para evitar reclamos continuos.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=2021" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:33:41)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Regulación, valor compartido y distribución del canon minero</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Marco normativo y regulaciones ambientales aplicables a la minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Enumeración de normas relacionadas: estándares de calidad ambiental, reglamentos de acceso a la información, consulta ciudadana, participación y ley de recursos hídricos.</div>
+                  <div class="content-text">Desarrollo histórico de estos reglamentos y su importancia para la gestión ambiental y social de proyectos.</div>
+                  <div class="content-text">Relevancia de conocer las fechas y evolución normativa para entender obligaciones de empresas y derechos de la población.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=2225" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:37:05)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Concepto de valor compartido y responsabilidad social empresarial en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definición de valor compartido: las empresas deben generar beneficios para accionistas y también para las comunidades donde operan.</div>
+                  <div class="content-text">Evolución del concepto desde apoyo voluntario altruista hacia compromisos más estructurados y declarativos.</div>
+                  <div class="content-text">Observación de que la actividad sigue siendo un negocio donde la empresa debe mantener rentabilidad para sostener beneficios sociales.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=2267" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:37:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Distribución del canon minero y uso de los recursos públicos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Explicación de la distribución del canon: porcentajes destinados a municipalidades distritales, provinciales, regiones y universidades según la normativa.</div>
+                  <div class="content-text">Problemas en la ejecución del gasto: muchos gobiernos locales ejecutan solo 30-40% del presupuesto, lo que genera críticas sobre la gestión de recursos.</div>
+                  <div class="content-text">Ejemplos históricos donde cambios en la gestión de aportes directos por empresas hacia manejo centralizado redujeron el impacto local, generando descontento.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=2668" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:44:28)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Casos prácticos, anécdotas y lecciones sobre comunicación y gestión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Experiencias en terreno: oposición organizada y estrategias comunitarias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Relato de talleres en Ayacucho donde madres, niños y docentes organizados expulsaron al equipo de la empresa usando estrategias de protesta ruidosa.</div>
+                  <div class="content-text">Identificación de intereses ocultos detrás de la oposición, como rutas de tráfico de combustibles y minería informal que se verían afectadas por la formalización.</div>
+                  <div class="content-text">Necesidad de diagnóstico social profundo para entender actores e intereses y así diseñar estrategias de acercamiento.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=1500" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:25:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Comunicación, reputación y papel de las universidades en el diálogo social</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Observación de hostilidad en universidades estatales contra la minería, ignorando a veces que fondos del canon benefician investigación y laboratorios.</div>
+                  <div class="content-text">Ejemplo de trabajo conjunto entre empresa Milpo y universidad para proyectos de ganadería y vacunación de cabras.</div>
+                  <div class="content-text">Importancia de comunicación transparente para mostrar beneficios reales y contrarrestar críticas basadas en desconocimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=2786" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:46:26)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Lecciones sobre gestión de expectativas y sostenibilidad de proyectos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Reflexión sobre la necesidad de comprender que contar con recursos no es suficiente; se requiere desarrollo institucional y cultural para aprovecharlos.</div>
+                  <div class="content-text">Anécdota comparativa con Japón que enfatiza la importancia de las personas y capacidades más que solo los recursos naturales.</div>
+                  <div class="content-text">Llamado a mejorar la toma de decisiones y acelerar proyectos clave como el litio antes de que tecnologías cambien, evitando perder oportunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=1842" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:42)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Conclusión de la parte tratada y próximos pasos en la sesión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Resumen de puntos tratados y reanudación tras pausa técnica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Continuación con la segunda parte tras resolver problemas técnicos y notificar a los alumnos sobre registro de asistencia.</div>
+                  <div class="content-text">Lectura de una consulta del alumno sobre derechos de superficie y participación de la población aledaña en decisiones sobre concesiones.</div>
+                  <div class="content-text">Preparación para abordar en la continuación aspectos legales y prácticos de la relación entre propietarios de superficie, comunidades y empresas mineras.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=3542" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:59:02)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Asamblea comunal y negociación de terrenos comunitarios</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Importancia de la asamblea comunal como máximo representante local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La asamblea comunal decide sobre transacciones de terrenos y es superior a presidentes o vicepresidentes en representación.</div>
+                  <div class="content-text">Cualquier negociación con titular de la tierra debe ser conocida y aprobada por mayoría en la asamblea comunal.</div>
+                  <div class="content-text">Si no se aprueba en asamblea, es difícil avanzar en acuerdos entre empresa y comunidad.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=3605" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:00:05)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Casos particulares de propiedad familiar y necesidad de negociación directa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Pueden existir familias con escrituras antiguas que reclamen parcelas concretas dentro de la comunidad.</div>
+                  <div class="content-text">Es posible que sectores con importancia para la minería requieran negociar con propietarios individuales aun en territorio comunal.</div>
+                  <div class="content-text">Los últimos propietarios en vender muchas veces obtienen mejores precios, complicando las transacciones.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=3675" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:01:15)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Rol de asesores legales y equipos sociales en negociaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las negociaciones combinan técnica y arte por parte de asesores legales y equipos sociales.</div>
+                  <div class="content-text">La presencia de equipos sociales capacitados facilita acuerdos y evita conflictos prolongados.</div>
+                  <div class="content-text">La preparación técnica y la relación con la comunidad son claves para soluciones sostenibles.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=3742" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:22)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Duración mínima de proyectos y enfoque en resultados sostenibles</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Pregunta sobre cuánto tiempo necesita un proyecto para mostrar resultados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Diferentes opiniones: algunos asistentes sugieren 10, 20 o 30 años según tipo de proyecto.</div>
+                  <div class="content-text">La exposición del docente plantea que proyectos productivos deben tener continuidad para ver cambios.</div>
+                  <div class="content-text">El tiempo mínimo recomendado para observar resultados sostenibles es de 5 años de trabajo directo.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=3812" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:03:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Condiciones para lograr resultados en cinco años</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Trabajo directo con la comunidad sin intermediarios durante al menos cinco años.</div>
+                  <div class="content-text">Calidad técnica en intervenciones orientadas a mejorar indicadores de producción como rendimiento por hectárea.</div>
+                  <div class="content-text">Permanencia del relacionista comunitario en el lugar para vivir la realidad local y actuar con sensibilidad social.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=3905" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:05:05)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Rol de la gerencia y equipo técnico en sostenibilidad de proyectos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tener especialistas (por ejemplo, investigadores agrarios) dentro de la gerencia mejora propuestas tecnológicas.</div>
+                  <div class="content-text">La gerencia que comprende el negocio y lo social facilita metas de productividad y continuidad.</div>
+                  <div class="content-text">Propuestas tecnológicas deben ser sencillas, adaptables y promovidas con acompañamiento técnico sostenido.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4125" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:08:45)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Actores, stakeholders y complejidad de las relaciones en proyectos mineros</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Mapeo de actores y redes de relación con la empresa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Diversos actores incluyen comunidad, gobierno, ONGs, trabajadores, prensa y gremios como la CGTP.</div>
+                  <div class="content-text">Cada actor suma o resta al desarrollo del proyecto según su comportamiento y poder de influencia.</div>
+                  <div class="content-text">Importancia de identificar no solo actores sino las redes y relaciones de compadrazgo o amistad entre ellos.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4201" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:10:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Diferencia entre negociación con sindicatos y comuneros y la doble identidad laboral</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Trabajadores locales pueden actuar como sindicalizados o como comuneros según el contexto.</div>
+                  <div class="content-text">La pertenencia dual implica negociar en dos planos distintos y puede generar conflictos internos.</div>
+                  <div class="content-text">Fidelización de trabajadores locales requiere estrategias más allá de eventos sociales y debe considerar identidad comunitaria.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4270" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:11:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Tipos de ONGs y cambio en enfoque de cooperación al desarrollo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Muchas ONGs ahora enfocan en derechos humanos más que en proyectos productivos o tecnológicos.</div>
+                  <div class="content-text">Fondos para inversión en tecnología agrícola han disminuido en las últimas dos décadas.</div>
+                  <div class="content-text">El abandono institucional del campo ha impulsado fenómenos como la minería ilegal entre agricultores desplazados.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4353" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:12:33)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Responsabilidad social empresarial, licencia social y sostenibilidad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Concepto y evolución de la responsabilidad social empresarial</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Conjunto de políticas y prácticas inicialmente voluntarias, hoy con mediciones y mayor exigencia.</div>
+                  <div class="content-text">Cada empresa debe responder a expectativas de sus stakeholders y a problemáticas locales específicas.</div>
+                  <div class="content-text">Ejemplos regionales: sequía en Tacna, manejo de vicuñas en Ayacucho y respuestas a coyunturas locales.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4430" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:13:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Definición práctica y ambigüedad de la licencia social para operar</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Licencia social no es otorgada por el Estado; es un clima de tranquilidad otorgado por la comunidad.</div>
+                  <div class="content-text">Concepto es frágil: puede perderse ante conflictos y convertirse en pretexto para bloquear actividades.</div>
+                  <div class="content-text">En la práctica la reconstitución de la licencia social suele involucrar acuerdos directos y compensaciones económicas.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4663" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:17:43)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Actividades que contribuyen a obtener licencia social y sostenibilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Prevención y trabajo continuo con la comunidad para mantener condiciones de tranquilidad.</div>
+                  <div class="content-text">Proyectos orientados a problemáticas locales concretas aumentan aceptación y legitimidad.</div>
+                  <div class="content-text">Transparencia, comunicación y respuesta a demandas sociales son imprescindibles para la continuidad.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4852" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:20:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Diseño de proyectos sociales, selección de carreras y conformación de equipos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Sostenibilidad de proyectos y selección de ONG o equipo propio</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Elegir proyectos que la comunidad quiera y que sean sostenibles en el tiempo, con costos razonables.</div>
+                  <div class="content-text">Las ONG contratadas pueden tener limitaciones temporales; a veces es necesario financiar y formar equipo interno.</div>
+                  <div class="content-text">Importancia de planificar financiamiento y continuidad más allá de intervenciones cortas.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=4956" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Perfil profesional del relacionista comunitario y conformación multidisciplinaria</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Debates sobre carreras idóneas: derecho, ingeniería de minas con maestría en relaciones comunitarias, sociología, comunicaciones.</div>
+                  <div class="content-text">Ideal: equipos multidisciplinarios que combinen conocimientos técnicos, legales, sociales y comunicacionales.</div>
+                  <div class="content-text">Actitud, conocimiento del negocio y sensibilidad social son requisitos clave para el equipo.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=5033" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:23:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Importancia de integrar especialistas técnicos en negociaciones con comunidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Preguntas técnicas de la comunidad requieren respuestas de profesionales de mina o geólogos.</div>
+                  <div class="content-text">La presencia de técnicos con experiencia facilita confianza y manejo de negociaciones complejas.</div>
+                  <div class="content-text">Comunicación interna y habilidades de diálogo complementan el conocimiento técnico.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=5242" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:27:22)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Desafíos prioritarios de la minería: agua, empleo, cierre de minas y gobernanza</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Problemas globales y locales en sostenibilidad y gestión del agua</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso del agua crítico en cabeceras de cuenca; necesidad de reducción, reutilización y tecnologías modernas.</div>
+                  <div class="content-text">Zonas áridas como Tacna requieren que empresas atiendan problemas hídricos locales para generar valor.</div>
+                  <div class="content-text">Gestión y monitoreo del recurso hídrico debe ser transparente y participativo con la población.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=5425" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:30:25)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Desarrollo económico local, empleo temporal y dependencia de la empresa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Comunidades aspiran a ser proveedores y beneficiarse de compras locales y empleo.</div>
+                  <div class="content-text">Empleo y compras locales suelen ser temporales y disminuir tras fases de construcción o cierre.</div>
+                  <div class="content-text">Ejemplo: compromisos de compras locales que aumentaron hasta 60% durante construcción, pero luego declinan.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=5609" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:33:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Cierre de minas, sostenibilidad de empresas locales y planificación anticipada</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cierre de mina genera desmovilización de servicios locales y puede causar paros y pérdidas económicas.</div>
+                  <div class="content-text">Empresas locales fomentadas por la minera deben orientarse a independencia y diversificación para sobrevivir al cierre.</div>
+                  <div class="content-text">La planificación de cierre y mitigación de impactos sociales es parte esencial de la gestión responsable.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=5714" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:35:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Monitoreo, alertas tempranas, reportes y ética empresarial</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Distribución de costos y beneficios y políticas de uso de fondos comunitarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Conflictos surgen cuando comunidades prefieren transferencias directas en lugar de proyectos de capital social.</div>
+                  <div class="content-text">La administración de fondos de emergencia (por ejemplo bonos COVID) evidencia tensiones entre gasto inmediato y desarrollo sostenible.</div>
+                  <div class="content-text">Es necesario corregir mecanismos para que inversión social genere capital comunitario en lugar de consumo puntual.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=5848" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:37:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Sistemas de alerta temprana y manejo de conflictos inminentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Alertas tempranas se activan ante indicios de conflicto social por atrasos de pago u otros incumplimientos.</div>
+                  <div class="content-text">Creación de comités y mecanismos para acelerar soluciones y evitar escalamiento a protestas.</div>
+                  <div class="content-text">Cualquier tema que pueda generar conflicto debe ser monitoreado y atendido de forma inmediata.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=6764" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:52:44)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Reportes de sostenibilidad, ética y transparencia en la gestión empresarial</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las empresas realizan reportes de sostenibilidad y balances sociales complementarios al financiero.</div>
+                  <div class="content-text">Temas clave: desempeño ambiental, ética, conflictos de interés, gobernanza y cumplimiento de conducta.</div>
+                  <div class="content-text">La transparencia en acceso a información y la comunicación con stakeholders fortalecen reputación y negociación comercial.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=6836" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:53:56)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Prioridades operativas: comunicación interna, recursos humanos y vigilancia ambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Valor de la comunicación interna y compromiso de trabajadores locales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Comunicar internamente a trabajadores locales ayuda a difundir mensajes adecuados en comunidades.</div>
+                  <div class="content-text">Formación y promoción interna (peón a capataz) agrega valor y reduce rotación del personal local.</div>
+                  <div class="content-text">Recursos humanos debe ir más allá de eventos superficiales y trabajar fidelización sostenible.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7015" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:56:55)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Monitoreo ambiental, calidad del agua y manejo de drenajes en altura</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Monitoreos permanentes permiten informar resultados ambientales de manera participativa.</div>
+                  <div class="content-text">Movimiento de tierras puede afectar manantiales y requerir derivación de aguas con respaldo legal y técnico.</div>
+                  <div class="content-text">Gestión del agua en altitud requiere cuidado especial y cumplimiento de normativas hídricas.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=6285" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:44:45)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Gobernabilidad del sector minero y caracterización de minería artesanal y pequeña escala</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Minería artesanal y pequeña escala presenta riesgos ambientales, condiciones inseguras y exposición a materiales nocivos.</div>
+                  <div class="content-text">Clasificación entre pequeña, mediana y gran minería depende de volumen de producción y estudios ante el ministerio.</div>
+                  <div class="content-text">Existen ventanillas y procedimientos para formalización simplificada de mineros artesanales ante el Ministerio de Energía y Minas.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=6080" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:41:20)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Evolución histórica, indicadores y balance social como herramienta de gestión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Historia y consolidación de equipos de relaciones comunitarias en empresas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Inicialmente el relacionamiento era parte de relaciones públicas u otras áreas; desde 2000-2010 se consolidan equipos especializados.</div>
+                  <div class="content-text">Evolución hacia roles más técnicos y multidisciplinarios en el área social de empresas mineras.</div>
+                  <div class="content-text">Desarrollo profesional del área ha incorporado gestión ambiental, comunicación y prácticas de sostenibilidad.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7137" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Indicadores, balance scorecard y métricas para stakeholders</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso de indicadores para medir prioridades: desarrollo local, medio ambiente, calidad de vida e innovación.</div>
+                  <div class="content-text">El proceso interno del negocio y manejo de impactos operativos son claves para resultados en el balance.</div>
+                  <div class="content-text">Reportes sociales y scorecards ayudan a evaluar desempeño y a informar a inversionistas y comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7080" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Balance social complementario y transparencia en inversiones sociales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El balance social registra proyectos, beneficios y acciones dirigidas a empleados e inversionistas.</div>
+                  <div class="content-text">Incluye inversión social y evidencia su impacto en el negocio y en la comunidad.</div>
+                  <div class="content-text">Difundir resultados y guardar transparencia fortalece confianza y gestión a largo plazo.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7045" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:25)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Orígenes y evolución del área de relaciones comunitarias</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Formación del equipo multidisciplinar dedicado a relaciones comunitarias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Equipos conformados por técnicos de producción, por ejemplo tenerosotecnistas, veterinarios y agrónomos responsables de actividades productivas en la zona.</div>
+                  <div class="content-text">Inclusión de perfiles complementarios como un comunicador, un abogado y un sociólogo para abordar aspectos sociales y legales vinculados al proyecto.</div>
+                  <div class="content-text">Tamaño típico del equipo cercano a 13 personas encargado de manejar integralmente el área de relaciones comunitarias y actividades de vinculación.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7211" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Relación entre relaciones comunitarias y relaciones públicas dentro de la empresa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La "madre" de las relaciones comunitarias se concibe como el área de relaciones públicas que gestiona comunicaciones internas y externas.</div>
+                  <div class="content-text">Funciones principales: gestión humana para obtener la confianza del público y análisis de la opinión pública sobre el proyecto.</div>
+                  <div class="content-text">Objetivo central: construir y mantener confianza entre la empresa, sus trabajadores y la comunidad mediante comunicación estratégica.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7244" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:44)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Ejemplo histórico: el caso de La Oroya como antecedente de conflictos ambientales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona la contaminación por mercurio y otros elementos, y emisiones de gas que afectaron la salud y el ambiente de la población local.</div>
+                  <div class="content-text">El caso generó la denominación de un "punto muerto" debido a la gravedad de la contaminación y la insuficiencia de estándares por parte de empresas explotadoras.</div>
+                  <div class="content-text">Sentencia reciente favorable a la comunidad por daños de contaminación, con muchas víctimas fallecidas antes de conocer la resolución.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7287" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:27)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Análisis situacional y factores que inciden en la gestión social</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Importancia del análisis permanente del contexto coyuntural y de circulación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se debe evaluar no solo la situación local sino también eventos que afecten la circulación de unidades, como paralizaciones o bloqueos de carreteras.</div>
+                  <div class="content-text">Ejemplo: impacto de paralizaciones que impidan transportar concentrados o suministros desde Lima o Arequipa, y el riesgo de saqueos en convoyes.</div>
+                  <div class="content-text">La información oportuna permite tomar decisiones sobre no movilizar material o elegir rutas alternas ante conflictos sociales.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7476" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Evaluación del contexto sociopolítico y su influencia en acciones empresariales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El factor político condiciona acciones; se cita alta rotación presidencial y protestas que impiden la circulación de vehículos en rutas clave.</div>
+                  <div class="content-text">Es necesario monitorear clima social y político en toda la ruta para decidir operaciones logísticas y seguridad del personal.</div>
+                  <div class="content-text">Las decisiones operativas (por ejemplo, no ingresar material) dependen de este análisis sociopolítico y del riesgo de saques o obstrucciones.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7542" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:42)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Cultura organizacional y su relación con la responsabilidad social interna</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La cultura y política interna de la empresa determinan la aplicación de responsabilidad social hacia trabajadores y comunidades.</div>
+                  <div class="content-text">Empresas con fuerte compromiso de responsabilidad social pueden implementar acciones preventivas y planes alternos para mitigar conflictos.</div>
+                  <div class="content-text">La visión y misión empresarial orientan el diseño de planes: gestión social, comunicaciones, riesgos y gestión ambiental.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7641" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:21)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Diagnóstico de temas clave y diseño de planes estratégicos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Identificación de temas que potencialmente generan conflicto social</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Deben identificarse factores como deudas y promesas incumplidas que a la larga generan descontento y conflictos con comunidades.</div>
+                  <div class="content-text">Problemas relacionados con recursos hídricos y afectaciones al agua son mencionados como causas frecuentes de conflicto.</div>
+                  <div class="content-text">El diagnóstico de temas clave orienta medidas preventivas y el diseño de estrategias de vinculación y remediación.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7693" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Diseño de visión, misión y planes estratégicos empresariales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La visión y misión de la empresa orientan el desarrollo de planes operativos y sociales, influyendo en prioridades y recursos asignados.</div>
+                  <div class="content-text">Deben elaborarse planes concretos: plan de gestión social, plan de comunicaciones, plan de riesgos y plan de gestión ambiental.</div>
+                  <div class="content-text">Estos planes se construyen en coherencia con la misión y visión para asegurar acciones integradas y coherentes.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7709" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title">Mapeo de actores como herramienta para la gestión social</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El mapeo de actores permite identificar interlocutores, sus intereses y su posición frente al proyecto para diseñar estrategias específicas.</div>
+                  <div class="content-text">Se utiliza una matriz de riesgos sociales que combina posición (a favor/en contra) con probabilidad y consecuencia del riesgo.</div>
+                  <div class="content-text">Importancia de documentar actores, cargos, origen, área de influencia e intereses para alimentar la matriz descriptiva y el plan de acciones.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7745" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:05)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="20">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">20</span>
+              <span class="section-title">Matriz de riesgos sociales: estructura, escala y aplicación práctica</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.1</span>
+                  <span class="subsection-title">Concepto de matriz de riesgos sociales y escala de probabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Matriz basada en colores para identificar posición de actores: verde (a favor), amarillo (intermedio) y rojo (en contra).</div>
+                  <div class="content-text">Escala de certeza o probabilidad de ocurrencia del riesgo: 5 (siempre), 4 (muy probable), 3 (posible), 2 (raro) y 1 (muy raro).</div>
+                  <div class="content-text">La evaluación de probabilidad se combina con la valoración de consecuencias para determinar nivel de riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7824" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.2</span>
+                  <span class="subsection-title">Escala de consecuencias y criterios para clasificar impactos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Consecuencias clasificadas numéricamente: 1 irrelevante, 2 menor, 3 moderado, 4 mayor y 5 muy grave, dependiendo de daños a personas, equipos o medio ambiente.</div>
+                  <div class="content-text">Ejemplo de incendio en campamento como riesgo con consecuencias graves si afecta a personas, o menor si solo daña instalaciones.</div>
+                  <div class="content-text">Clasificación permite priorizar riesgos que requieren acciones inmediatas y distinguir eventos controlables de eventos críticos.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=7902" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:42)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.3</span>
+                  <span class="subsection-title">Aplicación práctica: ejemplos de riesgos y cómo se interpretan en la matriz</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Bloqueo de pista de corta duración (por una familia) puede ser probable pero con consecuencia irrelevante, catalogado como riesgo bajo.</div>
+                  <div class="content-text">Deslizamientos en zonas altas cercanas a campamentos pueden ser raros pero muy graves, resultando en riesgo intermedio por alta consecuencia.</div>
+                  <div class="content-text">El análisis contextual y la valoración por probabilidad y consecuencia generan un puntaje que define nivel de riesgo y acciones a tomar.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=8014" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:13:34)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="21">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">21</span>
+              <span class="section-title">Matriz descriptiva de actores y evolución temporal del clima social</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.1</span>
+                  <span class="subsection-title">Estructura de la matriz descriptiva: campos y ejemplos de registro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Campos típicos: actores, cargo, origen, área de influencia, área de interés, grupo al que pertenece y redes de apoyo.</div>
+                  <div class="content-text">Ejemplo: artesana líder, presidenta del comité de artesanos, origen comunidad, área de influencia directa y su interés en temas sociales, proveedores y culturales.</div>
+                  <div class="content-text">Registro de mensajes de stakeholders y posición respecto al proyecto permiten medir grado de apoyo y riesgo asociado.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=8235" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:17:15)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.2</span>
+                  <span class="subsection-title">Evaluación del clima social y posicionamiento de actores con valores y colores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cada actor recibe una posición (a favor, intermedio, en contra) y se le asignan valores para probabilidad y consecuencia que generan un puntaje final.</div>
+                  <div class="content-text">Ejemplo: una regidora con intereses sociales y ambientales que apoya al alcalde puede obtener un nivel de riesgo medio por sus valores asignados.</div>
+                  <div class="content-text">Los resultados se representan con colores en gráficas para facilitar comprensión y seguimiento por gerencias.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=8323" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:18:43)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.3</span>
+                  <span class="subsection-title">Seguimiento temporal y contabilización de actores según postura</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Registro mensual y anual del número de actores, clasificándolos en a favor, intermedio y en contra para observar tendencias.</div>
+                  <div class="content-text">Ejemplo de conteo: en marzo se registraron 66 actores, 54 a favor, ocho en intermedio y cuatro en contra, mostrando evolución en la conflictividad.</div>
+                  <div class="content-text">Monitoreo continuo permite identificar aumentos en la oposición y diseñar medidas para reducir la cantidad de personas en contra del proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=8394" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:54)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="22">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">22</span>
+              <span class="section-title">Cierre de la clase, preguntas finales y organización de próximas sesiones</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.1</span>
+                  <span class="subsection-title">Interacción final con estudiantes y cierre de temas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se solicita si hay consultas finales sobre el contenido presentado y se procede al cierre ante la ausencia de preguntas.</div>
+                  <div class="content-text">El profesor agradece la participación de alumnos y asistentes mencionados por su colaboración durante la sesión.</div>
+                  <div class="content-text">Se enfatiza la importancia del material revisado y se concluye la exposición sobre gestión social y riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=8546" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:22:26)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.2</span>
+                  <span class="subsection-title">Información administrativa: grabación, próxima sesión y contactos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Aviso sobre el envío próximo de la grabación de la clase para repasar puntos que no quedaron claros.</div>
+                  <div class="content-text">Anuncio de la próxima sesión el miércoles 3 de diciembre en el mismo horario, recomendando ingreso anticipado.</div>
+                  <div class="content-text">Presentación en pantalla de números de contacto (Domín) para consultas durante la semana y despedida final.</div>
+                  <a href="https://www.youtube.com/watch?v=w9RUACM5Bd0&start=8598" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:23:18)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 11: RESPONSABILIDAD SOCIAL, RELACIONES COMUNITARIAS Y MANEJO DE CONFLICTOS - 1RA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

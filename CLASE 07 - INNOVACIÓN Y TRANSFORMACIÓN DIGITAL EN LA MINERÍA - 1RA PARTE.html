@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción a la sesión y objetivo del diplomado</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación de la sesión y coordinación organizativa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Saludos iniciales del moderador y presentación del inicio de la sesión siete del diplomado Gestión Minera.</div>
+                  <div class="content-text">Indicación de la asesora académica para consultas en chat y micrófonos durante la clase.</div>
+                  <div class="content-text">Cedido el pase al profesor Gonzalo para iniciar la exposición presencial y virtual.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=223" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:03:43)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Verificación de asistencia y disposición para preguntas previas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor consulta si existen dudas o inquietudes sobre clases previas relacionadas con logística antes de comenzar el tema del día.</div>
+                  <div class="content-text">Respuestas de los asistentes confirmando que todo está conforme y listos para iniciar la clase.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=675" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:11:15)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Objetivo general de la clase y estructura del contenido</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Introducción al tema: innovación y transformación digital en la minería, primera parte.</div>
+                  <div class="content-text">ÍNDICE previsto: principios y tecnologías clave de 4.0, pirámide de automatización, aplicaciones en minería y beneficios de la automatización en minería.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=762" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:42)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Principios y tecnologías clave de la Industria 4.0 aplicadas a la minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Definición de Industria 4.0 y automatización 4.0</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Industria 4.0 como integración de tecnologías digitales avanzadas: Internet de las cosas (IoT), análisis de datos, inteligencia artificial y sistemas ciberfísicos para optimizar procesos productivos en tiempo real.</div>
+                  <div class="content-text">Automatización 4.0 definida como la aplicación de esas tecnologías para controlar, optimizar y gestionar procesos industriales de forma autónoma y conectada en tiempo real.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=767" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Tecnologías centrales mencionadas y su rol en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Inteligencia artificial: machine learning y modelos generativos para análisis, predicción y toma de decisiones automatizadas.</div>
+                  <div class="content-text">Manufactura aditiva (impresión 3D) y ensamblaje de componentes como soporte en repuestos y prototipado.</div>
+                  <div class="content-text">IoT y sensores inteligentes para conectar equipos, máquinas y personas en tiempo real dentro de la operación minera.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=816" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:13:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Tecnologías de información y soporte computacional</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Realidad aumentada y realidad virtual (AR/VR) para visualización, entrenamiento y simulaciones en ambientes mineros.</div>
+                  <div class="content-text">Analítica avanzada y Big Data para procesar grandes volúmenes de datos operativos.</div>
+                  <div class="content-text">Computación en la nube, edge computing (computación en el borde) e infraestructura industrial y blockchain como herramientas de soporte y seguridad de datos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=900" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:00)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Pirámide de automatización y flujo de información en la operación minera</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Estructura de la pirámide: capas desde instrumentación hasta ERP</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Base: red de campo o instrumentación con sensores que miden variables físicas y ambientales en equipos y procesos.</div>
+                  <div class="content-text">Nivel 1: red de control con PLCs y dispositivos que ejecutan acciones de control sobre la base de la instrumentación.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=934" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Capas superiores: supervisión, operación y sistemas de información</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Red de supervisión (SCADA/HMI) para monitoreo en tiempo real y visualización de variables y alarmas desde el control.</div>
+                  <div class="content-text">Red de operación (MES) que centraliza y ejecuta la información operativa y alimenta decisiones tácticas y de producción.</div>
+                  <div class="content-text">Red de información (ERP) que integra datos de toda la empresa, incluyendo compras, ventas, contabilidad y datos operativos para gestión integral.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=973" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Flujo de datos y aplicación de IA para mantenimiento predictivo y planificación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sensores en equipos mineros (excavadoras, perforadoras) generan datos que pasan por control y supervisión hasta el ERP.</div>
+                  <div class="content-text">Con Big Data e IA se realiza análisis histórico y predictivo para anticipar fallas, gestionar inventarios y planificar compras y repuestos con lead times reales.</div>
+                  <div class="content-text">Ejemplos de beneficios: reducción de tiempos de inactividad, optimización de inventarios y planificación de demanda basada en datos tiempo real.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=1018" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Aplicaciones prácticas de tecnologías 4.0 en la minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Internet de las cosas (IoT) para monitoreo y optimización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dotación de sensores inteligentes a equipos para monitoreo en tiempo real de variables como temperatura, nivel, distancia y vibración.</div>
+                  <div class="content-text">Conectividad en red que permite que los datos vayan a la nube para centralizar la información y habilitar análisis avanzados.</div>
+                  <div class="content-text">Uso de la información para generar alertas tempranas y activar procesos automáticos como pedidos en módulos de compras cuando se detectan tendencias de falla.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=1164" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:19:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Analítica avanzada y gemelos digitales (digital twins) para simulación y optimización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Recolección masiva de datos operativos que alimentan modelos predictivos y de optimización de producción.</div>
+                  <div class="content-text">Desarrollo de gemelos digitales que duplican la base de datos operativa en un entorno virtual para simular escenarios y evaluar impactos de cambios en equipos o procesos.</div>
+                  <div class="content-text">Aplicaciones: evaluar incorporación de equipos, estimación de costos asociados y proyección de fallas bajo distintos escenarios.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=1276" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:21:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Uso de IA y herramientas para la productividad académica y profesional</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplos de Edumín y uso de IA para generar videos resumen automatizados, transcripciones y notas de clase mediante herramientas tipo notebook AI (notebook LM, Gemini).</div>
+                  <div class="content-text">Ventajas de herramientas que permiten cargar documentos (Word, PDF, Sheets) para análisis y consultas enfocadas en fuentes internas, reduciendo alucinaciones en respuestas.</div>
+                  <div class="content-text">Distinción entre IA para empresas y IA para profesionales: foco en análisis de información, productividad personal y automatización de tareas de escritorio.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=1347" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:22:27)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Sistemas autónomos, herramientas educativas y recomendaciones prácticas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Vehículos y sistemas autónomos en minas para transporte e inspección</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Implementación de vehículos autónomos para transporte de minerales y material pesado, y drones para inspección de infraestructuras y monitoreo ambiental.</div>
+                  <div class="content-text">Sistemas robotizados para tareas como perforación, voladura y manejo de materiales, operables de forma remota o autónoma.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=1812" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Herramientas IA aplicadas a la educación y ejemplos concretos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso de notebooks y plataformas de IA para generar contenidos educativos, videos y mapas mentales automáticamente a partir de grabaciones y documentos de clase.</div>
+                  <div class="content-text">Disponibilidad de versiones gratuitas y de pago de herramientas (Gemini, notebook LM) y recomendaciones para estudiantes sobre pruebas de cuentas profesionales gratuitas como Google Pro para estudiantes.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=1347" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:22:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Consejos de adopción personal y profesional de IA</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Recomendación de enfocarse en IA que mejore la productividad personal para profesionales de escritorio (análisis de estados financieros, resúmenes de video).</div>
+                  <div class="content-text">Importancia de aprender herramientas no-code (sin programación) para crear aplicaciones y automatizaciones útiles en el trabajo diario.</div>
+                  <div class="content-text">Advertencia práctica: la IA no reemplaza la experiencia humana, sino que potencia la productividad; quien use mejor la IA puede aumentar su competitividad profesional.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=1482" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:24:42)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Beneficios de la automatización y actividad práctica propuesta para los alumnos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Beneficios operativos y económicos de implementar IoT y automatización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Aumento de eficiencia operativa mediante optimización de procesos, reducción de tiempos de inactividad y aumento de productividad en operaciones mineras.</div>
+                  <div class="content-text">Reducción de costos operativos gracias a optimización de inventarios, planificación oportuna de compras y disminución en mantenimientos correctivos.</div>
+                  <div class="content-text">Mejora en seguridad laboral al reducir exposición de trabajadores a condiciones peligrosas mediante robots y vehículos autónomos; eficiencia energética mediante gestión inteligente del consumo.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=2159" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:35:59)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Propuesta de caso práctico y dinámica de trabajo en grupos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Asignación de un trabajo práctico: diseñar una solución aplicando tecnologías vistas para resolver una problemática concreta en minería.</div>
+                  <div class="content-text">Instrucciones: formar grupos, usar herramientas digitales o IA para investigar, plantear tecnologías a usar, describir impacto y cómo solucionan la problemática, y redactar en Word o Excel el caso.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=2281" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:38:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Organización de la actividad de aula y logística de salones virtuales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">División de la clase en dos grupos con salas (breakout rooms) para desarrollar el caso práctico en 30 minutos usando IA u otras herramientas.</div>
+                  <div class="content-text">Recomendación de que un miembro del grupo tome notas y consolide el entregable en un documento; no es necesario que sea muy técnico, se valora la propuesta aplicada.</div>
+                  <div class="content-text">Indicación final para ingresar a las salas asignadas y comenzar el trabajo grupal, con seguimiento del profesor y cierre de la sesión hacia la próxima clase.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=2324" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:38:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Presentación de la segunda parte del curso y objetivos generales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Introducción a la temática de innovación y transformación digital aplicada a la minería responsable</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Explicación de que la minería responsable del siglo XXI requiere innovación tecnológica para optimizar procesos, minimizar impactos y maximizar valor compartido.</div>
+                  <div class="content-text">Mención de desafíos específicos que enfrenta la minería peruana, como variabilidad de leyes de mineral, profundidad de yacimientos, escasez de agua y exigencias socioambientales crecientes.</div>
+                  <div class="content-text">Señalamiento de la necesidad de armonizar desarrollo con bienestar social e integridad ambiental como eje de la transformación tecnológica.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=4893" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:21:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Índice de contenidos y principales ejes temáticos de la segunda parte</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Listado de temas: innovaciones tecnológicas, formación digital, gestión de recursos naturales, gobernanza y gestión de riesgos, transparencia y tendencias futuras como economía circular y descarbonización.</div>
+                  <div class="content-text">Enfoque en cómo la tecnología es motor de eficiencia, seguridad y menor impacto ambiental en operaciones mineras.</div>
+                  <div class="content-text">Objetivo de comprender tecnologías disruptivas aplicadas desde la prospección hasta el cierre de mina.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=4944" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Contextualización del rol estratégico de la tecnología en la minería peruana</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tecnología como habilitador estratégico, no un lujo, para afrontar retos geográficos y sociales particulares del país.</div>
+                  <div class="content-text">Uso de tecnología para gestión eficiente de recursos críticos como agua y energía, reducción de huella ecológica y mejora de la seguridad laboral.</div>
+                  <div class="content-text">Importancia de la adopción y adaptación de tecnologías de vanguardia para la sostenibilidad y competitividad global del sector.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=4985" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:23:05)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Gobernanza, riesgos, ética y tendencias futuras para una minería sostenible y digitalizada</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Gobernanza, gestión proactiva de riesgos y transparencia en operaciones digitales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Enfoque en la gestión proactiva de riesgos como base para la confianza y viabilidad operativa de proyectos mineros digitalizados.</div>
+                  <div class="content-text">Papel de la transparencia y la ética en la gobernanza para asegurar aceptabilidad social y cumplimiento normativo en la implementación tecnológica.</div>
+                  <div class="content-text">Necesidad de monitoreo continuo, rendición de cuentas y mecanismos de control integrados en plataformas digitales.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=4956" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Adaptación a economía circular, descarbonización y generación de valor compartido</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tendencias futuras relacionadas con la economía circular aplicadas a minería: reducción de residuos, reciclaje y uso eficiente de recursos.</div>
+                  <div class="content-text">Proyección de la descarbonización como objetivo estratégico mediante eficiencia energética, electrificación de flotas y reducción de emisiones.</div>
+                  <div class="content-text">Generación de valor compartido para comunidades locales a través de empleo calificado, transferencia tecnológica y programas de desarrollo.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=4967" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Retos formativos y sociales ante la transformación digital del sector minero</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Importante reto educativo para formar profesionales capaces de operar en un entorno con nuevas funciones y puestos de trabajo emergentes.</div>
+                  <div class="content-text">Necesidad de programas de reconversión laboral, capacitación técnica y alianzas entre Estado, empresas y centros educativos para inclusión de la población local.</div>
+                  <div class="content-text">Observación de que muchos estudiantes hoy no saben qué puestos existirán en el futuro, lo que aumenta la responsabilidad institucional en formación orientada a la digitalización.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6220" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:43:40)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.4</span>
+                  <span class="subsection-title">Panorama futuro inmediato y próximos pasos tecnológicos en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tendencia hacia camiones autónomos duales y la proyección de que en el futuro no contarán con cabina, con mejor distribución de cargas y mayor seguridad.</div>
+                  <div class="content-text">Paso intermedio esperado: teleoperación remota de palas y posteriormente integración completa entre palas y camiones para formar sistemas autónomos cooperativos.</div>
+                  <div class="content-text">Incremento gradual del uso de IoT e IA para planificación, mantenimiento y operación autónoma, con reemplazo parcial de funciones humanas por sistemas inteligentes.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6030" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:40:30)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Automatización, robótica y flotas autónomas aplicadas a operaciones mineras</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Definición y alcance de la automatización y robótica avanzada en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Integración de sistemas ciberfísicos, inteligencia artificial y control remoto para ejecutar tareas complejas con mínima intervención humana.</div>
+                  <div class="content-text">Aplicaciones que incluyen flotas autónomas de acarreo, perforación automatizada, automatización de plantas de procesamiento e inspecciones robotizadas.</div>
+                  <div class="content-text">Uso intensivo de drones para mapeos geo-espaciales y monitoreo en superficie y subterráneo.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=5076" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:24:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Ejemplos de implementación práctica y casos en la minería peruana</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso Keylaveco (Quellaveco): camiones autónomos gestionados desde centro de operaciones integrado, con sistemas de percepción por sensores y capas de seguridad que detienen el vehículo ante obstáculos imprevistos.</div>
+                  <div class="content-text">Ejemplos de empresas usando perforadoras automatizadas y drones para monitoreo topográfico detallado y operaciones remotas, como Antamina.</div>
+                  <div class="content-text">Uso de drones en minas para mapeo 3D, con protección física del drone (jaula 360) para operar en entornos con riesgos de colisión.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=5271" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:27:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Beneficios operativos y económicos de la autonomía vehicular en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Incremento aproximado del 10% en productividad con flotas autónomas debido a mejor disponibilidad, mayor utilización y regularidad en la producción.</div>
+                  <div class="content-text">Reducción de costos de producción por menor CapEx necesario en flota, menor consumo de llantas (hasta 40% más vida útil) y ahorro en combustible (~5%).</div>
+                  <div class="content-text">Mejora en predictibilidad y uniformidad de la producción, y ventajas en seguridad al retirar personal de zonas de riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=5776" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:36:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.4</span>
+                  <span class="subsection-title">Impacto en planificación, mantenimiento y roles laborales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Integración del Internet de las Cosas (IoT) y la inteligencia artificial para recolección de datos de equipos y planificación automatizada del mantenimiento.</div>
+                  <div class="content-text">Transformación de roles laborales: reducción de operadores presenciales, aumento de demandad por controladores remotos, especialistas en mantenimiento y desarrolladores de sistemas.</div>
+                  <div class="content-text">Necesidad de reconversión profesional y de educación para que la población local pueda acceder a nuevas oportunidades en la era digital.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6017" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:40:17)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Aplicaciones de drones, robótica y sistemas autónomos en seguridad, monitoreo y logística</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Uso de drones para exploración, monitoreo ambiental, seguridad y topografía</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Drones empleados en tareas peligrosas o de difícil acceso para explorar zonas remotas y asistir a geólogos en identificación de minerales.</div>
+                  <div class="content-text">Monitoreo de calidad del aire y emisiones, apoyo en operaciones de búsqueda y rescate, vigilancia de perímetros y detección de anomalías con cámaras térmicas.</div>
+                  <div class="content-text">Generación de modelos 3D y mapeos topográficos de alta resolución para planificación de producción y prevención de deslizamientos o socavones.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6798" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:53:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Robots y aplicaciones robóticas en mantenimiento predictivo y operaciones de planta</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Robots para medición de temperatura en polines y accesorios de fajas transportadoras, permitiendo mantenimiento predictivo y reducción de fallas inesperadas.</div>
+                  <div class="content-text">Aplicaciones robóticas en gestión de plantas y carguío, contribuyendo a una operación más autónoma y segura con soporte de sistemas de control distribuido e inteligencia artificial.</div>
+                  <div class="content-text">Ejemplos de robots que realizan tareas repetitivas en almacenes o plantas, aumentando productividad y reduciendo exposición humana a riesgos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6672" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:51:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Drones y robótica aplicada a logística y almacenes inteligentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Automatización de procesos logísticos: entrada de pallets, preparación de pedidos, picking automatizado y embalaje con sistemas robotizados.</div>
+                  <div class="content-text">Diferenciación entre AGV (vehículos guiados automatizados) y AMR (robots móviles autónomos) en función de flexibilidad, instalación y casos de uso en almacenes dinámicos.</div>
+                  <div class="content-text">Beneficios económicos y de gestión: reducción de almacenamiento en tienda, optimización del picking, control de inventarios y entrega precisa gracias a sistemas integrados RFID y visión artificial.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6902" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:55:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.4</span>
+                  <span class="subsection-title">Ejemplos corporativos y de transformación digital en minería subterránea y superficial</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Codelco: implementación de LHD semiautónomos y CableTech para operaciones subterráneas, reducción de exposición al riesgo y aumento de productividad.</div>
+                  <div class="content-text">Descripción del concepto semiautónomo: trayectos automáticos con operatividad de carga teleoperada desde centros remotos, permitiendo control simultáneo de varios equipos por un mismo operador.</div>
+                  <div class="content-text">Impacto positivo en calidad de vida de trabajadores y reducción de costos de producción a través de mayor eficiencia operativa.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6505" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:48:25)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Innovaciones en almacenes, gestión de inventarios y futuro de la robótica colaborativa</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Evolución hacia almacenes inteligentes totalmente automatizados y sus componentes tecnológicos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Reemplazo de procesos manuales por cadenas automatizadas que incluyen AGV/AMR, cintas, sistemas de picking automatizado y embalar automático.</div>
+                  <div class="content-text">Importancia del análisis de líneas, referencias, clientes y estacionalidades para diseñar soluciones de hardware y software que cumplan pedidos con precisión.</div>
+                  <div class="content-text">Concepto de jerarquización y posicionamiento aleatorio de productos controlado por software de gestión de almacenes (WMS).</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=6936" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:55:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Ventajas económicas y de gestión de almacenes robotizados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ahorros en costos de almacenamiento y eficiencia en la preparación de pedidos para retail y e-commerce.</div>
+                  <div class="content-text">Incremento de productividad mediante robots colaborativos (cobots) y sistemas de localización que permiten optimizar rutas internas y operaciones de picking.</div>
+                  <div class="content-text">Uso de visión artificial, RFID y sensores para control en tiempo real de inventarios y trazabilidad de productos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7005" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:56:45)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Tendencias futuras en logística: drones y logística 4.0</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Integración de drones con sistemas avanzados de datos para gestión de inventarios, seguridad en centros de distribución y reducción de tiempos de entrega.</div>
+                  <div class="content-text">Ejemplos de equipos y sensores aplicados en logística: drones con sensores de alta precisión, cámaras térmicas y sensores semipesados para inspección y control perimetral.</div>
+                  <div class="content-text">Proyección de centros de distribución con vuelos programados y sistemas autónomos que optimizan la cadena de suministro en el marco de la logística 4.0.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7135" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:55)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.4</span>
+                  <span class="subsection-title">Consideraciones sociales y regulatorias sobre automatización y robótica en almacenes y logística</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Debate sobre la aceptación social y la evolución de la sociedad frente a la reducción de interacción humana en procesos de compra y entrega.</div>
+                  <div class="content-text">Necesidad de definir marcos regulatorios, políticas laborales y programas de formación para la reconversión profesional ante la adopción masiva de tecnologías automatizadas.</div>
+                  <div class="content-text">Importancia de la coordinación entre empresas, instituciones educativas y el Estado para garantizar acceso a educación y oportunidades en la nueva economía digital.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7040" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:20)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Innovaciones en logística y drones para entrega y respuesta humanitaria</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Descripción del DJI Flycard y su propósito en delivery y servicios de emergencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El DJI Flycard es un equipo diseñado para delivery que reduce tiempos de entrega y costos operativos en empresas logísticas mediante vuelos autónomos y precisión en la entrega.</div>
+                  <div class="content-text">Además de servicios comerciales, contribuye a la red hospitalaria al transportar suministros médicos y puede llevar ayuda a zonas de desastre donde el acceso terrestre es limitado.</div>
+                  <div class="content-text">La rapidez, precisión y eficiencia de los drones están transformando industrias enteras y mejorando la cadena de suministro mediante entregas oportunas.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7202" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Impacto operativo de drones en la cadena de suministro y ahorro de costos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El uso de aeronaves y matrices 3D facilita la reducción de tiempos y costos para empresas, optimizando procesos logísticos y reduciendo dependencias de transporte terrestre tradicionales.</div>
+                  <div class="content-text">Estas tecnologías permiten integrar etapas de la cadena de suministro, mejorando la visibilidad y tiempos de respuesta ante fluctuaciones en demanda o emergencias.</div>
+                  <div class="content-text">La implementación contribuye a una logística más resiliente y escalable, especialmente en escenarios con infraestructura limitada.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7207" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:07)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Llamado a la audiencia para informarse sobre aplicaciones de drones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Invitación a suscribirse y mantenerse atento a nuevos videos que muestran cómo los drones ayudan a distintas industrias.</div>
+                  <div class="content-text">Promoción del interés por conocer casos de uso y beneficios operativos para empresas y servicios públicos.</div>
+                  <div class="content-text">Comunicación de contenido educativo continuo sobre tecnologías aplicadas a la logística y emergencias.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7232" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Aplicaciones de inteligencia artificial en logística y gestión de la cadena de suministro</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Definición funcional y componentes de la inteligencia artificial aplicada a logística</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La IA otorga a los sistemas capacidad de tomar decisiones inteligentes y ejecutar operaciones automatizadas sin intervención humana constante.</div>
+                  <div class="content-text">Componentes clave: algoritmos que optimizan tareas, software que ejecuta instrucciones precisas y machine learning que permite a máquinas aprender de datos históricos y mejorar procesos progresivamente.</div>
+                  <div class="content-text">Estos elementos combinados elevan el nivel operativo de sistemas logísticos, permitiendo automatización y adaptabilidad ante variaciones del mercado.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7247" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Aplicaciones concretas: forecasting, automatización de almacenes y picking autónomo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La predicción de tendencias de consumo y forecasting de ventas permite organizar operaciones logísticas en función de previsiones certeras del comportamiento del mercado.</div>
+                  <div class="content-text">En almacenes, la robótica y el software de gestión (SGA) permiten colocar mercancía y preparar pedidos de forma autónoma, incrementando velocidad y reduciendo errores humanos.</div>
+                  <div class="content-text">El picking autónomo y la coordinación entre robots y sistemas reducen tiempos de preparación de pedidos y aumentan la productividad operativa.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7341" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Optimización de rutas y gestión en tiempo real mediante IA</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La IA procesa información de tráfico actualizada para trazar rutas más eficientes y modificar itinerarios en tiempo real, optimizando entregas y reduciendo retrasos.</div>
+                  <div class="content-text">La integración global de información en la cadena de suministro permite automatizar procesos como emisión de órdenes de abastecimiento y seguimiento preciso de pedidos.</div>
+                  <div class="content-text">Mantenimiento de inventarios en tiempo real y emisión instantánea de órdenes aumentan la capacidad de respuesta ante variaciones de demanda.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7382" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.4</span>
+                  <span class="subsection-title">Ventajas empresariales de incorporar IA en logística</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mejora de calidad y precisión en la cadena de suministro, con reducción de errores en eslabones como almacenaje y transporte.</div>
+                  <div class="content-text">Incremento de rentabilidad y productividad al liberar a los profesionales de tareas repetitivas para centrarse en tareas organizativas y estratégicas.</div>
+                  <div class="content-text">Automatización de operaciones repetitivas mediante sistemas con capacidad de aprendizaje, aportando valor añadido al trabajo humano y reduciendo costes operativos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7420" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:40)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Machine learning y predicción para optimizar transporte de carga y flotas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Tipos de carga y retos en la planificación del transporte</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se distinguen dos tipos principales de carga: volumen constante (reposición a almacenes/tiendas) y carga con variación aleatoria (envíos por fechas especiales).</div>
+                  <div class="content-text">La carga de volumen normal permite estimaciones más estables para calcular número de camiones, mientras que la carga aleatoria provoca variaciones que afectan la eficiencia operativa.</div>
+                  <div class="content-text">Eventos como Navidad generan picos de demanda que, sin previsión, producen retrasos y daños reputacionales y económicos para empresas de transporte.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7510" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Soluciones basadas en machine learning para previsión de picos y variaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Machine learning permite predecir variaciones en variables de demanda usando datos históricos y características de eventos, anticipando necesidades de capacidad.</div>
+                  <div class="content-text">Con datos multi-anuales se modelan efectos de fechas especiales y días festivos, optimizando la asignación de recursos y evitando saturaciones.</div>
+                  <div class="content-text">La predicción posibilita planificar con mayor exactitud la flota necesaria y el uso de vehículos auxiliares para mantener tiempos de entrega.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7627" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:07)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Optimización de rutas y cargas para transportistas menores mediante algoritmos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Soluciones de machine learning ayudan a transportistas a localizar cargas en la zona, combinar múltiples cargas y planificar descargas parciales para mejorar eficiencia.</div>
+                  <div class="content-text">Estrategias colaborativas permiten que una parte de la carga sea recogida por otro transportista en ruta, reduciendo viajes en vacío y aumentando ingresos de transportistas menores.</div>
+                  <div class="content-text">Estas técnicas contribuyen a mejorar la rentabilidad del transporte de carga, sector con márgenes reducidos, mediante optimización de trayectos y cargas combinadas.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7651" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:31)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.4</span>
+                  <span class="subsection-title">Ventajas del procesamiento computacional frente al cálculo humano en logística compleja</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los computadores procesan grandes cantidades de variables simultáneamente, encontrando patrones y soluciones que serían inviable resolver manualmente.</div>
+                  <div class="content-text">Machine learning maneja múltiples fuentes de datos y variables para calcular estrategias óptimas de distribución y rutas en tiempo real.</div>
+                  <div class="content-text">Las decisiones automatizadas mejoran la velocidad de respuesta y la eficiencia operativa frente a métodos tradicionales dependientes del cálculo humano.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7696" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:16)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Predictive Analytics y Big Data aplicados a gestión de almacenes y transporte</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Concepto de Predictive Analytics y su relación con Big Data</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Predictive Analytics es un proceso que utiliza datos históricos y distintos métodos de análisis para generar pronósticos sobre eventos futuros.</div>
+                  <div class="content-text">Cuantos más datos y mayor alcance temporal tengan las bases, mayor es el potencial predictivo; de ahí la relación estrecha con Big Data.</div>
+                  <div class="content-text">Se aplican algoritmos estadísticos y matemáticos para identificar correlaciones en conjuntos de datos y calcular probabilidades de ocurrencia de eventos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7736" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:56)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Diferencias entre reporting clásico y análisis predictivo para la toma de decisiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El reporting analiza la situación actual, mientras que Predictive Analytics anticipa futuros escenarios y permite acciones proactivas.</div>
+                  <div class="content-text">Los modelos predictivos generan KPI y aprendizaje continuo a partir de interacciones en el almacén, facilitando medidas rápidas y dirigidas.</div>
+                  <div class="content-text">La calidad de las predicciones depende de la integridad y calidad de los datos suministrados al sistema.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7804" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Aplicaciones en transporte y logística para optimizar rutas y reducir viajes en vacío</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Predictive Analytics permite optimizar rutas de transporte y minimizar desplazamientos sin carga (viajes en vacío), incrementando la eficiencia logística.</div>
+                  <div class="content-text">En logística, facilita la planificación de inventarios y la elaboración de previsiones de demanda más precisas para reducir costos y faltantes.</div>
+                  <div class="content-text">La combinación de técnicas predictivas con machine learning mejora la gestión integral de la cadena de suministro.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7859" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:59)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.4</span>
+                  <span class="subsection-title">Importancia de la integridad de datos para la calidad predictiva</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La precisión de cualquier predicción está limitada por la calidad y completitud de los datos disponibles; una predicción solo será tan buena como los datos que alimentan al sistema.</div>
+                  <div class="content-text">Mantener procesos de captura y limpieza de datos robustos es esencial para obtener resultados confiables.</div>
+                  <div class="content-text">La comparación con métodos tradicionales muestra que el análisis predictivo permite gestionar múltiples variables simultáneamente, algo impracticable manualmente.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7904" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Digitalización, analítica industrial y plataformas integradas en minería y producción</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Genix y monitoreo remoto de minas con integración multidimensional</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Genix es una suite de ABB que integra múltiples sistemas de operación, recursos humanos, finanzas, geología y seguridad para el monitoreo remoto de faenas mineras.</div>
+                  <div class="content-text">Permite correlacionar datos directos e indirectos para generar un ambiente más seguro, reducir personal en sitio y aumentar productividad.</div>
+                  <div class="content-text">La conectividad remota y digitalización mejoran la calidad de los datos para toma de decisiones multidimensionales y precisas.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=7941" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Beneficios de digitalizar operaciones mineras para sustentabilidad y control de costos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La digitalización permite optimizar consumo energético, avanzar en compromisos medioambientales y reducir costos operativos mediante mejores datos.</div>
+                  <div class="content-text">Integrar información operacional, de ingeniería y tecnología facilita informes de sustentabilidad y mejores decisiones en tiempo real.</div>
+                  <div class="content-text">La tecnología ayuda a alcanzar objetivos de minería más sostenible y visibilizar el desempeño frente a estándares corporativos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8063" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:14:23)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Bruna: plataforma de IA para gestión productiva en industrias con variabilidad de materia prima</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Bruna es una plataforma de inteligencia artificial para gestión productiva que aborda la incertidumbre en la calidad de materia prima en acuicultura, agricultura, minería y manufactura.</div>
+                  <div class="content-text">Cuenta con módulos de Predicción, Optimización y Blending para anticipar comportamiento de materia prima, simular escenarios productivos y sugerir mezclas dinámicas.</div>
+                  <div class="content-text">Resultados esperados incluyen reducción de consumo de agua y energía, disminución de costos, mayor capacidad productiva y planificación más rápida.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8124" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.4</span>
+                  <span class="subsection-title">Aplicaciones de Bruna: predicción, optimización y mezcla dinámica para cumplimiento contractual</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Predicción: capacidad de predecir con alto grado de acierto el comportamiento de variables temporales y su impacto en producto final.</div>
+                  <div class="content-text">Optimización: simula escenarios para encontrar planes de producción que satisfagan compromisos comerciales con máxima rentabilidad.</div>
+                  <div class="content-text">Blending: sugiere recetas dinámicas de materias primas para cumplir contratos sin excesos de calidad y con costos productivos y logísticos mínimos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8163" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:16:03)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Mantenimiento predictivo, realidad aumentada y sostenimiento 4.0 en mantenimiento industrial</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Evolución del mantenimiento desde correctivo hasta predictivo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El mantenimiento evolucionó de correctivo (reactivo) a preventivo (planificado) y ahora a predictivo, donde sensores y IA pronostican fallos antes de ocurrir.</div>
+                  <div class="content-text">Sistemas recopilan datos de estado y técnicas de IA anticipan cuándo se producirá una falla, permitiendo intervenciones programadas.</div>
+                  <div class="content-text">Esta transición mejora la disponibilidad de equipos y reduce tiempos de inactividad no planificados.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8267" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:17:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Herramientas de apoyo a operadores: asistentes virtuales y realidad aumentada</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Indra aplica asistentes virtuales que guían paso a paso en procedimientos de mantenimiento, reduciendo errores y aumentando disciplina operativa.</div>
+                  <div class="content-text">Tecnologías de realidad aumentada y virtual facilitan las tareas de mantenimiento, proporcionando información contextual al operario.</div>
+                  <div class="content-text">Estas herramientas forman parte del sostenimiento 4.0, aplicando tecnologías disruptivas de industria 4.0 al mantenimiento de sistemas.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8302" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:18:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Beneficios del mantenimiento predictivo para sistemas complejos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sistemas cada vez más complejos requieren técnicas avanzadas para mantener funcionalidad y evitar fallos críticos.</div>
+                  <div class="content-text">El mantenimiento predictivo reduce costos asociados a paradas imprevistas y optimiza la programación de intervenciones.</div>
+                  <div class="content-text">Integrar sensores, IA y soporte digital mejora la eficiencia operativa y la seguridad en operaciones industriales.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8332" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:18:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Gemelos digitales y plataformas de simulación para optimizar extracción y producción minera</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Deira Twin: visualización 3D y monitoreo multivariable de operaciones mineras</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Deira Twin permite anticiparse a imprevistos operativos, visualizar la mina en 3D y monitorizar múltiples variables del modelo de bloque.</div>
+                  <div class="content-text">Ofrece multipantalla para controlar áreas simultáneamente, mejorando la visibilidad operativa y la toma de decisiones en tiempo real.</div>
+                  <div class="content-text">Facilita la gestión de KPI críticos de mina y planta mediante integración de datos.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8354" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:14)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Módulos de integración y análisis para planificación de extracción y detección de congestiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mind Matrix integra datos de distintos sistemas en una sola plataforma para visibilidad en tiempo real de indicadores críticos.</div>
+                  <div class="content-text">Mine Analytics permite simular escenarios, detectar congestiones y proponer automáticamente planes de extracción óptimos.</div>
+                  <div class="content-text">Estas herramientas ayudan a predecir desviaciones de producción y optimizar la operación para maximizar rentabilidad.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8374" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Beneficios operativos y comerciales de aplicar gemelos digitales en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La simulación de escenarios y optimización automática evita desvíos y ajusta operaciones en tiempo real para maximizar producción.</div>
+                  <div class="content-text">Contribuye a control de costos, anticipación de imprevistos y mejora de la planificación estratégica de la mina.</div>
+                  <div class="content-text">Plataformas digitales ayudan a transformar operaciones mineras y a llevar la productividad al siguiente nivel.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8399" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:59)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Clausura de la sesión, interacción docente-alumnos y seguimientos posteriores</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Resumen del cierre de la clase y disposición a futuras sesiones prácticas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se concluye la presentación con agradecimientos, invitación a preguntas y promesa de más videos prácticos que ilustren aplicación real de los conceptos.</div>
+                  <div class="content-text">Profesor invita a los alumnos a traer preguntas y temas seleccionados para próximas clases, fomentando participación activa.</div>
+                  <div class="content-text">Se reconoció la importancia de mostrar casos locales (por ejemplo mineras peruanas) además de extranjeros para contextualizar aplicaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8426" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:20:26)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Canales de comunicación y oferta de más formación en IA aplicada a logística</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El docente ofreció su correo personal y perfil de LinkedIn para consultas y clases de IA orientadas a procesamiento de datos y gestión documental.</div>
+                  <div class="content-text">Se habilitó la comunicación vía grupo para dudas sobre logística y se ofreció apoyo continuado durante la semana.</div>
+                  <div class="content-text">Se confirmó la disponibilidad para orientar en herramientas prácticas y responder consultas específicas de los asistentes.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8507" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:21:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title">Información sobre grabación, próximos encuentros y despedida final</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se informó que se enviará la grabación de la clase para repasar puntos tratados y se compartieron números de contacto para consultas posteriores.</div>
+                  <div class="content-text">La próxima clase quedó fijada para el miércoles en el mismo horario, y se dio por concluida la sesión con despedidas y agradecimientos.</div>
+                  <div class="content-text">Invitación final a mantener la comunicación y preparar preguntas para la siguiente clase, cerrando la sesión de manera organizada.</div>
+                  <a href="https://www.youtube.com/watch?v=JU_RlOkOEVQ&start=8567" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:22:47)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 07: INNOVACIÓN Y TRANSFORMACIÓN DIGITAL EN LA MINERÍA - 1RA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

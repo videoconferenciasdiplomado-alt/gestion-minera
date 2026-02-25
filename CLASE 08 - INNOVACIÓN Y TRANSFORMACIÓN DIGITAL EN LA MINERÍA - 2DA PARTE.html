@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y puesta en marcha de la sesión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Saludo inicial y convocatoria de alumnos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Profesor Gonzalo saluda a los alumnos conectados y anuncia que en breve dará inicio a la sesión del día.</div>
+                  <div class="content-text">Se reconoce la presencia de varios estudiantes por nombre, creando ambiente de bienvenida y confirmando asistencia.</div>
+                  <div class="content-text">Se indica que es la última clase y se hace referencia a una promesa pendiente con tono informal de cierre de curso.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=10" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:00:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Preparación del material y organización de la clase</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor busca y carga los archivos necesarios para la sesión, indicando que primero explicará teoría y luego trabajarán con Excel.</div>
+                  <div class="content-text">Se comenta que el docente tiene una clase preparada con ejemplos previos que va a reutilizar para explicar la teoría.</div>
+                  <div class="content-text">Se anuncia que también tendrá a mano los casos prácticos para el trabajo en clase y procederá a compartir pantalla para mostrar contenidos.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=332" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:05:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Objetivos de la sesión y elección de temas a tratar</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se establece que se trabajará primero el costo total de pertenencia (total cost of ownership) y la matriz de evaluación de criterios por su similitud y complementariedad.</div>
+                  <div class="content-text">El profesor explica la dinámica: teoría primero, luego casos prácticos en Excel y trabajo en grupos para aplicar lo aprendido.</div>
+                  <div class="content-text">Se menciona que la sesión número es la octava y que la planificación prioriza entender teoría y luego aplicar con ejercicios concretos.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=349" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:05:49)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Explicación de la matriz de clasificación de compras y sus ejes</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Origen, propósito y variables principales de la matriz</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La matriz se utiliza en la gestión de compras para clasificar materiales y servicios en función del riesgo de suministro y su incidencia en resultados.</div>
+                  <div class="content-text">Se menciona el origen teórico en un artículo de 1983 publicado en Harvard Business Review relacionado con purchasing/supply.</div>
+                  <div class="content-text">El objetivo práctico es definir una estrategia de compra acorde a la posición que ocupe cada material en la matriz.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=466" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:07:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Eje horizontal: riesgo de suministro y criterios de ubicación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En el eje X se clasifica conforme al riesgo de suministro; muchos proveedores sitúan el material a la izquierda por bajo riesgo.</div>
+                  <div class="content-text">Si hay pocos proveedores el material se sitúa hacia la derecha, siendo el extremo derecho el mayor riesgo (un solo proveedor).</div>
+                  <div class="content-text">El punto exacto de corte para ubicar los materiales depende de cada organización y su valoración del riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=504" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:08:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Eje vertical: incidencia en resultados y criticidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En el eje Y se representa la incidencia (impacto) en los resultados de la empresa; arriba alto impacto, abajo bajo impacto.</div>
+                  <div class="content-text">La ubicación exacta en el eje vertical depende del tipo de actividad de la empresa (ejemplos: combustible crítico para transporte).</div>
+                  <div class="content-text">El área de la matriz se divide en cuatro cuadrantes cuyo posicionamiento dependerá de la empresa y su criterio de clasificación.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=541" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:09:01)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Clasificación de materiales en los cuatro cuadrantes y estrategias asociadas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Definición de los cuadrantes: rutinarios, cuellos de botella, palancas, estratégicos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Rutinarios: bajo impacto en resultados y bajo riesgo de suministro; ejemplo típico: material de oficina en muchos negocios.</div>
+                  <div class="content-text">Cuellos de botella: bajo impacto pero alto riesgo por tener pocos proveedores; ejemplo: repuestos específicos de camiones.</div>
+                  <div class="content-text">Palancas: alto impacto en resultados y bajo riesgo por existir muchos proveedores; ejemplo: combustible en transporte (commodity).</div>
+                  <div class="content-text">Estratégicos: alto impacto y alto riesgo de suministro; ejemplo: producto químico específico o placa electrónica crítica.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=581" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:09:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Estrategias recomendadas para materiales rutinarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Reducir referencias y simplificar procesos administrativos para minimizar costos de gestión.</div>
+                  <div class="content-text">En algunos casos descentralizar la compra permitiendo adquisiciones locales por unidades de negocio.</div>
+                  <div class="content-text">No requerir estrategias complejas dado su bajo impacto en resultados y bajo riesgo de suministro.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=684" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:11:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Estrategias para cuellos de botella y asegurar suministro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Priorizar garantizar suministro y buscar alternativas para mitigar riesgo de faltantes.</div>
+                  <div class="content-text">Elaborar planes de contingencia y aceptar, si es necesario, un mayor coste por la baja incidencia en resultados.</div>
+                  <div class="content-text">Identificar proveedores alternativos o stock de seguridad para mitigar dependencia de pocos proveedores.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=706" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:11:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.4</span>
+                  <span class="subsection-title">Estrategias para materiales palanca y minimizar costes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Aprovechar la existencia de varios proveedores para presionar en precio y mejorar condiciones de servicio.</div>
+                  <div class="content-text">Buscar alternativas de suministro y apalancamiento comercial con proveedores para reducir costos.</div>
+                  <div class="content-text">Desarrollar negociaciones centralizadas y estrategias de compra que aprovechen economías de escala.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=723" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.5</span>
+                  <span class="subsection-title">Estrategias para materiales estratégicos y asegurar asociación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Garantizar suministro a toda costa mediante alianzas, contratos de respaldo y participación de la dirección general.</div>
+                  <div class="content-text">Promover proyectos de investigación y desarrollo para generar alternativas o proveedores competidores.</div>
+                  <div class="content-text">Establecer relaciones estratégicas y de colaboración con proveedores, incluyendo acuerdos a largo plazo.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=741" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:21)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Presentación del caso práctico: minera Malaventura y la base de datos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Descripción del caso y datos proporcionados para análisis</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El caso 2: el jefe de compras de la compañía minera Malaventura debe definir estrategias de compra para diversos productos.</div>
+                  <div class="content-text">Se entrega una base de datos con códigos de artículos, descripción, rotación y valor de compras anuales en dólares.</div>
+                  <div class="content-text">Se indica que la muestra es mínima comparada con una minera real (puede tener ~80,000 códigos), por lo que se recomienda agrupar por familias si la muestra es muy grande.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=794" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:13:14)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Recomendaciones para manejar grandes catálogos y agrupación por familias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Si hay muchos SKUs, agrupar por familias o categorías para facilitar el análisis y evitar sesgos al clasificar ítems uno por uno.</div>
+                  <div class="content-text">Realizar un análisis Pareto para identificar los ítems críticos y luego aplicar la matriz de clasificación sobre esas familias o categorías.</div>
+                  <div class="content-text">Evitar clasificar ítems de forma arbitraria; se sugiere uso de herramientas y criterios consistentes para la clasificación.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=823" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:13:43)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Preparación del Excel y formato de puntuación para la matriz</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En Excel se asignan dos variables por cada material: riesgo de suministro e impacto en resultados.</div>
+                  <div class="content-text">Se recomienda puntuar cada variable en una escala (ejemplo del profesor: 1 a 9) para evitar ubicaciones extremas por usar 0 o 10.</div>
+                  <div class="content-text">Se puede usar otra escala (1 a 5, 1 a 7, etc.), pero la idea es que cada artículo tenga dos puntuaciones para graficar en un scatter plot (gráfico de dispersión).</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=864" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:14:24)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Ejemplos prácticos de clasificación en minería y justificación de puntajes</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Ejemplo: dinamita y explosivos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dinamita en una mina: impacto en resultados muy alto (puntuación alta) porque sin dinamita no avanza la explotación.</div>
+                  <div class="content-text">Riesgo de suministro alto (puntuación alta) porque pocos proveedores y regulación de insumos químicos fiscalizados, lo que ubica el ítem en cuadrante estratégico.</div>
+                  <div class="content-text">Otros insumos de voladura y equipos relacionados comparten alta criticidad y riesgo de suministro.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=902" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Ejemplo: combustibles y reactivos industriales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Combustible: impacto alto pero ligeramente inferior a explosivos; riesgo de suministro elevado pero puede haber más proveedores, ejemplo puntuación 8-8.</div>
+                  <div class="content-text">Reactivos para planta: impacto alto y riesgo medio-alto dependiendo de disponibilidad de proveedores; se justifican puntuaciones intermedias como 7-7.</div>
+                  <div class="content-text">Se hace distinción según la fase de la mina (explotación, chancado, planta) para evaluar criticidad relativa de insumos.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=922" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Ejemplo: materiales de molienda, sostenimiento y rieles</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Barras y bolas de molienda: impacto significativo para procesos de chancado y molienda; riesgo de suministro medio-alto por existencia de proveedores especializados.</div>
+                  <div class="content-text">Materiales de sostenimiento en minería subterránea: impacto muy alto (si falta el sostenimiento no se avanza) y riesgo de suministro variable según proveedoría.</div>
+                  <div class="content-text">Rieles y cemento: rieles pueden tener bajo impacto por variedad de alternativas para transporte, mientras cemento puede ser crítico con pocos proveedores locales (puntuación alta).</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=963" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:03)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Construcción del gráfico en Excel y uso del gráfico de dispersión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Preparación de los datos y creación del gráfico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Con las puntuaciones asignadas por artículo para riesgo y impacto se crea un gráfico de dispersión (scatter plot) en Excel.</div>
+                  <div class="content-text">Cada punto del gráfico representa un artículo ubicado según sus dos puntuaciones en los ejes X (riesgo) e Y (impacto).</div>
+                  <div class="content-text">Se ajustan los ejes y líneas divisorias para trazar los cuatro cuadrantes de la matriz conforme a criterios de la empresa.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1064" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:44)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Interpretación visual del gráfico y asignación de cuadrantes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los cuadrantes resultantes permiten identificar visualmente materiales rutinarios, cuellos de botella, palancas y estratégicos.</div>
+                  <div class="content-text">A partir de la ubicación en cada cuadrante se aplican las estrategias previamente definidas según la clasificación.</div>
+                  <div class="content-text">Se recalca que el gráfico debe ser de dispersión y que la elección del tipo de gráfico en Excel es fundamental para una correcta interpretación.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1069" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Herramientas y comandos de Excel para generación del gráfico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En Excel usar la opción de gráficos y seleccionar "dispersión" para visualizar los puntos según las dos dimensiones.</div>
+                  <div class="content-text">Configurar series, ejes y líneas de corte para separar los cuadrantes y facilitar la lectura estratégica.</div>
+                  <div class="content-text">El profesor muestra en pantalla el proceso, indicando la ruta para elegir el tipo de gráfico y ajustar visualmente las referencias.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1075" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:55)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Dinámica de trabajo en grupos y consignas del ejercicio práctico</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Instrucciones para el trabajo práctico grupal y criterios de entrega</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los estudiantes deben seleccionar cualquier empresa y listar entre 15 y 20 materiales que la empresa normalmente use.</div>
+                  <div class="content-text">Para cada material deben asignar puntajes de riesgo de suministro e impacto en resultados y construir la matriz correspondiente en Excel.</div>
+                  <div class="content-text">Deben proponer, para cada cuadrante, estrategias concretas de compra aplicables a los materiales clasificados.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1094" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:18:14)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Reglas sobre fuentes y herramientas permitidas para el trabajo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se permite uso de Google, IA (ejemplo: ChatGPT) y cualquier herramienta que facilite encontrar y justificar los materiales y su clasificación.</div>
+                  <div class="content-text">Se solicita coherencia y sentido en las estrategias, evitando clasificaciones al azar o sin criterios (no "al ojo" sin justificación).</div>
+                  <div class="content-text">Se recomienda que al trabajar con muchas referencias se agrupe por familias y se realice un análisis Pareto si procede.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1112" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:18:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Organización de grupos, tiempos y uso de salas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor organiza a los alumnos en dos grupos (uno de cuatro y otro de tres) para realizar la actividad en 45 minutos.</div>
+                  <div class="content-text">Se sugiere que al menos una persona con laptop en cada grupo arme el Excel mientras el resto colabora con ideas.</div>
+                  <div class="content-text">Se habilitan salas de trabajo (breakout rooms) y la monitora concede permisos para que el profesor pueda asignar y controlar las salas.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1145" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:19:05)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Interacción con alumnos, preguntas logísticas y seguimiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Preguntas de alumnos sobre metodología y nombre de la herramienta</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Un alumno pregunta por el nombre de la herramienta a utilizar; se responde que es la matriz de clasificación (matriz de Kraljic/Kralg según pronunciación).</div>
+                  <div class="content-text">Se reiteran las instrucciones y se confirma que se solicitó tomar captura de pantalla del gráfico mostrado.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1641" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Comunicación y asignación de salas por el profesor</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor pasa notificaciones para que los alumnos entren a sus salas de trabajo asignadas y confirma el envío de avisos de sala (breakout).</div>
+                  <div class="content-text">Se solicita a alumnos específicos que se unan a sus salas y se da soporte para resolver accesos pendientes.</div>
+                  <div class="content-text">Se indica la dinámica: cada sala trabajará en la elaboración de la matriz con el número mínimo de artículos solicitado y volverán a la sesión principal para presentar resultados.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1869" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:31:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Cierre de la sesión práctica y monitoreo del avance</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor finaliza la organización y da por iniciada la actividad práctica en grupos, dejando supervisión para resolver dudas.</div>
+                  <div class="content-text">Se menciona que el docente estará atento a las salas y hará asignaciones adicionales si hay participantes que no ingresaron.</div>
+                  <div class="content-text">Se confirma que los grupos ya tienen la consigna clara y el tiempo asignado para la ejecución del ejercicio práctico.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=1881" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:31:21)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Reinicio de la sesión y organización del trabajo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Aviso de descanso y reanudación de la clase</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se anuncia fin del descanso y retorno de todos los participantes para continuar la sesión con explicación de cinco minutos.</div>
+                  <div class="content-text">Instrucciones breves para estirar las piernas y volver con energía a la exposición siguiente.</div>
+                  <div class="content-text">Coordinación entre monitora y profesor para seguir con el cronograma de la sesión.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=3980" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:06:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Llamado a expositores y verificación de cámaras</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor solicita que los grupos enciendan cámaras y compartan pantalla para mostrar sus avances y materiales.</div>
+                  <div class="content-text">Primer grupo (Emilia) se ofrece a compartir su pantalla y mostrar la lista de artículos y clasificación.</div>
+                  <div class="content-text">Revisión inicial de la presentación y disposición para observar gráficos y clasificaciones en Excel.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=4349" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:12:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Transición a presentaciones de grupos y asignación de tareas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tras revisar al primer grupo, el profesor solicita al segundo grupo que exponga y comparta su listado y puntajes.</div>
+                  <div class="content-text">Recomendación general de mostrar el Excel con la lista de artículos y la clasificación para facilitar la retroalimentación.</div>
+                  <div class="content-text">Organización de grupos de trabajo y llamada a entrar a salas para desarrollar la actividad práctica indicada.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=4702" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:18:22)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Clasificación de artículos y establecimiento de estrategias por cuadrantes</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Presentación de lista de materiales y justificaciones de riesgo e impacto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El primer grupo expone una lista de materiales usados en área de relaves, indicando riesgo de suministro e impacto operacional para cada ítem.</div>
+                  <div class="content-text">Ejemplos: conservante para agua potable (uso en lavaojos), chaleco salvavidas (riesgo y alto impacto en embarcaciones), gasolina (riesgo de suministro y alto impacto).</div>
+                  <div class="content-text">Comentario sobre ausencia de cuellos de botella identificados y posibilidad de ajustar puntajes pendientes de clasificación.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=4402" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:13:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Uso del matriz (palancas, rutinarios, estratégicos) y estrategias recomendadas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor recuerda que la matriz sirve para definir estrategias según el cuadrante (palancas, rutinarios, estratégicos, cuello de botella).</div>
+                  <div class="content-text">Ejemplos de ubicación: chaleco salvavidas en palancas; eslingas, alambre galvanizado, presintos en límite entre palancas y rutinarios.</div>
+                  <div class="content-text">Se solicita que el grupo proponga estrategias específicas para cada cuadrante, conectando la clasificación con acciones concretas.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=4517" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:15:17)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Estrategias sugeridas para cada cuadrante y su lógica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En rutinarios: diversificar proveedores, contratos anuales o licitaciones periódicas, compras corporativas y descentralización según unidad de negocio.</div>
+                  <div class="content-text">En palancas: competir proveedores para reducir precios cuando existen varios oferentes y estandarizar productos para mejorar negociación.</div>
+                  <div class="content-text">En estratégicos y cuello de botella: asegurar abastecimiento mediante contratos anuales, desarrollar proveedores alternativos, mantener stocks de seguridad y plan de importación si es necesario.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=4564" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:16:04)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Recomendaciones generales de gestión de compras y beneficios de contratos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Ventajas de contratos y estandarización de proveedores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Recomendación práctica: poner en contrato hasta el 80% de los SKU repetitivos para reducir costos y frecuencia de órdenes de compra.</div>
+                  <div class="content-text">Beneficios: negociación de mejores precios y condiciones, ahorro en emisión de órdenes de compra, asegurar abastecimiento con proveedores confiables.</div>
+                  <div class="content-text">Importancia de trabajar con usuarios operativos para estandarizar marcas y reducir variables en especificaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5052" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:24:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Impacto en productividad del área de compras y reducción de trabajo operativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Contratos anuales liberan tiempo del personal de compras para tareas estratégicas y productivas.</div>
+                  <div class="content-text">La gestión anual evita compras continuas y permite concentrar esfuerzos en estandarización y control de calidad.</div>
+                  <div class="content-text">Sugerencia de métricas y cálculo del costo de emisión de órdenes como herramienta para justificar contratos.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5124" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:25:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Homologación y evaluación de proveedores versus mercado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definir criterios claros para contar proveedores: diferenciar entre proveedores homologados por la mina y el mercado total disponible.</div>
+                  <div class="content-text">Recomendación de buscar un número objetivo de proveedores homologados para aumentar poder de negociación.</div>
+                  <div class="content-text">Observación: las mineras pueden limitar cotizaciones a proveedores homologados, afectando la clasificación por número de oferentes.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=4852" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:20:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Concepto y modelo del Costo Total de Pertenencia (CTP) y sus componentes</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Definición y propósito del modelo CTP</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El CTP es un modelo de selección de proveedores que cuantifica todas las dimensiones del costo de usar un bien o servicio más allá del precio de compra.</div>
+                  <div class="content-text">Considera costos de uso, mantenimiento, formación, consumo energético, acondicionamiento de infraestructura y costos por fallas o incumplimientos.</div>
+                  <div class="content-text">El objetivo es seleccionar la propuesta con menor costo total durante la vida útil o periodo del servicio.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5269" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:27:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Componentes típicos que integran el CTP y su cuantificación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Costos recurrentes: mantenimiento anual, consumo energético, personal de soporte y consultoría, formación y controles.</div>
+                  <div class="content-text">Costos de instalación y transporte inicial (poner en planta o en almacén), y costos asociados a paradas no planeadas o reducción de performance.</div>
+                  <div class="content-text">Importancia de definir vida útil del equipo para armar el flujo de desembolsos y sumar todos los costos a lo largo del periodo elegido.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5331" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:28:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Limitaciones de datos y nivel de detalle requerido para aplicar CTP</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La calidad del modelo depende de la información disponible; mientras más datos financieros y operativos, mayor precisión.</div>
+                  <div class="content-text">Dificultad de estimar costos como el costo de parada si la mina no lo reporta; se sugiere obtener información del usuario, proveedor o fuentes contables.</div>
+                  <div class="content-text">Posibilidad de incorporar probabilidades y análisis de sensibilidad si se dispone de datos de fallas y eventos.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5373" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:29:33)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Caso práctico: evaluación de proveedores para un molino SAG usando CTP</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Presentación de datos iniciales y parámetros del caso</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tres proveedores con condiciones distintas: precio del equipo, garantía, costo de mantenimiento anual, transporte e instalación.</div>
+                  <div class="content-text">Vida útil asumida para el ejemplo: cinco años; periodo de análisis anual con desembolsos por año.</div>
+                  <div class="content-text">Primer análisis sin probabilidades adicionales: suma de costos de equipo, transporte e instalación y mantenimiento anual para cada proveedor.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5390" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:29:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Cálculo del flujo de costos y resultado inicial sin considerar fallas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Creación de flujo con año cero (inversión inicial) y costos anuales de mantenimiento; se suman todos los desembolsos para cada proveedor.</div>
+                  <div class="content-text">Resultado del cálculo preliminar indica al proveedor número dos como la mejor opción por menor costo total en este escenario sin contingencias.</div>
+                  <div class="content-text">Aclaración: se pueden incluir más costos según la información disponible, lo que puede cambiar la comparación.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5470" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:31:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Incorporación de probabilidades de falla y consecuencias económicas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Nueva información: probabilidades de falla que aumentan con los años y diferencias en cobertura de garantía y tratamiento del proveedor ante fallas.</div>
+                  <div class="content-text">Datos adicionales: costo de parada por evento (80,000) y costo de reparación equivalente al 80% del valor del equipo en caso de overhaul.</div>
+                  <div class="content-text">Ejemplo aplicado: cuando se incorporan probabilidades y costos de reparación y transporte, el proveedor inicialmente más barato puede dejar de ser la mejor opción.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5610" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:33:30)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Aplicación práctica en clase: caso de split sets con CTP y análisis de fallas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Enunciado del caso split sets y datos básicos de consumo y precios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Descripción de split sets y su función; demanda anual por unidades y consumo mensual por cuatro unidades de la mina con datos reales.</div>
+                  <div class="content-text">Precios por unidad y condiciones de entrega de tres proveedores (puesto en almacén con transporte separado, puesto en mina, o precio puesto en mina incluido).</div>
+                  <div class="content-text">Costos adicionales: capacitación anual y controles mensuales, con valores monetarios identificados para su inclusión en el análisis.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=5930" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:38:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Procedimiento para cálculo del CTP en contrato anual de 12 meses</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se construye periodo de 12 meses y se multiplican cantidades anuales por precio puesto en almacén o puesto en mina según cada proveedor.</div>
+                  <div class="content-text">Inclusión de transporte por unidad cuando aplique y suma total anual por proveedor para la primera parte del análisis.</div>
+                  <div class="content-text">Los estudiantes deben tomar captura de pantalla de los datos y replicar las fórmulas en Excel para obtener la parte A del caso.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=6059" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:40:59)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Parte B: incluir tasas de fallas, controles y capacitación para decidir la mejor opción</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Información adicional: tasa de fallas por lote entregado mensual por cada proveedor (5% proveedor uno, 10% proveedor dos, 1% proveedor tres).</div>
+                  <div class="content-text">Añadir al modelo costos por controles de rendimiento mensuales y capacitación anual, y costos asociados a reemplazos o reacondicionamientos por lote fallido.</div>
+                  <div class="content-text">Los grupos de trabajo deben calcular la mejor opción integrando estos elementos y presentar conclusiones del análisis en el tiempo asignado en clase.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=6368" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:46:08)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Organización de trabajo en grupos y cierre de instrucciones finales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Formación de grupos de trabajo y asignación de tiempo para resolver el caso práctico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor organiza a los estudiantes en grupos y les solicita entrar a sus salas para resolver únicamente la parte B del caso de split sets.</div>
+                  <div class="content-text">Se asignan 25 minutos para completar el ejercicio y presentar resultados; se recomienda aprovechar las capturas de pantalla de los datos proporcionados.</div>
+                  <div class="content-text">Recordatorio de centrarse en el análisis en Excel y aplicar las fórmulas vistas en la demostración previa sobre CTP.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=6405" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:46:45)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Indicaciones de entrega y expectativas de la actividad práctica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los estudiantes deberán utilizar los datos del enunciado y la información adicional sobre tasas de fallas para decidir la mejor opción de proveedor.</div>
+                  <div class="content-text">Se sugiere construir un flujo de costos anualizado, incluir probabilidades de fallas y costos de controles y capacitación en el cálculo del CTP.</div>
+                  <div class="content-text">Cierre con llamado a entrar a las salas de trabajo asignadas y ejecutar el caso práctico en el tiempo establecido por el profesor.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=6448" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:47:28)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Despedida y cierre de la clase</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Invitación a participar y chequeo de asistentes presentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El docente solicita a los alumnos que se presenten para exponer el caso antes de finalizar la clase, llamando la atención sobre quién se anima a participar.</div>
+                  <div class="content-text">Se observa que los participantes van ingresando a la sesión mientras el docente intenta organizar quién presentará el caso.</div>
+                  <div class="content-text">El docente pregunta de manera directa a varios estudiantes por si tienen preparadas sus presentaciones, buscando confirmar disponibilidad inmediata.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=7966" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Respuesta de los estudiantes sobre la presentación del caso</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los alumnos nombrados (Edgar, Ricardo, Luz, Caspar) responden que no tienen nada preparado para presentar en ese momento.</div>
+                  <div class="content-text">El docente registra respuestas negativas repetidas y acepta que, si nadie presenta ahora, cada quien debe terminar el caso por su cuenta.</div>
+                  <div class="content-text">Se establece la decisión práctica de continuar sin presentaciones orales, y se da la instrucción de finalizar el trabajo por cuenta propia.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8010" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:13:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Mensaje final de agradecimiento y recomendaciones del docente</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El docente agradece a los asistentes por su tiempo y paciencia, expresando deseo de que hayan aprendido a usar las herramientas presentadas durante el curso.</div>
+                  <div class="content-text">Se ofrece la posibilidad de contacto posterior mediante correo electrónico y LinkedIn, recordando que la información de contacto ya fue compartida en sesiones anteriores.</div>
+                  <div class="content-text">Se despide cordialmente, indicando que espera verlos en una futura clase y pide que se cuiden.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8055" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:14:15)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Información administrativa y logísticamente relevante para los alumnos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Anuncio sobre el envío de la grabación y próxima sesión programada</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se informa a los alumnos que en breve recibirán la grabación de la clase para repasar cualquier punto que consideren necesario.</div>
+                  <div class="content-text">Se comunica la fecha de la próxima sesión: viernes 21, manteniéndose el mismo horario para facilitar la asistencia.</div>
+                  <div class="content-text">Se recomienda a los estudiantes conectarse unos minutos antes para no perderse detalles importantes de la sesión.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8085" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:14:45)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Presentación de contactos y cierre institucional de la sesión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En pantalla se proyectan los números de contacto de la coordinación académica y de atención a diplomados, además del correo electrónico de contacto.</div>
+                  <div class="content-text">Se procede a dar por concluida la sesión formalmente, con un saludo final de buenos deseos para la noche.</div>
+                  <div class="content-text">Se mantiene el orden institucional al cerrar la sesión, proporcionando vías claras de comunicación para consultas posteriores.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8104" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Recordatorio de accesos y recursos disponibles</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se recalca la disponibilidad de medios de contacto para consultas, incluyendo coordinación y correo electrónico, facilitando el seguimiento administrativo.</div>
+                  <div class="content-text">La proyección en pantalla de los contactos busca asegurar que todos los asistentes tengan acceso a la información necesaria tras la clase.</div>
+                  <div class="content-text">El cierre incluye una confirmación verbal de que la sesión ha concluido y de que se procede a la desconexión.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8111" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:11)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Pregunta final sobre evaluación y respuestas sobre plazos y activación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Consulta del alumno acerca de la modalidad de la evaluación y cómo resolverla</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Un estudiante pregunta si la evaluación debe resolverse de forma autónoma accediendo a la plataforma, buscando confirmar el procedimiento exacto.</div>
+                  <div class="content-text">La consulta apunta a aclarar si es necesario esperar alguna activación o si pueden entrar inmediatamente a completar la evaluación.</div>
+                  <div class="content-text">La pregunta refleja la necesidad de instrucciones concretas sobre la entrega y el uso de la plataforma institucional para evaluaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8118" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Respuesta sobre la activación de la evaluación y el plazo disponible</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se indica que la opción para resolver la evaluación se activará al día siguiente, con lo cual los estudiantes podrán acceder a la actividad en la plataforma correspondiente.</div>
+                  <div class="content-text">Se confirma que se darán indicaciones necesarias al momento de la activación para guiar a los alumnos sobre cómo proceder.</div>
+                  <div class="content-text">Se comunica que el plazo para completar la evaluación es de una semana, ofreciendo tiempo suficiente para que los estudiantes la resuelvan.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8139" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Agradecimientos finales y cierre de la interacción sobre dudas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tras la aclaración sobre plazos y activación, el estudiante agradece la respuesta, marcando el cierre de la interacción de preguntas y respuestas.</div>
+                  <div class="content-text">No se registran más consultas, y la sesión concluye definitivamente después de resolver la duda sobre la evaluación.</div>
+                  <div class="content-text">El cierre finaliza con un tono breve y cordial, consolidando el fin de la clase y los pasos a seguir para tareas y evaluaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=fY62O_j3UfQ&start=8162" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:16:02)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 08: INNOVACIÓN Y TRANSFORMACIÓN DIGITAL EN LA MINERÍA - 2DA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

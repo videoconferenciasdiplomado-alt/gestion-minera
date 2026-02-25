@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Gestión de compras y aprovisionamiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Definición y procesos clave de compras y aprovisionamiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Identificar la necesidad del usuario antes de iniciar cualquier proceso de compra o aprovisionamiento en la empresa minera.</div>
+                  <div class="content-text">Buscar proveedores potenciales y recibir ofertas para luego evaluar técnicamente y económicamente cada propuesta.</div>
+                  <div class="content-text">Seleccionar la oferta óptima, formalizar acuerdos mediante orden de compra o contrato y realizar seguimiento del desempeño y feedback final.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=553" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:09:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Objetivos de la gestión de compras y criterios más allá del precio</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Realizar adquisiciones convenientes considerando el costo total de propiedad (TCO) y no solo el precio inicial del bien o servicio.</div>
+                  <div class="content-text">Asegurar el flujo continuo de materiales para evitar paradas de planta y pérdidas asociadas a interrupciones operativas.</div>
+                  <div class="content-text">Encontrar proveedores idóneos que cumplan normas medioambientales y de seguridad y que se alineen con objetivos corporativos.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=605" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:10:05)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Estandarización, cantidades y reducción de SKUs</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Determinar cantidades de compra óptimas considerando frecuencias de pedido y oportunidades de ahorro por consolidación de pedidos.</div>
+                  <div class="content-text">Estandarizar materiales y reducir SKUs mediante reducción de marcas y agrupación de códigos equivalentes entre distintos proveedores.</div>
+                  <div class="content-text">Coordinar estrechamente con usuarios para evitar compras erróneas por códigos mal definidos y prevenir acumulación innecesaria en almacenes.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=703" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:11:43)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Rol, riesgos y estrategias del gestor de aprovisionamiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Responsabilidades del comprador y conocimiento de criticidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Conocer la necesidad del usuario, la criticidad del insumo y priorizar entre artículos no críticos y repuestos urgentes.</div>
+                  <div class="content-text">Ejemplificar con casos reales (p. ej. compra de papel higiénico mal especificado) para resaltar la importancia de la comunicación con usuarios.</div>
+                  <div class="content-text">Evaluar TCO considerando fletes, capacitación, repuestos y costos de mantenimiento a lo largo de la vida útil del bien comprado.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=811" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:13:31)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Estrategias de abastecimiento, acceso a tecnología y desarrollo de proveedores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definir si se compra a un único proveedor, a varios, o se opta por fabricación interna según la criticidad y disponibilidad.</div>
+                  <div class="content-text">Buscar acceso temprano a nuevas tecnologías y evaluar sustitutos que mejoren procesos operativos con pruebas técnicas en planta.</div>
+                  <div class="content-text">Participar en desarrollo de proveedores locales para lograr mejores precios y asegurar competencia en el mercado proveedor.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=1031" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Principales riesgos en aprovisionamiento y controles</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Riesgo operativo por demoras o interrupciones, especialmente en importaciones, y la necesidad de seguimiento permanente de órdenes y embarques.</div>
+                  <div class="content-text">Riesgo financiero por variaciones de precios internacionales y del costo de materias primas (acero, petróleo, etc.).</div>
+                  <div class="content-text">Riesgos de seguridad, medioambientales y legales por productos regulados que requieren permisos de importación y registro ante autoridades.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=1166" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:19:26)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Gestión de compras específicas: ejemplos y desafíos prácticos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Caso práctico: compra de cal viva y sus particularidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Conocer la cantidad requerida frente a mínimos de lote y condiciones de entrega, además del contenido químico y su criticidad en proceso.</div>
+                  <div class="content-text">Asegurar suministro considerando proveedores probados en zona, impactos sociales y distribución de compra por cuotas locales.</div>
+                  <div class="content-text">Evaluar riesgos por dependencia del gas en su producción, peligrosidad del material (pH alto), y requisitos legales y de embalaje.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=1396" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:23:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Caso práctico: abastecimiento de combustible y procedimiento operativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Procedimiento de despacho de combustible en mina: roles del operador y conductor, EPP obligatorio y pasos para registro y seguridad.</div>
+                  <div class="content-text">Considerar opciones de compra de activos versus contratos de concesión con terceros que suministran equipo y servicio completo.</div>
+                  <div class="content-text">Reconocer todos los ítems que debe comprar y controlar el comprador para habilitar un punto de abastecimiento seguro en mina.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=2064" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:34:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Compra de emulsión encartuchada y gestión de explosivos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Características de la emulsión como sustituto más seguro de dinamita o anfo, su manejo y requerimiento de detonador específico para su activación.</div>
+                  <div class="content-text">Decidir ubicación de almacenamiento temporal o fijo, cumplimiento de normativa (Sucame) y uso de método PEPS por vencimiento.</div>
+                  <div class="content-text">Riesgos operativos por variabilidad de consumo, riesgo financiero por obsolescencia y necesidad de gestión del cambio en personal operativo.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=2395" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:39:55)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Gestión de almacén e inventarios: funciones y retos operativos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Definición de almacén y actividades principales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Actividades: recepción, almacenamiento, preparación y envío de pedidos, manipulación y transporte interno y externo.</div>
+                  <div class="content-text">Gestión documental asociada a movimientos de mercancía y control de inventario por unidades y valor económico.</div>
+                  <div class="content-text">Clientes internos y externos como destinatarios del suministro, adaptando requisitos según uso final.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=1663" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:43)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Rol del gestor de almacén y criterios de clasificación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Decidir ubicación de almacenamiento según tipo de insumo (distribución en Lima o almacén en mina para productos regulados).</div>
+                  <div class="content-text">Clasificar inventarios mediante ABC, Pareto o matrices por rotación y establecer políticas de seguridad de stock.</div>
+                  <div class="content-text">Evaluar cambios en procesos o equipos que afectan infraestructura y requerimientos de estiba y manipulación.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=1755" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:29:15)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Riesgos del almacén: operativos, seguridad y cumplimiento normativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Riesgos operativos por paradas de proceso y financieros por falta de financiamiento o caja para compras urgentes.</div>
+                  <div class="content-text">Riesgos de seguridad por incompatibilidad en almacenamiento (químicos, explosivos, alimentos) que requieren separación y control.</div>
+                  <div class="content-text">Cumplimiento de normativas específicas para combustibles, explosivos y sustancias fiscalizadas, con instalaciones habilitadas y permisos.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=1844" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Transporte y distribución en el sector minero: modalidades y desafíos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Definición de transporte, componentes del sistema y selección de modalidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Transporte combina operaciones, vehículos e infraestructura; elección según tipo de minería, etapa de proceso, distancia y elevación.</div>
+                  <div class="content-text">Infraestructura incluye carreteras, vías férreas, rutas aéreas y terminales; vehículos abarcan camiones, trenes, locomotoras y fajas transportadoras.</div>
+                  <div class="content-text">Selección de modalidad depende de material transportado, etapa (extracción, chancado, procesamiento, exportación) y características del mineral.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=2766" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:46:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Retos del transporte por etapa del ciclo minero y ejemplos de soluciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Transporte varía según etapa: extracción (volquetes, piques), chancado y molienda (fajas transportadoras), procesamiento (fajas y camiones pequeños).</div>
+                  <div class="content-text">Exportación generalmente marítima; traslado planta-puerto puede ser por tren, camión o fajas cerradas de largo tramo según infraestructura.</div>
+                  <div class="content-text">Decisiones incluyen uso de flota propia o tercerizada, y análisis de tiempo requerido y costos asociados para cumplir objetivos comerciales.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=2885" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:48:05)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Riesgos del gestor de transporte: operativos, financieros y legales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Riesgo operativo por retrasos, accidentes, averías y bloqueos que impactan continuidad operativa y seguridad vial.</div>
+                  <div class="content-text">Riesgos financieros por incumplimiento de objetivos de ventas y penalidades contractuales si la logística falla.</div>
+                  <div class="content-text">Riesgos de seguridad y medioambientales al transportar materiales peligrosos (combustible, cianuro) y requerimiento de permisos específicos.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3074" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:51:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Control financiero, caja chica y procedimientos excepcionales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Políticas de caja chica y límites según empresa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Determinación del monto de caja chica es política interna; ejemplo: Tecnomina establece 10% de la UIT como referencia.</div>
+                  <div class="content-text">Caja chica destinada a gastos pequeños o emergencias pagados al contado, con límites de monto y necesidad de sustentación documental.</div>
+                  <div class="content-text">Autorización y firma de políticas por gerencia de finanzas para establecer alcance y control de uso.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3209" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:53:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Registro contable e inventario para compras por caja chica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Todo lo adquirido por caja chica debería ingresar al inventario salvo bienes de muy menor cuantía definidos por contabilidad.</div>
+                  <div class="content-text">Servicios adquiridos por caja chica no suelen registrarse como inventario; bienes adquiridos sí deben tener guía, factura y registro de ingreso.</div>
+                  <div class="content-text">Procedimientos de rendición de cuentas y respaldo documental son obligatorios para prevenir fraudes o uso indebido del fondo.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3265" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:54:25)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Manejo de emergencias y compras urgentes que superan límites</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En emergencias que superan umbrales (ejemplo: 10% UIT) se coordina pago directo al proveedor con transferencia bancaria y sustento documental.</div>
+                  <div class="content-text">Se puede emitir orden de compra rápida o procesar factura con aprobación gerencial para adquisiciones críticas en contado.</div>
+                  <div class="content-text">Recepción y control del bien en puerta del proveedor por parte de personal autorizado para validar entrega inmediata y evitar pérdidas.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3451" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:57:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Incorporación de la comunidad de Chiloroya a la cadena logística</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Descripción del servicio integrado y alcance del transporte</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La comunidad campesina de Chiloroya, provincia de Chumbivilcas, Cuzco, incorporó 18 camiones encapsulados para el transporte de concentrado desde la unidad minera hasta el puerto de Matarani.</div>
+                  <div class="content-text">El trayecto cubre 449 km y requiere el cumplimiento de altos estándares de seguridad y cuidado ambiental exigidos a todos los proveedores.</div>
+                  <div class="content-text">El transporte de concentrados es identificado como uno de los procesos mineros más críticos y fue asumido directamente por la empresa comunal.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3636" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:00:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Retos logísticos y enfoque en tres ejes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se describen retos significativos considerando el transporte como un servicio básico pero con riesgos importantes; el equipo lo visualiza como un triángulo compuesto por cocina, cocineros y receta (metáfora organizativa).</div>
+                  <div class="content-text">El eje de cocineros abarca la estructura de recursos humanos, desde gerencia hasta operadores, incluyendo contratación y capacitación necesarias para operar de manera segura y eficiente.</div>
+                  <div class="content-text">El eje de la cocina refiere a los recursos materiales: equipos, infraestructura e insumos que deben ser óptimos y correctamente operados para garantizar un servicio eficiente y seguro.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3677" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:01:17)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Procesos, estándares y resultados en seguridad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El eje de procesos y procedimientos (la receta) implica estándares elevados y un equipo de seguridad que supervisa y acompaña el cumplimiento.</div>
+                  <div class="content-text">Se reportan casi dos años sin incidentes severos en la ruta, considerada una cifra relevante para la minería y reflejo del compromiso con la seguridad.</div>
+                  <div class="content-text">La gestión incluyó seguimiento, mantenimientos y reportes continuos como requisitos contractuales y operativos.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3774" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:54)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Rol del departamento de transportes y logística en la integración</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Responsabilidades del equipo para integrar a Transportes Chiloroya</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El departamento de transportes y logística lideró el trabajo arduo para incorporar a la empresa comunal a la cadena logística, asegurando que comprendieran nuevas responsabilidades y requerimientos.</div>
+                  <div class="content-text">Se enfatizó en la gestión de seguros, capacitación, seguimiento técnico y mantenimientos como parte del contrato directo.</div>
+                  <div class="content-text">La integración implicó establecer mecanismos de control y reporte para garantizar el cumplimiento de los estándares exigidos por la empresa principal.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3811" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:03:31)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Proceso de adjudicación y acompañamiento de procura local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Para evitar conflicto de interés, el área de procura local acompañó a la comunidad durante la presentación de propuestas técnicas y económicas.</div>
+                  <div class="content-text">El proceso fluyó con normalidad, con una etapa de negociación crítica donde ambas partes debían ajustar propuestas técnicamente adecuadas y financieramente viables.</div>
+                  <div class="content-text">La negociación exigió a la comunidad elevar estándares, con la visión de que esa mejora les permita competir en futuras licitaciones fuera del sector comunal.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3849" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:04:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Evaluación de capacidad y planes de ampliación de contratistas locales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Desde el año previo se contrató una consultora para evaluar la cantidad de empresas dentro de la comunidad y su capacidad operativa para asumir más servicios.</div>
+                  <div class="content-text">El objetivo es evitar saturar a la comunidad y determinar hasta qué nivel asignarles contratos, garantizando sostenibilidad y calidad en la prestación.</div>
+                  <div class="content-text">Se trabaja con procura local y consultoría para incrementar el número de empresas comunitarias aptas para ser contratadas directamente.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3931" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:05:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Importancia y alcance del hito para Hatay y la comunidad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Significado corporativo y para el desarrollo local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La contratación de Transportes Chiloroya es coherente con la política corporativa de incorporar empresas locales y comunitarias a la cadena de valor.</div>
+                  <div class="content-text">Asumir el transporte de concentrados, un proceso estratégico para la empresa, convierte la iniciativa en un hito tanto para la comunidad como para la minera.</div>
+                  <div class="content-text">Se reconoce el trabajo de la dirección de la empresa comunal, la junta directiva y comités comunitarios por cumplir requisitos y estándares.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=3980" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:06:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Financiamiento y origen de los recursos comunitarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La comunidad financió la adquisición de unidades, contratación de operadores y compra de terrenos para talleres con sus propios fondos.</div>
+                  <div class="content-text">Esos fondos provinieron en gran medida de convenios y desembolsos anuales que la empresa tiene con la comunidad correspondientes a los años 2021 y 2022.</div>
+                  <div class="content-text">La utilización de esos recursos permitió repotenciar y adquirir activos necesarios para desarrollar la actividad empresarial de transporte.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=4056" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:07:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Impacto y mensaje institucional sobre colaboración</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La firma del convenio ejemplifica que el trabajo conjunto es posible y que las empresas comunales pueden ser claves para el desarrollo minero en sus distritos.</div>
+                  <div class="content-text">Se dan varias reiteraciones de bienvenida a la empresa comunal Chiloroya como muestra de formalización y reconocimiento público.</div>
+                  <div class="content-text">El hito refuerza la política de generar oportunidades económicas locales mediante contratos que requieren elevar capacidades y estándares.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=4118" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:08:38)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Gestión del transporte de combustibles y sus desafíos operativos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Modalidades de transporte y planificación según ubicación de mina</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El transporte de diésel se realiza normalmente por vía terrestre y debe planificarse según la ubicación de la mina para anticipar requerimientos de suministro.</div>
+                  <div class="content-text">Se distinguen distribución externa (suministro por proveedores externos) e interna (instalación y operación de una planta de suministro propia en la mina).</div>
+                  <div class="content-text">La decisión entre recursos propios o tercerizados depende de costos y de la estrategia operativa de la gerencia, como contratar a una empresa especializada o adquirir activos propios.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=4641" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:17:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Riesgos operativos, financieros y ambientales asociados al transporte de combustible</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Riesgos operativos incluyen retrasos en el suministro y paralización de procesos de acarreo de mineral, afectando la continuidad productiva.</div>
+                  <div class="content-text">Riesgos financieros abarcan incumplimiento de cuotas de producción y pérdida de valor de inventario en caso de derrame u otros incidentes.</div>
+                  <div class="content-text">Riesgos de seguridad y ambientales incluyen colisiones, volcadura, robo, incendios y contaminación de suelos y cuerpos de agua por derrames, además de riesgos legales por transporte de material peligroso.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=4741" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:19:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Requisitos legales y seguridad adicional por contextos de riesgo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es necesario mantener autorizaciones vigentes para el transporte de material peligroso y cumplir normativa aplicable.</div>
+                  <div class="content-text">Se mencionan riesgos adicionales relacionados con terrorismo y delitos como tráfico de drogas que obligan a medidas de seguridad complementarias.</div>
+                  <div class="content-text">La gestión exige controles, permisos y protocolos específicos para mitigar riesgos legales y de seguridad en rutas críticas.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=4772" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:19:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Dinámica de formación y trabajo en grupos durante la sesión formativa</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Actividad práctica sobre funciones logísticas y organización de grupos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se organiza una actividad para formar dos o más grupos que debían presentar ejemplos sustentados de dos de las cuatro funciones logísticas.</div>
+                  <div class="content-text">Se solicitó que los grupos tomaran capturas de pantalla como formato guía y trabajaran durante aproximadamente media hora para desarrollar sus ejemplos con detalle.</div>
+                  <div class="content-text">La instrucción pedía una exposición bien detallada, con separación de salas y temporizador para la sesión en grupo.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=4808" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:20:08)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Desarrollo y gestión de salas en la plataforma y participación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El moderador configuró tres grupos aleatorios con composición de dos grupos de cuatro participantes y uno de tres, asignando 30 minutos para la actividad.</div>
+                  <div class="content-text">Se detalló la entrada de participantes a las salas y se hizo seguimiento para asegurar la conformación de los grupos antes del inicio de la sesión práctica.</div>
+                  <div class="content-text">Se dio soporte y recordatorios para la participación, capturas de pantalla y uso de formato guía proporcionado por el facilitador.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=4863" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:21:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Presentación de resultados y tema elegido por el primer grupo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tras la reconvocatoria, el primer grupo inició su presentación con Fernando exponiendo el tema seleccionado.</div>
+                  <div class="content-text">El grupo eligió el ejemplo del floculante usado para relaves en minas de cobre y molibdeno, describiendo cómo se transporta y presenta en sacos de 800 a 900 kg.</div>
+                  <div class="content-text">Se mencionó el ejemplo práctico de la mina en la que el expositor labora, identificada como HBY, para ilustrar la función logística del transporte de insumos.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7115" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:35)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Transporte de insumos y materiales desde puerto Matarani</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Elección de modalidad de transporte para floculante y neumáticos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se transporta floculante por vía terrestre usando camión tipo plataforma para entrega a planta y espesadores.</div>
+                  <div class="content-text">Los neumáticos para camiones de gran tamaño se trasladan en camiones de cama baja por vía terrestre.</div>
+                  <div class="content-text">Ambos casos incluyen consideración de flete y seguro de la carga en el costo de distribución.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7226" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:26)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Tiempos de abastecimiento y plazos de entrega estimados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tiempo requerido aproximado desde la solicitud hasta la entrega es de 7 días según experiencia previa.</div>
+                  <div class="content-text">El origen frecuente de los insumos y concentrado es el puerto de Matarani en Arequipa, con operaciones en Tisur.</div>
+                  <div class="content-text">La planificación de tiempos se vincula a programación de pedidos y coordinación con proveedores y transportistas.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7249" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Recursos y decisión entre gestión interna o tercerizada</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Floculante se abastece mediante empresa externa Ranza que también provee otros reactivos y transporte de cal.</div>
+                  <div class="content-text">Para neumáticos se usa empresa tercerizada aunque no se especificó la empresa responsable.</div>
+                  <div class="content-text">La decisión de recursos propios vs tercerizados depende del tipo de insumo y servicio requerido.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7317" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:57)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Procesos y requisitos del transporte de concentrado de cobre</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Objetivos, rutas y cumplimiento de normas de seguridad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivo: garantizar llegada oportuna del concentrado en buenas condiciones, sin pérdidas ni contaminación.</div>
+                  <div class="content-text">Transporte debe seguir normas de seguridad, control de polvo y trazabilidad del cargamento para minimizar riesgos.</div>
+                  <div class="content-text">Se enfatiza la necesidad de rutas seguras y control de velocidad para proteger la integridad del concentrado.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7520" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Etapas operativas desde programación hasta monitoreo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Programación del transporte incluye definir rutas, horarios y volúmenes diarios, coordinación de salida y llegada.</div>
+                  <div class="content-text">Preparación del material comprende filtrado, secado y carga en camiones encapsulados con control de pesaje y sellado.</div>
+                  <div class="content-text">Monitoreo se realiza mediante GPS, control de pesaje y emisión de guías de transporte y certificados de peso.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7576" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Planes de emergencia, control ambiental y cumplimiento normativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Necesidad de plan de emergencia ante accidentes o derrames y de contar con kits de derrame y extintores.</div>
+                  <div class="content-text">Cumplimiento de normativa para transporte de materiales peligrosos y medidas para control de emisiones durante el trayecto.</div>
+                  <div class="content-text">Supervisión y trazabilidad son obligatorias para evitar contaminación y asegurar conformidad regulatoria.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7612" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Recursos humanos, equipos y sistemas implicados en la logística</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Equipos y elementos físicos requeridos para el transporte seguro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso de camiones encapsulados y contenedores especiales para evitar pérdida y contaminación del concentrado.</div>
+                  <div class="content-text">Equipos de pesaje, sellado de carga y herramientas para control de polvo durante carga y transporte.</div>
+                  <div class="content-text">Mantenimiento preventivo de flota es esencial para asegurar disponibilidad y reducir riesgo operativo.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7656" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Personal capacitado y roles de supervisión logística</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Conductores certificados y supervisores logísticos responsables de la operación y cumplimiento de protocolos.</div>
+                  <div class="content-text">Intervención de supervisión de seguridad (SOMA) y coordinación entre áreas de la mina y contratistas.</div>
+                  <div class="content-text">Gestión documental incluye guía de transporte, certificado de peso y análisis químico cuando se requiere.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7662" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:42)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Sistemas y software para control de flota y trazabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Implementación de software de control de flota y sistemas de monitoreo GPS para seguimiento en tiempo real.</div>
+                  <div class="content-text">Registro y emisión de documentos digitales para asegurar trazabilidad y facilitar auditorías.</div>
+                  <div class="content-text">Integración de información de pesaje, certificación y análisis químico en sistemas para control operacional.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7673" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:53)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Importancia logística, costos y desafíos operacionales en la minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Impacto logístico en eficiencia, costos y reputación ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La logística contribuye a la eficiencia del flujo comercial minero y puede reducir costos y tiempos operativos.</div>
+                  <div class="content-text">Un buen desempeño logístico refuerza la imagen ambiental y de seguridad de la empresa frente a stakeholders.</div>
+                  <div class="content-text">Se estima referencialmente que el transporte puede representar hasta un 30% del costo total de producción.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7707" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Desafíos relacionados con terreno, coordinación y riesgos ambientales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Condiciones difíciles del terreno pueden afectar tiempos de traslado y seguridad del transporte.</div>
+                  <div class="content-text">Problemas de coordinación entre mina, contratista y otros actores pueden provocar demoras o errores logísticos.</div>
+                  <div class="content-text">Riesgo de emisiones o derrames durante el trayecto exige controles y medidas preventivas estrictas.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7736" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:56)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Necesidad de coordinación interdepartamental y cumplimiento normativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La gestión logística requiere coordinación con múltiples áreas más allá del área logística, incluyendo compras y seguridad.</div>
+                  <div class="content-text">Cumplimiento estricto de normativas es indispensable para la operación sostenible del negocio minero.</div>
+                  <div class="content-text">La logística es una actividad estratégica cuyo manejo adecuado asegura continuidad operativa y sostenibilidad.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7798" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Uso de inteligencia artificial para productividad y apoyo en las clases</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Adopción de herramientas de IA para resúmenes y productividad diaria</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Muchos participantes usan herramientas de IA como ChatGPT, Gemini, Grok y otras para tareas cotidianas.</div>
+                  <div class="content-text">El profesor demuestra cómo usar IA para resumir videos largos de YouTube y ahorrar tiempo de visualización.</div>
+                  <div class="content-text">Usar IA incrementa productividad personal y profesional al permitir extraer información clave rápidamente.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=7998" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:13:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Demostración práctica con Gemini para resumir videos largos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplo práctico: resumir un seminario de tres horas usando Gemini; la herramienta genera resumen con marcas de tiempo.</div>
+                  <div class="content-text">Se explica que Gemini soporta mayor contexto (capacidad de tokens) y facilita análisis de videos largos sin verlos completos.</div>
+                  <div class="content-text">Resultados incluyen resumen con enlaces a minutos específicos del video y estructura temática útil para estudio.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=8110" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Recomendaciones de uso, límites y enfoque en productividad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Versión gratuita de Gemini permite realizar resúmenes; versión Pro ofrece más consultas diarias y capacidades avanzadas.</div>
+                  <div class="content-text">El profesor enfatiza enfoque en productividad: generación de dashboards, mapas mentales, análisis y resúmenes de documentos.</div>
+                  <div class="content-text">Se recomienda aprender a usar IA para no ser reemplazado por quien mejor la maneje, aumentando eficiencia profesional.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=8202" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:16:42)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Recursos, ejemplos prácticos y cierre de la sesión académica</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Lista de herramientas de IA utilizadas y experiencias comparativas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Herramientas mencionadas: Gemini, Perplexity, ChatGPT, Claude, Grok, Ernie, entre otras probadas por el profesor.</div>
+                  <div class="content-text">El profesor indica que Gemini ofreció mejor manejo de contexto para sus necesidades relacionadas con datos y documentos.</div>
+                  <div class="content-text">Se reconoce que otras herramientas pueden servir, pero tienen límites en carga de archivos o número de consultas.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=8402" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:20:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Respuestas a preguntas prácticas sobre software de inventarios y recursos adicionales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Pregunta sobre software gratuito de control de inventarios para pequeñas empresas; el profesor comparte un video con cinco opciones.</div>
+                  <div class="content-text">Se ofrece apoyo adicional y se promete investigar más herramientas gratuitas o demos para gestión de inventarios.</div>
+                  <div class="content-text">El profesor se muestra dispuesto a dar clases complementarias y compartir su correo para consultas individuales.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=8515" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:21:55)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Cierre de la clase, envío de grabación y convocatoria a la próxima sesión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se informa que pronto se enviará la grabación de la clase para repaso y que la próxima sesión será el próximo miércoles.</div>
+                  <div class="content-text">Se recomienda conectarse unos minutos antes y se recuerdan los canales de contacto para consultas durante la semana.</div>
+                  <div class="content-text">Agradecimientos finales, recordatorio de asistencia y despedida para concluir la sesión académica.</div>
+                  <a href="https://www.youtube.com/watch?v=A-doulxp1fc&start=8607" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:23:27)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 05: OPERACIONES EN MINERÍA: LOGÍSTICA - 1Ra parte".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

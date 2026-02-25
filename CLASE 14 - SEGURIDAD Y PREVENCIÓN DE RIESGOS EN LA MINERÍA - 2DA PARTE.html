@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Identificación y control de peligros críticos en minería y obras</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Volcadura de vehículos, velocidad y exposición a productos químicos peligrosos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La volcadura de vehículos se relaciona con exceso de velocidad y exposición manifiesta a productos químicos peligrosos que aumentan la gravedad del incidente.</div>
+                  <div class="content-text">Es imprescindible controlar la velocidad, la carga y la manipulación de sustancias peligrosas para reducir la probabilidad de volcadura y contaminación.</div>
+                  <div class="content-text">La responsabilidad en estos eventos recae en la empresa y en la contratista, y debe existir gestión de consecuencias y sanciones administrativas.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1207" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:07)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Ingreso a labores de minas sin desatar y riesgos asociados a desprendimientos de rocas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Procedimiento de "desquince" o desatar consiste en retirar lanzas u otros elementos para evitar desprendimientos al ingresar a labores.</div>
+                  <div class="content-text">Debe realizarse antes del ingreso a galerías subterráneas para evitar caída de rocas y accidentes por desprendimiento.</div>
+                  <div class="content-text">La autorización y verificación previa son esenciales para certificar que el riesgo está controlado antes de iniciar labores.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1230" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Ingreso a espacios confinados y monitoreo de oxígeno y gases</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es obligatorio medir el nivel de oxígeno y la presencia de gases antes de entrar en espacios confinados mediante equipos específicos de detección.</div>
+                  <div class="content-text">Si los niveles de oxígeno son inferiores a lo permitido o hay presencia de gases tóxicos, el ingreso está prohibido hasta su control.</div>
+                  <div class="content-text">Debe haber un vigía y protocolos claros de rescate para evitar que la exposición cause intoxicaciones en cadena.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1248" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:48)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.4</span>
+                  <span class="subsection-title">Autorizaciones, responsables y procedimientos documentados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las autorizaciones de trabajo deben ser emitidas por especialistas o responsables del área, no por cualquier persona.</div>
+                  <div class="content-text">La autorización formal habilita el inicio del trabajo y certifica que los riesgos han sido controlados adecuadamente.</div>
+                  <div class="content-text">Procedimientos y entrenamientos deben ser conocidos por los trabajadores, no solo archivados para auditorías.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1278" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:21:18)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Planes de emergencia, simulacros y gestión de consecuencias</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Plan de emergencia, regularidad de inspecciones y actuaciones ante distintos eventos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El plan de emergencia puede ser general pero debe orientar la actuación ante sismos, incendios, derrames o alertas sociales.</div>
+                  <div class="content-text">Las inspecciones deben tener una periodicidad determinada según el equipo y la actividad para mantener el control de riesgos.</div>
+                  <div class="content-text">El plan debe incluir rutas de evacuación, puntos de reunión y notificaciones de posiciones seguras.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1340" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:22:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Gestión de consecuencias y responsabilidades ante incidentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Consecuencias de incidentes incluyen pérdidas económicas, daños ambientales y daños a equipos aunque no haya heridos.</div>
+                  <div class="content-text">Las personas responsables deben asumir consecuencias y enfrentar posibles denuncias o penalidades administrativas.</div>
+                  <div class="content-text">La responsabilidad se aplica tanto a la empresa como a las contratistas bajo su supervisión.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1361" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:22:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Simulacros especializados y formación continua para riesgos críticos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Además de simulacros de defensa civil, se requieren simulacros especializados para emergencias específicas de la operación minera.</div>
+                  <div class="content-text">La formación debe enfocarse en los escenarios más críticos identificados en la unidad operacional.</div>
+                  <div class="content-text">Simulacros deben practicarse con personal real y evaluarse sus resultados para mejorar protocolos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1451" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:24:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.4</span>
+                  <span class="subsection-title">Organización de respuesta y roles definidos durante una emergencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Debe existir un líder operativo con capacidad de toma de decisiones en momentos críticos y un facilitador de apoyo.</div>
+                  <div class="content-text">Responsables por área (campamento, área social, legal) deben estar identificados para la interacción interna y externa.</div>
+                  <div class="content-text">El vocero externo debe combinar conocimiento técnico y respaldo legal para comunicar sin generar confusión pública.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1476" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:24:36)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Riesgos específicos en excavaciones, voladuras y trabajos en mina</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Riesgos en excavaciones: caída de rocas, hundimiento y gaseamiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Hundimiento de terreno puede deberse a estudios del suelo incompletos o desactualizados y a flujos hidrológicos subterráneos.</div>
+                  <div class="content-text">Gaseamiento ocurre por acumulación de gases en espacios confinados; requiere equipo de medición y capacitación de los trabajadores.</div>
+                  <div class="content-text">La presencia de labores en niveles inferiores o accesos cruzados complica la estabilidad del terreno.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1654" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Voladuras: planificación, disparos incompletos y riesgos de reactivación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las voladuras deben planificarse con cálculo de cargas, mechas y tiros; disparos no reventados generan voladuras no programadas.</div>
+                  <div class="content-text">Si tiros quedan sin reventar pueden activarse posteriormente y causar desprendimientos o accidentes durante labores continuas.</div>
+                  <div class="content-text">Cada etapa de la voladura (sustentamiento, perforación, carga) requiere autorización documental y control estricto.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1826" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:26)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Medidas de control en excavaciones y comunicación efectiva</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Antes de una borradura o voladura se deben alejar equipos y personas, restringir tránsito y emitir autorizaciones específicas.</div>
+                  <div class="content-text">La comunicación debe ser clara y sin ambigüedades cuando se expone la integridad de los trabajadores.</div>
+                  <div class="content-text">Inspección previa de equipos y verificación del cumplimiento de requisitos legales es obligatoria.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=1999" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:33:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.4</span>
+                  <span class="subsection-title">Derecho de negativa al trabajo inseguro y su aplicación práctica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los trabajadores tienen derecho a negar realizar trabajos inseguros cuando perciben riesgo inminente para su vida o salud.</div>
+                  <div class="content-text">La negativa debe ser respetada y es un mecanismo de protección, aunque no se aplique frecuentemente.</div>
+                  <div class="content-text">Ejemplos incluyen sentir vértigo en altura o no contar con la capacitación adecuada para la tarea.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=2073" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:34:33)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Seguridad en maniobras, trabajo en altura, manejo de sustancias y protección de máquinas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Uso de luces y normas de conducción dentro de mina y campamentos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Vehículos dentro de mina y en campamentos suelen llevar luces encendidas permanentemente para mejorar visibilidad y ser vistos por otros.</div>
+                  <div class="content-text">Principio de ver y ser visto reduce riesgos en condiciones de niebla o baja visibilidad propias de zonas mineras.</div>
+                  <div class="content-text">Reglamentos internos de tránsito establecen velocidades y normas más restrictivas que las vías convencionales.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=2413" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:40:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Trabajo en altura: equipo, formación y verificaciones previas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El trabajo en altura exige arnés en buen estado, pasamanos y señalización de andamios operativos y no operativos.</div>
+                  <div class="content-text">No cualquiera puede realizar trabajos en altura; requiere personal especializado y verificación previa de equipos.</div>
+                  <div class="content-text">Se debe comprobar el estado del arnés y realizar inspecciones antes del uso para garantizar su eficacia ante una caída.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=2548" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:42:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Manejo de sustancias químicas: MSDS, rotulado y almacenamiento seguro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Todos los productos químicos deben contar con fichas MSDS que indiquen riesgos, interacciones, antídotos y primeros auxilios.</div>
+                  <div class="content-text">Sustancias deben estar rotuladas, almacenadas con ventilación adecuada y transportadas con los equipos de protección necesarios.</div>
+                  <div class="content-text">El almacenero necesita formación para neutralizar derrames menores o activar protocolos de evacuación ante gases tóxicos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=2634" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:43:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.4</span>
+                  <span class="subsection-title">Protección de máquinas y riesgo de atrapamiento por prendas sueltas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las protecciones físicas (mallas metálicas, guardas) deben impedir el acceso a partes móviles y prevenir atrapamientos.</div>
+                  <div class="content-text">Ropa o elementos sueltos (casacas abiertas, chalinas) pueden engancharse en paletas o ventiladores provocando atrapamientos graves.</div>
+                  <div class="content-text">Procedimientos de bloqueo (lockout) y verificación de energía cero son imprescindibles antes de intervenir equipos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=2770" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:46:10)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Protocolos de rescate, bloqueo de energía, cargas suspendidas y prácticas operacionales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Espacios confinados: vigilancia, protocolos y disponibilidad de equipos de rescate</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Para trabajar en espacios confinados se requiere vigía, monitoreo continuo de gases y protocolos de extracción sin poner en riesgo a rescatistas.</div>
+                  <div class="content-text">La señalización y el cerco perimetral deben evitar ingresos no autorizados y prevenir rescates en cadena por exposición a gases.</div>
+                  <div class="content-text">Debe existir equipo y personal capacitado disponibles para intervenciones de rescate inmediato.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=2887" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:48:07)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Lockout/Tagout: comprobación de energía cero y dispositivos aisladores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El bloqueo (lockout) impide el uso de llaves o encendido de equipos mediante candados y dispositivos de aislamiento.</div>
+                  <div class="content-text">Se debe verificar que la energía sea cero y aislar sistemas eléctricos, mecánicos e hidráulicos antes de mantenimiento.</div>
+                  <div class="content-text">Procedimiento incluye identificación clara del sistema aislado y responsabilidad del personal que aplica el bloqueo.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=3025" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:50:25)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Carga suspendida: delimitación de radio de acción y prácticas de izaje</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El área bajo una carga suspendida debe estar señalizada y bloqueada para impedir el acceso de personas.</div>
+                  <div class="content-text">Inspecciones de preuso de grúas y cables son esenciales para detectar fallos potenciales antes de izajes.</div>
+                  <div class="content-text">El personal rigger (encargado de izaje) orienta y coordina la maniobra para asegurar la carga correctamente y evitar accidentes.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=3051" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:50:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.4</span>
+                  <span class="subsection-title">Inspección de preuso, amarre y señalización en maniobras con grúas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Antes de operar grúas se debe comprobar el estado estructural, cables y elementos de sujeción mediante lista de verificación.</div>
+                  <div class="content-text">Asegurar la carga con amarres adecuados y delimitar el área de trabajo para evitar acceso durante maniobras.</div>
+                  <div class="content-text">Coordinación entre varias grúas trabajando en paralelo requiere planificación riguroso y comunicación constante.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=3106" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:51:46)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Organización de la clase, pausas y cierre de la primera parte de la sesión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Desarrollo de la sesión, interacción con estudiantes y resolución de dudas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La clase avanza con preguntas de estudiantes sobre riesgos específicos y ejemplos reales que ilustran conceptos.</div>
+                  <div class="content-text">Se enfatiza la necesidad de conocimientos técnicos en vocería y respuesta pública ante incidentes para evitar confusiones.</div>
+                  <div class="content-text">Participación activa y consultas se usan para clarificar derechos laborales como la negativa al trabajo inseguro.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=3198" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:53:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Pausa programada, control de asistencia y continuidad de contenidos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se programa un break de cinco minutos para cambiar láminas y permitir registro de participación.</div>
+                  <div class="content-text">El profesor recuerda enviar enlaces para registrar asistencia y continuar con las siguientes láminas tras la pausa.</div>
+                  <div class="content-text">La pausa facilita reorganizar el material y preparar la segunda parte de la clase con nuevos temas.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=3303" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:55:03)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Definición y niveles de emergencia</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Concepto de emergencia y su origen</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Una emergencia es un evento grave producido por factores naturales o procesos peligrosos del trabajo que amenaza personas, patrimonio o ambiente.</div>
+                  <div class="content-text">Debe identificarse por su impacto inmediato y la necesidad de una respuesta organizada para mitigar daños y restablecer operaciones.</div>
+                  <div class="content-text">El reconocimiento temprano permite activar recursos y procedimientos previstos en el plan de respuesta ante emergencias.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=4941" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Niveles de emergencia y criterios de control</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Nivel bajo: la emergencia puede ser controlada localmente por el personal del área afectada sin apoyo externo.</div>
+                  <div class="content-text">Nivel medio: la emergencia puede ser controlada localmente con apoyo restringido de la cuadrilla de emergencia, requieren coordinación adicional.</div>
+                  <div class="content-text">Nivel A (alto): exige preocupación total de la cuadrilla de emergencia y, si es necesario, solicitud de apoyo extra y movilización amplia de recursos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=4951" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:31)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Ejemplo ilustrativo para clasificación de nivel</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso de rescate en zonas altas y frías donde equipos y satelital permitieron localización y salvamento.</div>
+                  <div class="content-text">Descripción de cómo la cuadrilla de emergencia preparada actuó y por qué se consideró nivel medio en la experiencia narrada.</div>
+                  <div class="content-text">Lección: la existencia de procedimientos, equipos (teléfono satelital) y cuadrillas entrenadas reduce la severidad y facilita control.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=4981" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:23:01)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Fases del Plan de Respuesta Ante Emergencias: antes, durante y después</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Etapa antes: preparación, organización y recursos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Crear comités de emergencia, establecer líneas directas de comunicación entre sedes regionales y designar responsable de decisiones en campo.</div>
+                  <div class="content-text">Realizar evaluaciones de riesgo, inspecciones periódicas, señalización, implementación de equipos de emergencia y definir recursos logísticos.</div>
+                  <div class="content-text">Diseñar rutas alternas, órdenes de salida, mitácorea (registro del evento) y procedimientos para personas nerviosas o en condiciones incapacitantes.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=5399" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:29:59)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Etapa durante: detección, comunicación, activación y control</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Detección y comunicación precisa del incidente indicando lugar, tipo de suceso, número y estado de heridos, tiempo transcurrido y puntos de contacto.</div>
+                  <div class="content-text">Activar alarmas y brigadas, movilizar equipos preparados para salir en tiempos previstos y realizar acciones de neutralización o control de la emergencia.</div>
+                  <div class="content-text">Evacuación planificada con rutas alternativas, traslado de heridos con camillas y coordinación con aliados externos como postas o bomberos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6050" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:40:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Etapa después: comunicación, investigación y seguimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Comunicar qué ocurrió detalladamente, realizar retroalimentación, no inventar datos y colaborar con la investigación para identificar causa raíz.</div>
+                  <div class="content-text">Proveer atención médica continua, seguimiento por asistente social o psicólogo si es necesario, y proponer acciones correctivas y preventivas.</div>
+                  <div class="content-text">Registrar y almacenar materiales contaminados tras derrames para su tratamiento y disposición final conforme al procedimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6436" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:47:16)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Identificación de posibles emergencias y respuestas específicas por área</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Tipos de emergencias según unidad operativa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Diferenciar emergencias en almacén, campamento, áreas de comida, electricidad y operación minera; cada una requiere respuestas y equipos distintos.</div>
+                  <div class="content-text">Ejemplos: incendios, emergencias médicas, explosiones, derrames de combustible, fugas de gas y accidentes laborales.</div>
+                  <div class="content-text">Importancia de listados y procedimientos específicos por área y capacitación del personal asignado.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=5252" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:27:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Procedimientos y equipamiento para derrames y fugas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso de elementos improvisados y previstos como colchón tras asiento o paños absorbentes para contener derrames pequeños.</div>
+                  <div class="content-text">Barreras de contención con tierra, recolección del material contaminado y almacenamiento temporal hasta disposición en depósito de sustancias peligrosas.</div>
+                  <div class="content-text">Necesidad de supervisores que controlen y documenten cada incidente y su remediación.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=5281" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:28:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Medidas específicas para manifestaciones y conflictos sociales en campo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Identificar perfil de manifestantes (por ejemplo, mujeres con bebés) y diseñar estrategias de interacción que eviten provocaciones y reduzcan riesgos.</div>
+                  <div class="content-text">Emplear personal y fuerzas de seguridad adecuados (policías femeninas si corresponde), priorizar evitar heridos y documentar agresiones para posibles denuncias.</div>
+                  <div class="content-text">Evaluar recursos y tiempos de resistencia en caso de paros: cálculo de provisiones y duración estimada para determinar estrategias de continuidad o diálogo.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=5465" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:31:05)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Organización, capacitación y brigadas de emergencia</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Preparación, entrenamiento y simulacros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Capacitación periódica del personal y realización de simulacros diseñados para temas específicos y escenarios reales.</div>
+                  <div class="content-text">Inspecciones de riesgo semanales y participación multidisciplinaria para mantener la misión integral del equipo de seguridad.</div>
+                  <div class="content-text">Planificar meses previos la preparación de brigadas y aplicaciones de equipos para asegurar capacidad de respuesta inmediata.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=5974" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:39:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Activación y roles de la brigada durante emergencias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El líder activa la brigada y cada miembro cumple roles definidos: protección, aviso, socorro, control de suministros y evacuación.</div>
+                  <div class="content-text">Tener listas las mochilas o equipos (CPP), agua caliente o bebidas para condiciones de frío y elementos necesarios para salida inmediata.</div>
+                  <div class="content-text">Salida rápida estimada (por ejemplo, 5 minutos) y coordinación con contactos locales para orientar llegada de la brigada al punto de encuentro.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6117" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:41:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Protección, aviso y socorro (PAS) como primera respuesta</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Proteger: evaluar la escena, identificar riesgos secundarios y mover a las víctimas a zona segura, priorizando la autoprotección.</div>
+                  <div class="content-text">Avisar: comunicar lugar exacto, tipo de suceso, número y estado de heridos, datos adicionales y teléfonos de contacto identificados.</div>
+                  <div class="content-text">Socorrer: comprobación de consciencia, respiración y pulso, realizar segundas evaluaciones y mantener la atención mínima hasta llegada del rescatista.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6266" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:44:26)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Procedimientos operativos, normativa y clasificación minera</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Procedimientos ante incendios y emergencias eléctricas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Pasos ante incendio de gran proporción: dar alarma, paralizar actividades, cortar suministro energético, comunicar responsables y evacuar personal.</div>
+                  <div class="content-text">Roles designados para apagar fuego, atender heridos y comunicar a vecinos; cada puesto (vigilante, mantenimiento, SOMA) tiene tareas asignadas.</div>
+                  <div class="content-text">En emergencias eléctricas, esperar a que la tormenta pase para ingresar a áreas afectadas y notificar al número de contacto del cliente cuando aplique.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6817" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:53:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Sismos, búsqueda y rescate y verificación de personal</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Establecer listas de personal esperado versus presente, identificar faltantes y activar brigada para búsqueda y rescate en área afectada.</div>
+                  <div class="content-text">Coordinación entre administración, departamento médico y gestión humana para monitoreo de función médica y seguimiento de acciones tomadas.</div>
+                  <div class="content-text">Evaluación posterior con SOMA para determinar acciones correctivas y prevención de futuros incidentes.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6994" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:56:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Normativa, supervisión y clasificación por tamaño de minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Organismos de supervisión: SINERMIN para seguridad, LOEFAM para fiscalización ambiental y Ministerio de Trabajo para seguridad de trabajadores.</div>
+                  <div class="content-text">Clasificación minera por movimiento diario y área: gran minería (>5.000 toneladas métricas diarias), mediana (hasta 5.000), pequeña (hasta 350 toneladas diarias) y minería artesanal con límites de hectáreas y movimiento.</div>
+                  <div class="content-text">Tipos de supervisión: especializada para cumplimiento detallado de normas y preventiva en actividades de exploración, ambas reguladas por programas y reglamentos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7049" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:29)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Comunicación, documentación y evaluación post-emergencia</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Registro, mitácorea y comunicación interna</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mantener documentos de nota (mitácorea) que registren todo lo ocurrido, órdenes de salida, rutas usadas y comunicaciones al campamento.</div>
+                  <div class="content-text">Ubicar teléfonos de emergencia visibles en áreas comunes con números de oficina central, bomberos y contactos relevantes para la respuesta.</div>
+                  <div class="content-text">La precisión al comunicar y registrar evita malas interpretaciones y facilita las investigaciones posteriores.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=4869" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:21:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Investigación de causas y acciones correctivas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Retroceder en la secuencia de hechos hasta identificar la causa raíz real, no quedarse en explicaciones superficiales o excusas.</div>
+                  <div class="content-text">Proponer medidas correctivas, señalización, barreras y control para prevenir la repetición de incidentes similares.</div>
+                  <div class="content-text">Incluir seguimiento médico, asistencia social y apoyo psicológico cuando el incidente tenga impacto en la salud mental del personal.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6546" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:49:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Atención al personal afectado y seguimiento social y psicológico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Continuar tratamientos médicos, visitas y evaluación de evolución del personal lesionado para reincorporación o reasignación laboral si procede.</div>
+                  <div class="content-text">Disponer de asistencia social como primer recurso y derivar a psicólogos especialistas si la empresa o región cuenta con ellos.</div>
+                  <div class="content-text">No abandonar al trabajador afectado; el acompañamiento y reinserción es parte de la respuesta integral y responsabilidad del empleador.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=6504" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:48:24)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Programas generales de supervisión en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Implementación del área de minería en oficinas regionales para supervisión específica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se implementará un área de minería en las oficinas regionales para realizar supervisiones especializadas en distintas etapas de la actividad minera.</div>
+                  <div class="content-text">Las supervisiones se planifican según el plan operativo anual y los temas de interés detectados en cada empresa o zona.</div>
+                  <div class="content-text">La autoridad debe disponer de recursos y personal en cada oficina regional para ejecutar estas labores de control y seguimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7216" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Selección de fases y alcance de la inspección según riesgos y antecedentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">No siempre una supervisión puede cubrir todo el proceso de la mina, por lo que se escogen fases prioritarias según riesgos conocidos.</div>
+                  <div class="content-text">Ejemplos: priorizar ventilación en minas subterráneas cuando hay problemas crónicos detectados en visitas previas.</div>
+                  <div class="content-text">La profundidad de la inspección depende del historial de cumplimiento de la empresa y su posición en un ranking de desempeño.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7241" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Modalidades de supervisión: periódicas, especiales y por denuncia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Supervisiones periódicas según plan operativo anual, típicamente una vez al año o con la frecuencia establecida por la autoridad.</div>
+                  <div class="content-text">Supervisiones especiales ante denuncias, fallecimientos, requerimientos judiciales o pedido de sindicatos y terceros.</div>
+                  <div class="content-text">En casos de accidentes mortales o emergencias, la ley exige supervisión inmediata por parte de la autoridad competente.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7328" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:08)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Relación con autoridades, acceso y obligaciones legales en diligencias</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Criterios para permitir o restringir el ingreso de autoridades y requisitos previos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Si la autoridad llega sin la documentación o requisitos de seguridad, puede plantearse no permitir el ingreso por seguridad.</div>
+                  <div class="content-text">Sin embargo, si la diligencia está prevista por la autoridad máxima y hay oficio o mandato, no se puede negar el acceso.</div>
+                  <div class="content-text">Negar el acceso a una diligencia autorizada puede constituir restricción a la justicia y generar responsabilidades legales.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7391" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Limitaciones de acceso a zonas de alto riesgo y medidas de acompañamiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Incluso si la autoridad puede ingresar, no debe acceder a áreas de alto riesgo sin RPS (equipo de protección) y seguro.</div>
+                  <div class="content-text">Se permite el ingreso a zonas generales de la mina con acompañamiento de personal de seguridad o de la empresa.</div>
+                  <div class="content-text">La decisión de permitir o condicionar el acceso debe coordinarse con el área legal y basarse en la normativa aplicable.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7474" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Procedimientos legales y comunicación previa de diligencias oficiales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las diligencias planificadas suelen comunicarse mediante oficio y con antelación, lo que obliga a dar facilidades para su ejecución.</div>
+                  <div class="content-text">Ante dudas sobre la legalidad de una diligencia, corresponde consultar al abogado de la empresa o responsable legal.</div>
+                  <div class="content-text">La normativa, como la ley de aguas u otras leyes sectoriales, puede establecer requisitos específicos sobre acceso y supervisión.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7447" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:07)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Etapas de la actividad minera y elementos a supervisar</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Exploración, evaluación de reservas mineralógicas y criterios de conversión a mina</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La exploración busca determinar reservas mineralógicas y valores de enriquecimiento que indiquen viabilidad económica.</div>
+                  <div class="content-text">Se supervisan trabajos de campo, muestreos, estudios geológicos y valores que podrían convertir un yacimiento en mina.</div>
+                  <div class="content-text">La autoridad revisa la documentación técnica que respalda la potencial explotación y los límites ambientales asociados.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7559" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:59)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Explotación y procesos de extracción y sostenimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La explotación corresponde a la etapa de extracción de los minerales y requiere control de infraestructura y prácticas operativas.</div>
+                  <div class="content-text">Se supervisan sistemas de sostenimiento, drenaje, accesos y condiciones de trabajo en tajo abierto y subterráneo.</div>
+                  <div class="content-text">Deben existir refugios de seguridad y procedimientos internos para casos de incidentes dentro de la unidad minera.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7582" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Beneficio y procesos físico-químicos de concentración y purificación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El beneficio incluye los procesos destinados a extraer o concentrar las partes valiosas de los agregados minerales.</div>
+                  <div class="content-text">Se controlan plantas de procesamiento, manejo de reactivos, gestión de efluentes y parámetros de operación del beneficio.</div>
+                  <div class="content-text">Las instalaciones deben cumplir normativas técnicas para minimizar riesgos ambientales y operativos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7582" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:22)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Supervisión técnica especializada: geomecánica, ventilación y polvorines</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Programas de supervisión geomecánica para prevenir desprendimientos y riesgos mortales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El objetivo es prevenir desprendimientos, principal causa de incidentes y accidentes mortales en minería.</div>
+                  <div class="content-text">Se requiere contar con planos, tablas geomecánicas, sistemas de sostenimiento y procedimientos internos documentados.</div>
+                  <div class="content-text">Las estadísticas de caída de rocas, tipo de material y condiciones geológicas deben estudiarse para tomar medidas preventivas.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7698" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Programas de supervisión de ventilación y control de condiciones de ingreso de aire</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se controla número de bocaminas, chimeneas y el diseño del sistema de inyección de aire para mantener límites permisibles.</div>
+                  <div class="content-text">Se evalúa si el sistema de ventilación es principal o secundario, natural o forzado, y la calidad del aire en galerías.</div>
+                  <div class="content-text">También se supervisa la administración de explosivos y uso de productos como ANFO, con criterios de seguridad específicos.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7752" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Supervisión de polvorines y almacenamiento seguro de explosivos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los polvorines deben estar alejados, con acceso restringido y doble seguridad para prevenir robos y accesos no autorizados.</div>
+                  <div class="content-text">Se vigila la custodia de la dinamita y materiales explosivos para evitar abastecimiento a minería informal.</div>
+                  <div class="content-text">La gestión de explosivos forma parte integral del control de seguridad operacional y de transporte.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7823" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:23)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Transporte, infraestructura y control de empresas tercerizadas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Supervisión del transporte del mineral y medios de traslado utilizados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El transporte puede realizarse por correas, tuberías, cables o trenes, y cada medio requiere supervisión sobre su operación.</div>
+                  <div class="content-text">Se revisan contratos y empresas encargadas del traslado para asegurar cumplimiento de normas y seguridad.</div>
+                  <div class="content-text">Ejemplo operacional: uso de trenes en la mina Tocopaná para exportación de minerales durante más de 15 años.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7852" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:52)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Control de maquinarias, instalaciones auxiliares y proveedores de servicios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se evalúa la infraestructura de la mina, la posición del transporte y la idoneidad de las empresas que manejan maquinaria.</div>
+                  <div class="content-text">Los procedimientos para el transporte de maquinarias y explosivos deben estar documentados y conocidos por la autoridad.</div>
+                  <div class="content-text">Se supervisan instalaciones auxiliares y su ubicación para minimizar riesgos operativos y ambientales.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7852" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:52)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Supervisión de planes de beneficio y cumplimiento de parámetros técnicos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La autoridad supervisa el cumplimiento de parámetros técnicos de diseño, operación y control en plantas de beneficio.</div>
+                  <div class="content-text">Se verifican controles de procesos, gestión de residuos y emisiones asociadas a las actividades de concentración.</div>
+                  <div class="content-text">El seguimiento incluye la revisión de estudios técnicos y registros operativos que justifiquen condiciones de operación.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7894" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:34)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Gestión de depósitos de relaves, desmontes y pasivos ambientales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Supervisión de depósitos de relaves y diseño para prevenir fallos por inestabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivo: cumplir parámetros técnicos de diseño y operación para prevenir fallos por inestabilidad física o sismos.</div>
+                  <div class="content-text">Se exige estudios de estabilidad física y parámetros establecidos por los estudios técnicos que soportan la operación.</div>
+                  <div class="content-text">Se controla la vida útil de las pilas de relaves, su capacidad y planes de expansión o cierre futuro.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7905" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:45)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Problemas de pasivos ambientales cercanos a empresas mineras y responsabilidades atribuidas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existen pasivos ambientales en Perú cercanos a empresas que llegaron con posterioridad y se les atribuye responsabilidad.</div>
+                  <div class="content-text">Aunque ha habido avances y algunas empresas trabajan en recuperación, persisten desafíos de gestión de pasivos.</div>
+                  <div class="content-text">Se menciona la experiencia de Chile en reciclaje de relaves para extraer mineral remanente con nuevas técnicas de procesamiento.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7921" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Publicidad, construcción y gestión de pilas de relaves según estudios técnicos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se detallan aspectos para la publicidad de depósitos: construcción, funcionamiento y parámetros técnicos de los estudios.</div>
+                  <div class="content-text">No solo se supervisan desmontes operativos, sino también desmontes no operativos y su posible reutilidad económica.</div>
+                  <div class="content-text">Es necesario calcular el volumen y la vida útil de las pilas y prever alternativas o nuevas pilas para operación a largo plazo.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=7969" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:49)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Planes de emergencia y contingencia: diferencias y aplicación práctica</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Definición operativa del plan de emergencia y sus etapas previa, durante y después</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El plan de emergencia se diseña en tres etapas: acciones previas, durante la emergencia y acciones posteriores para recuperación.</div>
+                  <div class="content-text">Su contenido incluye preparación, respuesta inmediata y medidas de rehabilitación y comunicación con la comunidad.</div>
+                  <div class="content-text">Debe estar implementado y conocido por la empresa y la comunidad para actuar eficazmente en caso de incidentes.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=8120" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Definición operativa del plan de contingencia y su implementación tras un evento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El plan de contingencia se implementa cuando la situación ya ocurrió y busca evaluar impactos y establecer medidas de mitigación.</div>
+                  <div class="content-text">Incluye valoración posterior del daño, medición de parcelas afectadas y estrategias de indemnización o reparación.</div>
+                  <div class="content-text">Sirve para contener problemas no previstos y responder a reclamos de la comunidad cuando la responsabilidad es discutida.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=8134" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title">Ejemplo práctico de aplicación conjunta y valoración de daños por exceso de agua</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso: lluvias intensas provocaron desborde de un canal municipal que mezcló aguas y afectó cultivos próximos.</div>
+                  <div class="content-text">La empresa actuó con su plan de emergencia inmediato y luego implementó un plan de contingencia para evaluar y compensar daños.</div>
+                  <div class="content-text">Se valoraron cultivos a precio de mercado, se midieron parcelas y se acordó indemnización con productores afectados.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=8161" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:16:01)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="20">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">20</span>
+              <span class="section-title">Cierre de la sesión, envío de materiales y próximas acciones académicas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.1</span>
+                  <span class="subsection-title">Comunicación final a estudiantes sobre grabaciones, material y contactos de apoyo académico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se informó que la grabación de la sesión será enviada pronto y que las diapositivas y material están disponibles en la plataforma.</div>
+                  <div class="content-text">Se proporcionaron números de Edumin para coordinación académica, atención a diplomados y correo para consultas durante la semana.</div>
+                  <div class="content-text">Se recordó a los estudiantes conectarse minutos antes en la próxima sesión para no perder detalles.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=8329" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:18:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.2</span>
+                  <span class="subsection-title">Anuncio de la próxima sesión y despedida</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Próxima sesión programada para el viernes 12 de diciembre en el mismo horario.</div>
+                  <div class="content-text">Recomendación de conectarse dos minutos antes y cierre formal de la sesión con buenos deseos para la noche.</div>
+                  <a href="https://www.youtube.com/watch?v=XIs4H1bxbNA&start=8364" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:24)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 14: SEGURIDAD Y PREVENCIÓN DE RIESGOS EN LA MINERÍA - 2DA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

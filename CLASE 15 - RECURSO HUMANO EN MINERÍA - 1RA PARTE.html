@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y apertura de la sesión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Bienvenida, presentación de la asesora y pase al docente</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Saludo inicial a los asistentes y aclaración de medios de comunicación para consultas o dudas durante la sesión.</div>
+                  <div class="content-text">Presentación de Andana Urlich como asesora académica, instrucción para usar chat o micros para preguntas.</div>
+                  <div class="content-text">Pase formal al profesor Juan para iniciar la sesión número 15 del diplomado en gestión minera.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:00:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Aviso sobre práctica de fotografía y registro en la clase final</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Explicación de la práctica previamente usada de tomar fotos en clase para verificar asistencia y emitir certificados.</div>
+                  <div class="content-text">Anuncio de que esta vez la foto se tomará al finalizar el curso, en la clase final de la próxima semana.</div>
+                  <div class="content-text">Justificación sobre utilidad para certificación y sugerencia basada en reunión de docentes.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=96" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:01:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Objetivo de la clase y contexto general</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Presentación del tema principal: gestión del talento humano y capital humano en minería.</div>
+                  <div class="content-text">Mención de la intención de conocer recursos humanos y gestión del talento aplicados al rubro minero.</div>
+                  <div class="content-text">Invitación a los alumnos a compartir experiencias laborales en minería para enriquecer la discusión.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=247" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:04:07)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Cultura organizacional y trato al trabajador en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Importancia de la cultura interna de la empresa para el trabajador</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La cultura de la empresa influye en la modalidad de trabajo y en el trato al personal, impactando el deseo de trabajar allí.</div>
+                  <div class="content-text">El ranking de empresas deseadas no siempre refleja las condiciones internas reales que valora un profesional.</div>
+                  <div class="content-text">Elementos de la cultura: cumplimiento ambiental, legal y responsabilidad social frente a comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=255" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:04:15)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Ejemplos de gestos organizacionales que generan compromiso</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Relato personal sobre apoyo inmediato de un gerente ante una emergencia familiar, resaltando la importancia del trato humano.</div>
+                  <div class="content-text">Ejemplo de reconocimiento por productividad donde se premió también al área social por la gestión comunitaria exitosa.</div>
+                  <div class="content-text">Campaña "orgullo de ser minero" que involucra a la familia en la entrega de medallas como estrategia de vinculación emocional.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=421" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:07:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Diferencias entre empresas y consecuencias en el bienestar del trabajador</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Variaciones en prácticas organizacionales: desde gestos emotivos hasta comunicados impersonales ante fallecimientos.</div>
+                  <div class="content-text">Recomendación a futuros gestores de evaluar y mejorar la forma en que la empresa acompaña a los trabajadores ante eventos personales.</div>
+                  <div class="content-text">Impacto de estas prácticas en el compromiso y la permanencia del trabajador en la empresa minera.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=631" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:10:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Condiciones laborales, regímenes y desafíos en la retención</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Esfuerzo y sacrificio del trabajador minero y regímenes de trabajo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El trabajo minero exige sacrificio por la lejanía, riesgo y separación familiar; regímenes 20/10, 7/7 y otros cambian las dinámicas laborales.</div>
+                  <div class="content-text">Menciones de periodos extremos en la pandemia donde personal permaneció meses en mina, con medidas de atención sanitaria implementadas por la empresa.</div>
+                  <div class="content-text">Importancia de condiciones mínimas en mina para mantener concentración y seguridad durante largas jornadas.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=771" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Traslado, seguridad y equidad en el trato</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplo de rutas de 25 horas que implicaban alto riesgo de accidentes y diferencias en el trato entre niveles jerárquicos que viajaban en avioneta.</div>
+                  <div class="content-text">Necesidad de que recursos humanos considere seguridad y traslado como factores clave para la permanencia del trabajador.</div>
+                  <div class="content-text">Contexto de violencia y minería ilegal que afecta la percepción de seguridad de los empleados y sus familias.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=1137" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:18:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Rotación de personal, formación y costo para la empresa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Rotación elevada en minería genera costos significativos cuando un profesional formado se va a otra empresa en pocos años.</div>
+                  <div class="content-text">Objetivo de una gestión exitosa: permitir que el trabajador permanezca por razones de desarrollo y trato, no por falta de alternativas.</div>
+                  <div class="content-text">Importancia de evitar situaciones de maltrato o bullying para reducir la rotación injustificada.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=1033" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:13)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Desarrollo de competencias, formación continua y adaptación tecnológica</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Necesidad de formar y desarrollar al profesional minero</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Gestión del talento busca atraer, desarrollar y retener profesionales para enfrentar escasez de habilidades especializadas.</div>
+                  <div class="content-text">Inversión en formación interna evita altos costos por rotación y mejora la competitividad empresarial.</div>
+                  <div class="content-text">Ejemplo de cursos y programas de desarrollo ofrecidos en empresas, a veces costosos por desplazamiento y alojamiento.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=1033" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Habilidades técnicas y habilidades blandas requeridas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Alta demanda de competencias técnicas junto a habilidades blandas: comunicación, trabajo en equipo, liderazgo y motivación.</div>
+                  <div class="content-text">Importancia de las habilidades blandas para transmitir mensajes de seguridad y coordinar equipos en turnos y áreas diversas.</div>
+                  <div class="content-text">Relato sobre un recién egresado con limitadas habilidades comunicativas que afecta la integración y el rendimiento del equipo.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=1980" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:33:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Formación por iniciativa propia y rol reducido de empresas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Muchos profesionales se forman por iniciativa propia mediante diplomados y maestrías ante la falta de facilidades empresariales.</div>
+                  <div class="content-text">En el pasado, campamentos ofrecían amplios servicios para familias y formación, ahora reducidos; la mejor inversión es la autoinversión del trabajador.</div>
+                  <div class="content-text">Recomendación práctica: buscar empresas con mejores políticas de desarrollo o invertir en formación propia.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=1850" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:50)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Clima laboral, bienestar y prácticas de reconocimiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Prácticas de reconocimiento y bienestar laboral</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Celebraciones, días libres, tarjetas o gestos simples que generan bienestar y sensación de pertenencia.</div>
+                  <div class="content-text">Ejemplo de celebración de cumpleaños en campamento y discusión sobre alternativas más significativas para el trabajador.</div>
+                  <div class="content-text">Importancia de considerar fechas familiares (Navidad, Año Nuevo) y compensaciones económicas o acuerdos para guardias.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=1310" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:21:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Flexibilidad y acuerdos familiares como herramienta de retención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Casos de acuerdos familiares para celebrar días importantes cuando el trabajador esté disponible, usando flexibilidad en las fechas.</div>
+                  <div class="content-text">Discusión sobre preferencia personal entre remuneración extra por trabajar en fechas especiales o pasar tiempo con la familia.</div>
+                  <div class="content-text">Ejemplo del profesor que negociaba celebraciones familiares para conciliar trabajo y vida personal.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=1519" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:25:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Impacto del bienestar en seguridad y rendimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mejor bienestar y clima organizacional impactan directamente en seguridad, eficiencia y sostenibilidad de las operaciones.</div>
+                  <div class="content-text">Riesgos asociados a trabajar en fechas familiares: distracciones que aumentan probabilidad de errores y accidentes.</div>
+                  <div class="content-text">Necesidad de políticas que mitiguen riesgos y reconozcan el aporte del trabajador en condiciones adversas.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2419" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:40:19)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Habilidades interpersonales aplicadas a la gestión comunitaria y resolución de conflictos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Rol de las habilidades blandas en relacionamiento comunitario</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Habilidades de comunicación y conocimiento técnico-social ayudan a establecer diálogo con comunidades rurales y agrícolas.</div>
+                  <div class="content-text">Ejemplo del profesor agrónomo que utiliza su formación para conectar con pobladores a través de temas agrícolas y generar confianza.</div>
+                  <div class="content-text">Capacidad para convertir situaciones de bloqueo o tensión en diálogo técnico y propuestas de desarrollo.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2465" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:05)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Experiencia práctica en conflicto y mediación de la comunidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Relato de intervención en puente bloqueado donde la comunicación técnica transformó una retención en conversación productiva.</div>
+                  <div class="content-text">Importancia de la presencia de líderes capaces de conversar y estabilizar la situación cuando la gerencia no se acerca.</div>
+                  <div class="content-text">Resultado: apertura de espacios de diálogo y propuestas de trabajo conjunto que disminuyen la confrontación.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2550" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:42:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Usos transversales de las habilidades blandas en operaciones y comunidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Habilidades blandas no solo sirven dentro de la unidad minera, sino también para relacionamiento externo y gestión de pasivos sociales.</div>
+                  <div class="content-text">La experiencia y competencias de comunicación pueden facilitar la resolución de incidentes y evitar escaladas.</div>
+                  <div class="content-text">Estas competencias son determinantes para la sostenibilidad social del proyecto minero y la continuidad operativa.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2723" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:23)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Sostenibilidad, medio ambiente y ética profesional en la toma de decisiones</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Relación entre gestión de talento y sostenibilidad ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Personas con conciencia ambiental y ética profesional influyen en prácticas que evitan pasivos y mejoran proceso productivos.</div>
+                  <div class="content-text">Ejemplo de discrepancias en calidad de agua que generan dudas éticas y motivan la salida de profesionales incómodos con prácticas no transparentes.</div>
+                  <div class="content-text">Sostenibilidad incluye no solo reducción de huella, sino mejoras reales en procesos y no solo compra de compensaciones externas.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2763" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:46:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Huella de carbono, bonos y prácticas de imagen ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Empresas muestran huella de carbono y compran bonos de carbono, pero esto no sustituye la mejora interna de procesos productivos.</div>
+                  <div class="content-text">Crítica a la compra de proyectos en el extranjero para "compensar" huella sin impacto real en país de operación.</div>
+                  <div class="content-text">Relevancia de evaluaciones y monitoreos participativos con parámetros normativos para demostrar cumplimiento ambiental.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=3083" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:51:23)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Retos medioambientales y reputacionales que afectan al capital humano</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los pasivos ambientales, la gestión inadecuada y la incertidumbre regulatoria pueden desmotivar y provocar salida de talento.</div>
+                  <div class="content-text">Profesionales consideran factores ambientales y sociales al decidir permanecer o dejar una empresa.</div>
+                  <div class="content-text">La sostenibilidad real contribuye a la retención, reputación y seguridad jurídica de las operaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2926" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:48:46)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Retos sectoriales, contexto político y perspectivas del mercado minero</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Desafíos globales y locales que impactan la industria minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Principales retos: ambientales, sociales, gestión del talento, innovación, costos e incertidumbres geopolíticas.</div>
+                  <div class="content-text">Estos factores amenazan sostenibilidad y éxito continuo del sector minero más allá de la coyuntura política.</div>
+                  <div class="content-text">La minería requiere adaptación a transformación digital y nuevas competencias para enfrentar dichos retos.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2926" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:48:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Impacto de la política y la incertidumbre en inversiones y actividad minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mención de cambios presidenciales frecuentes y reflexión sobre su impacto relativo en la continuidad de la actividad económica.</div>
+                  <div class="content-text">Observación de que la política no detiene necesariamente el trabajo cotidiano en el país, aunque sí puede afectar percepciones.</div>
+                  <div class="content-text">Explicación de factores del estancamiento económico: menor inversión, informalidad y falta de avance en exploraciones.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=2950" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:49:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Competitividad, inversión y perspectivas para el desarrollo del talento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estancamiento del PBI y menor inversión obstaculizan oportunidades de crecimiento y desarrollo profesional en minería.</div>
+                  <div class="content-text">Necesidad de políticas y prácticas empresariales que fomenten innovación, formación y retención del talento para mantener competitividad.</div>
+                  <div class="content-text">Importancia de la adaptabilidad del capital humano frente a la digitalización y demandas de sostenibilidad del sector.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=3023" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:50:23)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Cierre de la primera parte y pausa programada</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Conclusión parcial y anuncio de pausa de cinco minutos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Resumen implícito de la relación entre gestión del talento, condiciones laborales, habilidades blandas y sostenibilidad.</div>
+                  <div class="content-text">Señalamiento sobre la importancia de conocer y reducir la huella ambiental más allá de las compensaciones.</div>
+                  <div class="content-text">Indicación del descanso de cinco minutos para retomar la clase y continuar con la siguiente parte del contenido.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=3191" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:53:11)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Mejora ambiental, reputación y retos tecnológicos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Distinción entre acciones ambientales reales y estrategias de imagen</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Compromiso por mejorar la huella ambiental puede implicar mejorar procesos existentes o acciones orientadas a imagen y reputación.</div>
+                  <div class="content-text">Las acciones meramente comunicacionales generan doble moral y no mejoran la calidad ambiental en zonas de proyecto.</div>
+                  <div class="content-text">Pasivos ambientales requieren tecnologías e investigación para su reutilización y mitigación, como en la minería verde.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=3868" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:04:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Minería verde, producción estratégica y demanda de talento calificado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Minería verde busca reducir huella ambiental y social a gran escala mientras incrementa producción de minerales estratégicos.</div>
+                  <div class="content-text">La transición exige profesionales con habilidades avanzadas y especializadas en nuevas tecnologías.</div>
+                  <div class="content-text">Alta competencia en postulaciones exige que el profesional combine varias habilidades para ser demandable.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=3930" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:05:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Necesidad de actualización continua y formación complementaria</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los profesionales requieren formación más allá del título, incluyendo comunicación e inteligencia artificial.</div>
+                  <div class="content-text">La inversión en capacitación es necesaria para mantenerse vigente en el mercado laboral minero.</div>
+                  <div class="content-text">El país aún posee potencial no explotado que generará numerosas oportunidades laborales si se desarrolla talento.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=3999" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:06:39)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Atracción, desarrollo y retención del talento en contextos remotos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Estrategias para atraer y retener talento, beneficios y reconocimiento económico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Importancia de atraer, desarrollar y retener talento mediante programas de capacitación y ofertas laborales atractivas.</div>
+                  <div class="content-text">La inversión individual en formación requiere reconocimiento económico; no siempre las empresas lo garantizan.</div>
+                  <div class="content-text">Programas de pasantías y becas sirven como vía para incorporar jóvenes talentos a la industria.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=4071" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:07:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Condiciones de vida, trabajo remoto y factores de deserción</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Trabajo en zonas remotas impone limitaciones de conectividad, aislamiento social y viajes largos que afectan la permanencia.</div>
+                  <div class="content-text">Condiciones de alojamiento, comida y confort influyen en la decisión de trabajar en minería; algunos no toleran la vida en campamento.</div>
+                  <div class="content-text">La distancia, clima extremo y jornadas largas elevan la rotación de personal y reducen atractivo de la industria.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=4391" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:13:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Programas de atracción juvenil y expectativas laborales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Pasantías y visitas a minas permitenMostrar procesos, medidas de seguridad y gestión ambiental a estudiantes y docentes.</div>
+                  <div class="content-text">Empresas ofrecen programas como "despega tu talento", "Jóvenes con Futuro" y otras prácticas para captar egresados.</div>
+                  <div class="content-text">Requisitos habituales incluyen ser egresado o estudiante con buen rendimiento; beneficios incluyen salarios competitivos y seguros complementarios.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=5654" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:34:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Conflictos sociales, relaciones comunitarias y reputación institucional</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Naturaleza de la conflictividad socioambiental y su implicancia social</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La mayoría de conflictos en minería son sociales: todo daño ambiental conlleva conflicto social asociado.</div>
+                  <div class="content-text">La presencia de personal social y relaciones comunitarias es esencial en reuniones y gestión de conflictos.</div>
+                  <div class="content-text">Las ONG y campañas contrarias pueden arraigar percepciones negativas desde edades tempranas en comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=4174" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:09:34)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Comunicación, imagen y límites de los materiales promocionales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Folletos, reportes de sostenibilidad y premios corporativos no siempre generan aceptación local ni confianza de comunidades.</div>
+                  <div class="content-text">La imagen y reputación pueden verse afectadas por incidentes (derrames) y la recuperación de confianza puede ser breve o prolongada según contexto.</div>
+                  <div class="content-text">La marca empleadora y reconocimiento (Merco Talento) influyen en atraer talento, pero la reputación debe sostenerse con acciones reales.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=4312" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:11:52)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Matriz de actores, compromisos y KPIs sociales para seguimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es crucial identificar actores, opositores y aliados mediante una matriz de actores y comunicar al equipo gerencial.</div>
+                  <div class="content-text">Los compromisos sociales deben medirse mediante KPIs; ejemplo: porcentaje mínimo de empleo local del total de contrataciones.</div>
+                  <div class="content-text">Los KPIs se miden periódicamente y varían según etapa del proyecto y disponibilidad de personal especializado en comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=4861" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:21:01)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Salud ocupacional, seguridad y condiciones laborales específicas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Riesgos físicos, mecánicos y químicos en operaciones mineras</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Riesgos de caída de rocas, aplastamiento por maquinaria y trabajo en desbroce o apertura de caminos requieren capacitación y entrenamiento.</div>
+                  <div class="content-text">Exposición a partículas y enfermedades ocupacionales como la silicosis exige equipos de protección adecuados y controles de salud.</div>
+                  <div class="content-text">Turnos continuos y operaciones 24/7 introducen fatiga y condiciones laborales distintas a jornadas convencionales.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=5388" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:29:48)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Políticas laborales, beneficios y estabilidad según convenios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Beneficios incluyen salarios competitivos, participación en utilidades, bonos por producción y seguros complementarios pagados parcialmente por la empresa.</div>
+                  <div class="content-text">La estabilidad laboral depende del desempeño y antigüedad; alcanzar estabilidad suele requerir varios años en la empresa.</div>
+                  <div class="content-text">Derechos colectivos y sindicales influyen en negociaciones de beneficios y condiciones como número de sueldos por año.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=5912" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:38:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Comités, confidencialidad médica y prevención de discriminación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los comités de seguridad y salud ocupacional gestionan denuncias de discriminación y mantienen reserva de identidad del denunciante.</div>
+                  <div class="content-text">Exámenes médicos periódicos contienen información confidencial que no puede ser divulgada a la comunidad.</div>
+                  <div class="content-text">Procedimientos deben garantizar privacidad y manejo profesional de información sensible sobre la salud de trabajadores.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=6228" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:43:48)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Capacitación técnica continua, perfiles interdisciplinarios y liderazgo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Tipos de formación técnica, contenidos imprescindibles y modalidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Capacitación en seguridad, salud ocupacional, métodos de explotación, perforación, voladura, manejo de maquinaria y ventilación minera.</div>
+                  <div class="content-text">Programas variarán entre diplomados, maestrías y cursos personalizados; la digitalización facilita modalidades a distancia.</div>
+                  <div class="content-text">La formación debe incluir identificación de peligros, respuesta a emergencias y gestión de KPIs operativos y sociales.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=6700" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:51:40)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Necesidad de perfiles con competencias combinadas en seguridad, salud y medio ambiente</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Difícil encontrar profesionales con competencias integradas en seguridad, salud y medio ambiente (SOMA).</div>
+                  <div class="content-text">Recomendación de formar perfiles que integren las tres áreas por su relevancia en operaciones mineras modernas.</div>
+                  <div class="content-text">Profesionales con estas capacidades suelen recibir remuneraciones competitivas y son demandados por la industria.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=6849" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:54:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Programas de liderazgo, habilidades blandas y desarrollo continuo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Programas orientados a liderazgo sistémico, trabajo en equipo y gestión de talento son parte del desarrollo profesional.</div>
+                  <div class="content-text">La empresa puede facilitar horarios o permisos para formación; la iniciativa gerencial es clave para permitir capacitación.</div>
+                  <div class="content-text">La elección de cursos debe alinearse con el área de trabajo y objetivos de carrera dentro del sector minero.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7035" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:15)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Cultura organizacional, reconocimiento y marca empleadora</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Importancia del reconocimiento simbólico y prácticas de motivación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Gestos simbólicos como entregas de tazas, premios o reconocimientos personales generan orgullo y bienestar entre trabajadores.</div>
+                  <div class="content-text">Eventos de premiación y marcas internas fomentan identidad y sentido de pertenencia en entornos remotos.</div>
+                  <div class="content-text">La percepción de aprecio empresarial puede influir en la decisión de permanecer en la empresa pese a condiciones adversas.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=6393" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:46:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Construcción de la marca empleadora y su efecto en atracción de talento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Empresas reconocidas como atractivas en rankings (Merco Talento) captan mejor talento; la meta es posicionarse entre ellas.</div>
+                  <div class="content-text">La cultura organizacional, oportunidades y beneficios conforman la marca empleadora que atrae talento joven y especializado.</div>
+                  <div class="content-text">Difusión en redes profesionales (LinkedIn) contribuye a visibilidad y posicionamiento como empleador preferente.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=6474" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:47:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Relación entre reputación pública y conducta empresarial ante incidentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Incidentes ambientales generan repercusiones públicas que pueden afectar reputación, aunque a veces el impacto sea temporal.</div>
+                  <div class="content-text">Mantener coherencia entre imagen y prácticas operativas es necesario para preservar confianza ante comunidades y mercado.</div>
+                  <div class="content-text">La cultura empresarial sólida debe reflejar en acciones concretas para sostener la reputación y la marca en el tiempo.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=6535" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:48:55)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Importancia de revisar y ajustar indicadores clave de desempeño KPI</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Explicación de la necesidad de monitoreo y revisión periódica de metas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los KPI permiten saber si se está en buen camino y si es necesario introducir mejoras en la gestión del proyecto.</div>
+                  <div class="content-text">El seguimiento continuo ayuda a detectar KPI incumplidos y tomar decisiones oportunas sobre ajustes o cambios.</div>
+                  <div class="content-text">Comunicar el estado de los KPI a la gerencia y la comunidad es parte del proceso de transparencia y rendición de cuentas.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7206" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Procedimiento y justificación para modificar un KPI cuando es imposible cumplirlo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Si un KPI es imposible de cumplir durante largos periodos (por ejemplo, años en rojo), es necesario sincerarlo y cambiarlo.</div>
+                  <div class="content-text">El cambio requiere comunicarlo oficialmente, hacer una adenda al compromiso y trabajar en base al nuevo objetivo acordado.</div>
+                  <div class="content-text">Estas modificaciones deben ser excepcionales; idealmente se identifican y proyectan al inicio de las actividades.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7224" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Ejemplo práctico de ajuste de KPI por falta de personal calificado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Si se prometió contratar 50% de trabajadores locales pero no existen suficientes personas calificadas, hay que bajar la meta, por ejemplo al 30%.</div>
+                  <div class="content-text">El proceso incluye informar a la gerencia y a la comunidad sobre la limitación y el nuevo compromiso.</div>
+                  <div class="content-text">La medida busca mantener la credibilidad y la viabilidad operativa del proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7267" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:07)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Selección y gestión de KPI operativos y de seguridad en proyectos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Tipos de KPI utilizados en seguridad y su interpretación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">KPI como la tasa de incidentes con y sin pérdida de tiempo muestran el comportamiento de seguridad en el proyecto.</div>
+                  <div class="content-text">Diferenciar incidentes según gravedad (con pérdida de tiempo, sin pérdida de tiempo) y documentar correctamente su impacto.</div>
+                  <div class="content-text">Mantener registros claros evita malentendidos con la comunidad y supervisión externa.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7331" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Registro y comunicación de incidentes laborales a la comunidad y supervisión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplo de un incidente donde la información inicial fue imprecisa respecto a la gravedad del accidente.</div>
+                  <div class="content-text">La comunicación adecuada requiere coordinación entre áreas sociales y de seguridad para informar con precisión.</div>
+                  <div class="content-text">Informes claros evitan confusiones y permiten medir si el incidente afectó el avance o paralizó actividades.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7401" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">KPI de productividad y ejemplo de meta crítica en operaciones mineras</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los KPI dependen del área: productividad por turno o extracción mensual pueden ser determinantes en una mina.</div>
+                  <div class="content-text">Caso específico: meta de 3 kg de oro al mes en la mina Carabili como prioridad absoluta para sostener salarios y la operación.</div>
+                  <div class="content-text">Algunos objetivos son indispensables para la continuidad del proyecto y condicionan incentivos y reconocimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7498" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Incentivos, bienestar laboral y componentes psicosociales en el entorno minero</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Tipos de incentivos y reconocimientos en minería, monetarios y no monetarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las empresas otorgan bonos, premios, reconocimientos y también incentivos no monetarios como mejoras en condiciones laborales.</div>
+                  <div class="content-text">Ejemplos prácticos: premios simbólicos (whiskys), vales o bienes para el hogar, menciones y comisiones por desempeño.</div>
+                  <div class="content-text">La forma de reconocimiento varía entre empresas y depende de políticas internas de motivación.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7541" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Programas de apoyo psicosocial y servicios para trabajadores en condiciones extremas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Componentes claves: evaluación de riesgos psicosociales, programas de prevención y servicios de apoyo psicológico.</div>
+                  <div class="content-text">Inclusión de talleres de sensibilización, primeros auxilios psicosociales y participación comunitaria como parte del apoyo.</div>
+                  <div class="content-text">En muchas empresas no hay psicólogos permanentes; a veces el rol lo asume la asistente social para brindar charlas y acompañamiento.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7582" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Actividades recreativas y mejoras en condiciones de campamento para bienestar</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La participación comunitaria incluye actividades festivas (shows navideños, regalos a niños) como forma de acercamiento.</div>
+                  <div class="content-text">Necesidad de áreas de esparcimiento en campamentos: canchas, salas de ping pong, espacios para aeróbicos y recreación.</div>
+                  <div class="content-text">Alimentación y menús varían; calidad puede depender del presupuesto que la minera pague al proveedor, afectando satisfacción laboral.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7659" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:39)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Dinámicas y desafíos en la participación comunitaria y comunicación social</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Organización de campañas comunitarias y gestión de expectativas en eventos festivos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Campañas navideñas deben considerar expectativas: en años anteriores solo se entregaron panetón y chocolate y la comunidad reclamó por falta de regalos.</div>
+                  <div class="content-text">La selección de regalos puede generar quejas por tamaño, color o desigualdad; se requiere planificación y tino en la entrega.</div>
+                  <div class="content-text">La interacción con las familias exige paciencia y una correcta logística para evitar reproches públicos.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7689" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Relaciones con la comunidad y manejo de críticas por acciones de responsabilidad social</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las actividades de acercamiento buscan fortalecer vínculos, pero si se planifican mal generan insatisfacción y cartas de reclamo.</div>
+                  <div class="content-text">Es importante anticipar demandas y asegurar que las acciones cumplan las expectativas básicas de equidad entre beneficiarios.</div>
+                  <div class="content-text">La comunicación previa y la uniformidad en las entregas ayudan a disminuir conflictos y malestar social.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7720" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:40)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title">Relevancia de la participación comunitaria en el contexto laboral y social del proyecto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Participación comunitaria engloba visitas, actividades culturales y entrega de presentes, vinculando trabajadores y población local.</div>
+                  <div class="content-text">Estas acciones forman parte de la gestión social y contribuyen al clima laboral y la aceptación del proyecto en la zona.</div>
+                  <div class="content-text">Deben integrarse en la planificación general para no generar tensiones ni expectativas incumplidas.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7659" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:39)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="20">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">20</span>
+              <span class="section-title">Logística, capacitación y cierre de la sesión formativa</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.1</span>
+                  <span class="subsection-title">Infraestructura y servicios básicos en campamentos y su impacto en la operatividad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Alojamiento, alimentación y recreación son elementos esenciales en campamentos; la ausencia de espacios recreativos genera inquietud.</div>
+                  <div class="content-text">Porque la falta de instalaciones deportivas o recreativas puede llevar a presión sindical o conflictos internos.</div>
+                  <div class="content-text">Mejorar estas condiciones contribuye a la distensión del ambiente y al desempeño de la operación.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7777" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.2</span>
+                  <span class="subsection-title">Capacitación institucional y recursos para formación en recursos humanos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existen instituciones que ofrecen capacitación en temas relacionados con recursos humanos y gestión social para aplicar en el proyecto.</div>
+                  <div class="content-text">Se recomienda revisar las opciones de formación antes de la siguiente sesión para reforzar conocimientos prácticos.</div>
+                  <div class="content-text">La capacitación continua ayuda a formalizar procedimientos, mejorar comunicación y sostener cumplimiento de KPI.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7860" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.3</span>
+                  <span class="subsection-title">Cierre de la clase, registro final y comunicaciones administrativas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se solicita registro fotográfico (encender cámaras) en la próxima sesión para documentar asistencia y cerrar el ciclo formativo.</div>
+                  <div class="content-text">La grabación de la sesión será enviada a los participantes para repasar contenidos y se proporcionan contactos de Edumin para coordinación.</div>
+                  <div class="content-text">Próxima sesión agendada para miércoles 17 de diciembre; recomendación de conectarse unos minutos antes para evitar perder detalles.</div>
+                  <a href="https://www.youtube.com/watch?v=tC7LxlfAp0U&start=7885" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:25)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 15: RECURSO HUMANO EN MINERÍA - 1RA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

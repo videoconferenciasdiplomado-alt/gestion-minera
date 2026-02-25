@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y apertura de la clase</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación de la sesión y participantes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Saludo inicial del moderador y presentación de la asesora académica Andana Urlich para atender consultas por chat y micrófono.</div>
+                  <div class="content-text">Profesor toma la palabra, abre la presentación y verifica que se visualice correctamente la pantalla.</div>
+                  <div class="content-text">Se registra la llegada de alumnos y se indica que la clase inicia según el horario establecido.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=3" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:00:03)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Objetivo general de la clase sobre temas laborales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Anuncio de que la clase continuará con temas relacionados al régimen laboral en minería, enfocándose en relaciones laborales y cumplimiento laboral.</div>
+                  <div class="content-text">Señalamiento de que el régimen ofrece beneficios y desventajas por trabajo en zonas remotas, con distintas rotaciones y sistemas de turnos.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=149" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:02:29)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Experiencias laborales y condiciones de trabajo en minas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Exposición de experiencias personales sobre regímenes de trabajo (20x10, 21x7, 10x4, 7x7, 10x10, 14x7) y su variación por empresa.</div>
+                  <div class="content-text">Relato de traslado de residencia por exigencia de la empresa y consecuencias familiares al cambiar de ciudad por trabajo en mina.</div>
+                  <div class="content-text">Importancia de evaluar ubicación, régimen de horarios y condiciones ofrecidas por la empresa antes de aceptar un puesto.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=187" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:03:07)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Condiciones laborales, derechos y obligaciones en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Condiciones de trabajo, alojamiento y servicios médicos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Variabilidad entre empresas en provisión de alimentación y alojamiento; algunas ofrecen campamento con mercantil, alojamiento y servicios básicos.</div>
+                  <div class="content-text">Importancia de contar con posta médica, enfermería y ambulancia operativa para traslados de emergencia en zonas remotas.</div>
+                  <div class="content-text">Necesidad de mantener equipos y ambulancias en estado operativo y realizar pruebas periódicas de funcionalidad.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=658" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:10:58)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Derechos de los trabajadores y confidencialidad de datos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los mineros tienen derecho a ambiente seguro, remuneración justa, protección contra discriminación, sindicalización y privacidad.</div>
+                  <div class="content-text">La información médica y de salud (exámenes de ingreso, exámenes anuales) debe manejarse con estricta confidencialidad por parte del área de seguridad y salud ocupacional.</div>
+                  <div class="content-text">Limitaciones de acceso por supervisión a detalles médicos del trabajador; solo se puede conocer la aptitud para trabajar, no datos clínicos específicos.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=914" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:15:14)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Obligaciones del empleador en seguridad y beneficios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Obligación de proveer equipos de protección personal (cascos, botas, lentes, chalecos reflectivos) y otros elementos según área (lámparas en socavones, medidores de gases).</div>
+                  <div class="content-text">Proveer facilidades cuando el trabajador lleva familia en zonas con vivienda y colegio, aunque hoy en día es menos común y predomina el campamento para trabajadores.</div>
+                  <div class="content-text">Pago de beneficios laborales como ingreso mínimo minero adicional del 25%, gratificaciones por fiestas patrias y Navidad, y reparto de utilidades según etapa y resultados de la empresa.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=1110" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:18:30)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Jornada laboral, seguridad, salud ocupacional y régimen especial</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Jornada, sistemas atípicos y mecanismos de acumulación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Jornada máxima general de 8 horas diarias (o 48 horas semanales) con posibilidad de jornadas atípicas o acumulativas según acuerdos y tipos de régimen (ejemplo 10x4).</div>
+                  <div class="content-text">Práctica de acumular o trasladar descansos por acuerdos con la jefatura para atender situaciones personales o de festividades.</div>
+                  <div class="content-text">Importancia de la confianza con la jefatura para aceptar cambios en rotaciones y compensaciones de días trabajados.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=1353" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:22:33)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Seguridad, prevención y reglamentación especial</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La actividad minera se rige por un reglamento especial de seguridad e higiene minera, por ser una actividad de alto riesgo.</div>
+                  <div class="content-text">Existencia de un régimen especial de jubilación y la posibilidad de negociar jubilación anticipada con la empresa en función de años de servicio.</div>
+                  <div class="content-text">Necesidad de que quienes integren comités de seguridad y salud conozcan la normativa para proponer mejoras y acciones preventivas.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=1516" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:25:16)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Compliance laboral y fiscalización</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Importancia de implementar sistemas de gestión de cumplimiento legal: identificación normativa, control de obligaciones, capacitaciones y auditorías internas.</div>
+                  <div class="content-text">Fiscalización por parte de autoridades (visitas inopinadas, entrevistas al personal) que supervisan cumplimiento laboral además del ambiental.</div>
+                  <div class="content-text">El cumplimiento legal protege a empleados y a la empresa ante sanciones y contribuye al desarrollo sostenible.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=1724" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:28:44)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Entorno laboral minero, interacción con comunidades y sostenibilidad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Visión general del sector y roles internos en la empresa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La minería es un sector con desafíos y oportunidades, influenciado por la innovación tecnológica (minería 4.0) y responsabilidad socioambiental.</div>
+                  <div class="content-text">Diversas áreas internas (seguridad y salud, ambiente, relaciones comunitarias, mina, procura, administración) deben coordinarse para una gestión integral.</div>
+                  <div class="content-text">Necesidad de comunicación interna para valorar aportes entre áreas y alinear objetivos como cero paralizaciones, cero derrames y cero accidentes.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=2191" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:36:31)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Responsabilidad social, proyectos comunitarios y servicios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las compañías implementan iniciativas sociales alineadas a los Objetivos de Desarrollo Sostenible, como salud, educación, y desarrollo productivo local.</div>
+                  <div class="content-text">Ejemplos de intervenciones: buses médicos itinerantes, contratación de personal médico o docentes para centros poblados con carencia de servicios.</div>
+                  <div class="content-text">Recomendación de que el personal de relaciones comunitarias viva en la comunidad para sensibilizarse y entender problemas locales y diseñar intervenciones adecuadas.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=2683" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:44:43)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Diversidad, inclusión y bienestar del trabajador</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Impulso por aumentar la participación femenina en un sector tradicionalmente masculinizado; tendencia al alza en representación.</div>
+                  <div class="content-text">Programas de beneficios y reconocimiento para empleados: programas de salud, gimnasios, vales y ceremonias de premiación con participación familiar.</div>
+                  <div class="content-text">Enfoque en la visión integral del trabajador comprometido con producción, ambiente y bienestar social, buscando modelos ganar-ganar.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=3326" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:55:26)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Normativa aplicable, formalización y desafíos en pequeña minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Marco normativo y fuentes de consulta</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ley General de Minería (1992) y sus modificaciones como base regulatoria del sector.</div>
+                  <div class="content-text">Recomendación de consultar normativa vigente en el portal del OSIP (SPIG) para acceso a antecedentes y regulación actualizada.</div>
+                  <div class="content-text">Las grandes empresas formales suelen cumplir con requerimientos documentales; la documentación es esencial para auditorías y fiscalización.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=1790" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:29:50)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Problemática de informalidad en pequeña minería y minería artesanal</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existencia de alta informalidad en minería artesanal y pequeña minería: falta de planilla, ausencia de EPP adecuados, escaso cumplimiento de obligaciones laborales.</div>
+                  <div class="content-text">Dificultad de control por parte del Estado y recomendaciones para fortalecer la regulación desde el gobierno regional y dotar de equipos técnicos especializados.</div>
+                  <div class="content-text">Estrategias propuestas: formalización, integración a cadenas productivas con empresas formales, incentivos para profesionales idóneos que trabajen en el sector público regional.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=1849" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:30:49)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Responsabilidad compartida y casos de accidentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dudas sobre responsabilidades ante accidentes en cadenas de compra entre mineros informales y contratistas formales.</div>
+                  <div class="content-text">Mención de accidentes graves en minería informal sin consecuencias contundentes y necesidad de mayor fiscalización e institucionalidad técnica.</div>
+                  <div class="content-text">Llamado a preparar equipos técnicos en el Estado para mejorar la supervisión y prevenir tragedias laborales.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=1910" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:31:50)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Cierre parcial, recomendaciones prácticas y pausa final</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Recomendaciones para profesionales y estrategias de intervención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Incentivar a vivir en comunidad para desarrollar sensibilidad social y diseñar proyectos relevantes que respondan a necesidades locales.</div>
+                  <div class="content-text">Las empresas privadas pueden suplir carencias del Estado implementando proyectos técnicos en agricultura, agua, salud y educación con impacto local.</div>
+                  <div class="content-text">Destacar la importancia de planes sustentados que generen desarrollo y sean bien recibidos por las comunidades.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=3148" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:52:28)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Enfoque en sostenibilidad y objetivos globales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Integración de los Objetivos de Desarrollo Sostenible en las estrategias empresariales y evaluación del contribución al desarrollo local.</div>
+                  <div class="content-text">Las empresas privadas pueden orientar proyectos hacia reducción de pobreza, salud, educación y gestión del agua, entre otros ODS.</div>
+                  <div class="content-text">Reconocimiento de que las empresas no reemplazan al Estado, pero sí pueden ser palancas de desarrollo en zonas con ausencia estatal.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=2799" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:46:39)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Pausa y logística de la clase</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Anuncio de un breve descanso de cinco minutos antes de continuar la sesión.</div>
+                  <div class="content-text">Recordatorio de envío del enlace de asistencia para el registro de participación de los alumnos.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=3579" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:59:39)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Compromisos comunitarios y etapas de la minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Importancia de registrar y honrar compromisos adquiridos con las comunidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Llevar un registro documental de compromisos firmados en actas permite identificar incumplimientos acumulados que emergen durante el cierre de proyectos mineros.</div>
+                  <div class="content-text">Ejemplo: compromiso antiguo guardado por un secretario que obligaba a la empresa a ofrecer alimentos en asambleas, evidenciando la vigencia de acuerdos incluso décadas después.</div>
+                  <div class="content-text">Honrar compromisos reduce reclamos, protestas y protege la reputación empresarial y las futuras inversiones en la zona.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=4031" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:07:11)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Diferencias en acceso y acercamiento en etapa de exploración frente a etapas posteriores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En exploración, empresas especializadas realizan trabajos sencillos sin grandes movimientos de suelo, facilitando el acceso inicial a comunidades.</div>
+                  <div class="content-text">Se suelen establecer acuerdos mínimos para facilitar acceso, como mejorar vías, designar caminos o habilitar ingreso temporal de maquinaria.</div>
+                  <div class="content-text">Algunas comunidades desconocen la naturaleza de la exploración, por lo que es necesario negociar y explicar actividades para evitar malentendidos.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=3912" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:05:12)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Riesgo de acumulación de resentimientos y la falsa percepción de "licencia social"</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La ausencia visible de protestas no garantiza la licencia social; puede haber reclamos incubándose por falta de asesoría o canales de denuncia.</div>
+                  <div class="content-text">La licencia social debe basarse en acciones de reconocimiento y en la implementación de medidas concretas por parte de la empresa.</div>
+                  <div class="content-text">Si se subestima la situación, las quejas acumuladas pueden estallar en protestas contra la empresa y el Estado.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=4391" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:13:11)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Marco legal, distribución del canon y concesiones mineras</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Principales normas y reglamentos que rigen la actividad minera en sus etapas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La ley general de minería y su reglamento establecen bases para concesiones, labores mineras, transporte y administración de recursos.</div>
+                  <div class="content-text">Existen reglamentos de seguridad y salud ocupacional que regulan condiciones de trabajo en la industria minera.</div>
+                  <div class="content-text">Reglamentos ambientales cubren protección desde la exploración hasta el cierre, incluyendo manejo de residuos y gestión ambiental.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=4912" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:21:52)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Ley del canon minero, distribución de beneficios y actores destinatarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La ley de canon minero establece la distribución de los beneficios económicos de la minería hacia gobiernos regionales y locales.</div>
+                  <div class="content-text">Incluye ingresos para universidades nacionales en las regiones productoras, aunque dicha información no siempre se difunde adecuadamente.</div>
+                  <div class="content-text">Históricamente existieron mecanismos de aportes directos a comunidades (aporte voluntario minero) que permitían ejecución rápida de obras locales fiscalizadas por la propia comunidad.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=5210" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:26:50)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Problemas con concesiones mineras, invasiones y reclamaciones sobre derechos ancestrales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Muchas concesiones fueron otorgadas previamente y no usadas en su totalidad, generando reclamos de pequeños mineros y mineros artesanales para su adjudicación.</div>
+                  <div class="content-text">Surge el argumento de minería ancestral para reclamar derechos sobre concesiones basándose en actividades históricas de grupos locales.</div>
+                  <div class="content-text">Las invasiones de concesiones formales generan dilemas para empresas que suelen evitar confrontaciones legales; se plantea la necesidad de legislar sobre adjudicación, pago de impuestos y resolución de conflictos.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=5272" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:27:52)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Cumplimiento legal, medioambiental y beneficios operativos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Cumplimiento normativo como mitigador de riesgos y sanciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Obtener autorizaciones y permisos para uso de agua, terrenos y construcción reduce riesgo de sanciones elevadas que pueden quebrar a empresas medianas.</div>
+                  <div class="content-text">El estricto cumplimiento ambiental y social minimiza sanciones administrativas y protege la continuidad operativa.</div>
+                  <div class="content-text">Se recomienda revisar la escala de sanciones en el sector minero para dimensionar la importancia del cumplimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=4223" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:10:23)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Ventajas del cumplimiento para financiación, mercados e innovación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Empresas que cumplen normativas pueden acceder a financiamiento y mercados que exigen garantías de responsabilidad ambiental y social.</div>
+                  <div class="content-text">El cumplimiento impulsa innovación en tecnologías para uso eficiente del agua, reducción de consumos y economía circular, mejorando eficiencia operativa.</div>
+                  <div class="content-text">Mantener reputación y confianza con stakeholders e inversionistas facilita futuras negociaciones comerciales.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=4321" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:12:01)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Desarrollo económico local versus distribución del canon y responsabilidad empresarial</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La minería sostenible contribuye al desarrollo económico y bienestar de la población, pero la distribución del canon puede no llegar a comunidades cercanas por criterios demográficos.</div>
+                  <div class="content-text">Pequeñas poblaciones cercanas a la mina reciben menor impacto directo del canon, y obras para pocos beneficiarios no resultan políticamente atractivas a nivel central.</div>
+                  <div class="content-text">Se plantea la necesidad de mecanismos que permitan una articulación más directa entre empresa, comunidad y ejecución de obras locales para reducir riesgos de reclamo.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=4502" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:15:02)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Relaciones laborales, jornadas y condiciones de trabajo en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Tipos de contratos laborales y temporalidad en proyectos mineros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Contratos permanentes (indefinidos) garantizan estabilidad, salario, beneficios, vacaciones y bajas; se usan para relaciones a largo plazo.</div>
+                  <div class="content-text">Contratos temporales pueden ser por obra o labor específica, con fecha de finalización; son comunes en proyectos de expansión o tareas puntuales.</div>
+                  <div class="content-text">La temporalidad puede afectar la permanencia del trabajador y su expectativa de continuidad laboral dentro de la empresa.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=5644" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:34:04)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Jornadas de trabajo en minería y regímenes rotativos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Jornadas típicas incluyen regímenes rotativos como 14x7, 21x7, 20x10, 10x10 o 5x2, adaptadas a accesibilidad y necesidades operativas.</div>
+                  <div class="content-text">La legalidad de estos regímenes exige promedios de horas diarias compatibles con la normativa, por ejemplo 8 horas diarias o 144 horas en tres semanas.</div>
+                  <div class="content-text">Cambios en el régimen afectan dinámica familiar y expectativas de trabajadores, influyendo en su satisfacción y permanencia.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=5909" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:38:29)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Seguridad y salud ocupacional, seguros y visitas institucionales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es obligatorio contar con seguros complementarios (SCTR IESS u otros) que protejan a trabajadores y visitantes ante accidentes laborales.</div>
+                  <div class="content-text">Visitas de autoridades o parlamentarios deben cumplir requisitos de seguridad y usar EPP; se debe tramitar cobertura SCE para visitas.</div>
+                  <div class="content-text">Prestaciones sociales adicionales, como aportes a seguros privados por parte de la empresa, complementan protección de empleados y familias.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=5478" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:31:18)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Prevención de riesgos, trabajo en altura y condiciones remotas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Riesgos del trabajo en altura y el síndrome del arnés</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Trabajo en altura implica riesgo de caídas y de caída de objetos, requiere procedimientos de trabajo seguro y formación constante.</div>
+                  <div class="content-text">El síndrome del arnés por inmovilidad prolongada tras una caída puede causar complicaciones circulatorias y cardiovasculares que requieren atención médica inmediata.</div>
+                  <div class="content-text">Es imprescindible contar con equipos de rescate y ambulancia operativa para actuar frente a incidentes de altura.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=6064" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:41:04)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Desafíos de operar en zonas remotas y logística asociada</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La falta de conectividad, infraestructura limitada y condiciones climáticas extremas complican transporte de personal y equipos, generando sobrecostos logísticos.</div>
+                  <div class="content-text">En algunos casos el acceso puede tardar hasta 24 horas o más, y la inhabitable climatología puede impedir salidas por días, afectando operación y respuesta a emergencias.</div>
+                  <div class="content-text">Se requiere coordinación con operadores de telecomunicaciones para instalar antenas y mejorar monitoreo en tiempo real y comunicaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=6255" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:44:15)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Condiciones físicas y psicológicas: aislamiento, estrés y accidentabilidad estacional</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El aislamiento de zonas remotas provoca estrés, ansiedad y rotación laboral; épocas como Navidad y Año Nuevo aumentan la probabilidad de accidentes laborales.</div>
+                  <div class="content-text">Jornadas largas y trabajos confinados incrementan riesgos físicos y la percepción de precariedad entre trabajadores.</div>
+                  <div class="content-text">La satisfacción laboral depende no solo del salario, sino de condiciones como régimen, transporte, alojamiento y reconocimiento social.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=6912" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:55:12)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Gestión de sindicatos, negociación colectiva y prevención de conflictos laborales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Tipos de sindicatos y su rol en la negociación minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existen sindicatos locales, regionales y sectoriales que representan a trabajadores de oficios específicos, construcción o industria minera.</div>
+                  <div class="content-text">La sindicalización es un derecho que permite negociar condiciones laborales, cupos de trabajo y acuerdos sectoriales con la empresa.</div>
+                  <div class="content-text">Las estrategias de relación con sindicatos varían según experiencia y capacidad de negociación del personal responsable.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=6394" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:46:34)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Manejo de conflictos laborales y ejemplos prácticos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Conflictos laborales suelen originarse en temas ambientales, distribución de beneficios o cambios en condiciones como alimentación y régimen de trabajo.</div>
+                  <div class="content-text">Ejemplo: paro en Morococha por cambio no comunicado del menú en campamento, donde la falta de comunicación cultural generó protesta laboral.</div>
+                  <div class="content-text">La prevención incluye programas de escucha, comités de diálogo y capacitación en sociología y antropología para entender costumbres locales.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=6851" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:54:11)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Prevención y mitigación de protestas y reclamos laborales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Componentes clave de prevención son comités de diálogo, programas de escucha activa, detección temprana y evaluación de riesgos laborales.</div>
+                  <div class="content-text">Mantener comunicación continua con comunidades y trabajadores, documentar compromisos y ejecutar acciones de reconocimiento reduce probabilidad de protestas.</div>
+                  <div class="content-text">La gestión adecuada evita paralizaciones que afectan productividad y reputación empresarial, y protege la continuidad operativa.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7191" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:59:51)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Capacitación y sistema de prevención integral</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Frecuencia y formato de las capacitaciones diarias y semanales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La red de seguridad realiza capacitaciones diarias de cinco minutos y los sábados sesiones de quince minutos para tratar temas específicos relacionados con la operación minera.</div>
+                  <div class="content-text">Estas capacitaciones buscan mantener a los trabajadores informados sobre procedimientos, riesgos y medidas preventivas que deben aplicarse en el trabajo diario.</div>
+                  <div class="content-text">La continuidad de la capacitación es responsabilidad individual de cada participante y complementa las obligaciones de la empresa en materia de formación.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7202" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:00:02)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Revisión de condiciones laborales y factores de riesgo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El sistema de prevención integral incluye la verificación de condiciones como ventilación, riesgos de perforación y otros factores que afectan la seguridad en cada labor minera.</div>
+                  <div class="content-text">Se enfatiza la necesidad de identificar y corregir condiciones inseguras en el entorno de trabajo para proteger la salud y la integridad de los trabajadores.</div>
+                  <div class="content-text">Estos análisis forman parte de inspecciones internas y preparativos para auditorías externas por parte de autoridades.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7216" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:00:16)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Componentes de sostenibilidad y responsabilidad social en prevención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La sostenibilidad y la responsabilidad social se integran en el enfoque preventivo, considerándose en las prácticas operativas y en la relación con las comunidades.</div>
+                  <div class="content-text">Los programas de inversión social y su impacto deben ser informados y, en muchos casos, incluidos dentro de estudios ambientales y planes operativos.</div>
+                  <div class="content-text">La implementación de medidas sociales pasa de ser voluntaria a obligatoria en determinados registros y evaluaciones de cumplimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7226" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:00:26)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Mecanismos de solución de conflictos laborales y roles institucionales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Métodos de solución de conflictos: conciliación, arbitraje y diálogo directo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Para resolver conflictos laborales se consideran la conciliación entre las partes, el arbitraje con un tercero y el diálogo directo entre empleador y trabajadores.</div>
+                  <div class="content-text">El diálogo directo es apropiado cuando las partes se conocen y mantienen relaciones prolongadas, permitiendo acuerdos sin intervención externa.</div>
+                  <div class="content-text">La elección del método depende del tipo de negociación y de los grupos involucrados en el conflicto laboral.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7231" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:00:31)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Rol de organismos fiscalizadores y rectoría en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Organismos como la Subanfil, el OEFA, CINERMIC y el Ministerio de Energía y Minas actúan como fiscalizadores y rector minero, verificando el cumplimiento de normas en las operaciones.</div>
+                  <div class="content-text">Durante visitas de estas entidades se solicita información y se constata que las condiciones laborales y ambientales sean las adecuadas.</div>
+                  <div class="content-text">Estas visitas pueden derivar en auditorías y en requerimientos para subsanar observaciones detectadas por las autoridades.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7280" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:01:20)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Tipos de auditorías y seguimiento de incumplimientos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existen auditorías internas realizadas por la propia empresa como ensayo preparatorio, y auditorías externas ejecutadas por las autoridades competentes.</div>
+                  <div class="content-text">Ante incumplimientos inicialmente se otorga una oportunidad para resolver las problemáticas detectadas; si no se corrigen, se aplican sanciones administrativas.</div>
+                  <div class="content-text">El proceso incluye notificaciones, plazos de subsanación y eventualmente la imposición de multas o medidas más gravosas si persisten las infracciones.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7312" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:01:52)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Sanciones, multas y medidas administrativas por incumplimiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Tipos y magnitud de sanciones administrativas en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las sanciones pueden incluir amonestaciones por escrito, multas económicamente elevadas y otras medidas administrativas previstas en la normativa ambiental y laboral.</div>
+                  <div class="content-text">Se mencionan multas que pueden alcanzar hasta 15.000 unidades (cuites) con montos significativos que pueden impactar la viabilidad económica incluso de empresas medianas.</div>
+                  <div class="content-text">Además de las multas, existen otras consecuencias legales y administrativas que dependen de la gravedad y reiteración de las infracciones.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7326" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:02:06)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Clausura temporal o definitiva y causas asociadas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La clausura de actividades puede ser temporal o definitiva, motivada por impactos ambientales relevantes o por cifras altas de fallecidos en la empresa durante un período.</div>
+                  <div class="content-text">Superar cierto umbral de incidentes fatales puede llevar a que la autoridad cierre la operación por motivos de seguridad y protección de la vida de los trabajadores.</div>
+                  <div class="content-text">La clausura afecta la continuidad operativa y conlleva obligaciones legales para el cierre y remediación según la normativa vigente.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7375" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:02:55)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Revocación de autorizaciones ambientales y cumplimiento de parámetros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La resolución que autoriza la operación en materia ambiental puede ser revocada si no se cumplen los aspectos exigidos en el proyecto y en los compromisos ambientales.</div>
+                  <div class="content-text">El cumplimiento de parámetros ambientales, como los establecidos en los ECAs (Estándares de Calidad Ambiental), está supervisado por la autoridad ambiental correspondiente.</div>
+                  <div class="content-text">La falta de cumplimiento de parámetros puede derivar en sanciones adicionales y la pérdida de autorizaciones para operar.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7403" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:03:23)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Instrumentos ambientales, participación ciudadana y requisitos administrativos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Obligaciones de inversión social y presentación de información</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La inversión social y la presentación de lo que se realiza en programas de unidad social forman parte del estudio de impacto ambiental y su seguimiento.</div>
+                  <div class="content-text">Lo que anteriormente era voluntario sobre responsabilidad social ahora se exige mostrar documentalmente qué inversiones y programas se llevan a cabo y su impacto.</div>
+                  <div class="content-text">Esta información es requerida por las autoridades ambientales como parte del control del cumplimiento del proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7432" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:03:52)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Tipos de estudios y fichas según escala del proyecto de exploración</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Para actividades de exploración una concesión debe presentar un estudio ambiental ante la entidad competente, según las características del proyecto.</div>
+                  <div class="content-text">Si el proyecto contempla hasta 20 plataformas de exploración se presenta una ficha técnica ambiental; para más plataformas varía el instrumento a presentar.</div>
+                  <div class="content-text">Proyectos entre 20 y 40 plataformas o dentro de 10 hectáreas presentan la declaración de impacto ambiental; entre 40 y 300 plataformas requieren otro tipo de instrumentación que puede incluir evaluación de impacto.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7562" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:06:02)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Talleres participativos, notificación y copias a redes y municipios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Toda documentación generada debe incluir talleres participativos para informar y dialogar con la población afectada, con supervisión por parte de la red correspondiente.</div>
+                  <div class="content-text">Se requiere la carta de solicitud adjuntando los documentos del estudio, la constancia de entrega de copias a la red y la información a municipios provinciales, distritales y comunidades.</div>
+                  <div class="content-text">La participación ciudadana y la entrega formal de información a actores locales son requisitos para la tramitación y aprobación de instrumentos ambientales.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7616" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:06:56)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Procedimientos de tramitación, pagos y publicación en el Ministerio</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Información pública y guía en la web del Ministerio de Energía y Minas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La página web del Ministerio de Energía y Minas contiene la información detallada sobre los trámites, requisitos, tipos de estudios ambientales y pasos a seguir para proyectos mineros.</div>
+                  <div class="content-text">En el portal se describe cómo realizar pagos, dónde acudir según si es gobierno regional y los horarios o montos en efectivo requeridos para la tramitación administrativa.</div>
+                  <div class="content-text">También se especifican los plazos de notificación de respuestas, por ejemplo notificaciones en 15 días hábiles en determinados casos.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7662" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:07:42)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Procedimiento de atención a solicitudes y plazos administrativos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La documentación debe presentarse en la forma requerida; si no cumple con los requisitos, existe un procedimiento de notificación en un plazo de 15 días hábiles para subsanar.</div>
+                  <div class="content-text">Estos procedimientos administrativos buscan ordenar la puesta en marcha de proyectos mineros de cualquier escala, con similar estructura documental ajustada al tamaño del proyecto.</div>
+                  <div class="content-text">La cartilla y guías disponibles en la web sirven como soporte para quienes desean presentar un proyecto o asesorar en la gestión minera.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7678" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:07:58)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Aplicación práctica para proyectos pequeños, medianos y grandes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La misma información normativa sirve para proyectos mineros de distinto tamaño; varían requisitos específicos pero se mantiene el proceso general de tramitación y participación.</div>
+                  <div class="content-text">La guía es útil tanto para promotores de proyectos como para asesores o profesionales que apoyen en la preparación de estudios y cumplimiento de obligaciones.</div>
+                  <div class="content-text">El cumplimiento documental y de participación ciudadana es imprescindible para avanzar en la autorización y operación de un proyecto minero.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7713" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:08:33)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Clausura de la sesión, recordatorios y agradecimientos finales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Mensaje final del expositor sobre la capacitación continua</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El expositor recuerda la importancia de continuar capacitándose en gestión minera y que esa responsabilidad depende de cada participante más que de la empresa.</div>
+                  <div class="content-text">Se enfatiza que el tema minero es amplio y que la formación permanente es clave para desempeñarse adecuadamente en el sector.</div>
+                  <div class="content-text">Se comparte la referencia de la página profesional del expositor en LinkedIn como canal de contacto y seguimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7762" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:09:22)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Logística final: envío de grabación y comunicación de próximas sesiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se informa que se enviará la grabación de la sesión para repasar puntos y que se muestran los números de atención de coordinación académica y de diplomados.</div>
+                  <div class="content-text">La próxima clase está programada para el viernes 19 en el mismo horario, con recomendación de conectarse unos minutos antes.</div>
+                  <div class="content-text">Se finaliza la sesión con la confirmación del cierre oficial y deseos de buenas noches para los participantes.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7932" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:12:12)</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Cierre social, agradecimientos y fotografía final de grupo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se solicita a los presentes que enciendan su cámara para la fotografía final y se realiza una ronda de agradecimientos a participantes y monitores.</div>
+                  <div class="content-text">Los asistentes son nombrados brevemente en el cierre y se intercambian saludos y deseos de felices fiestas en un tono cordial y de despedida.</div>
+                  <div class="content-text">El expositor y la coordinación agradecen la participación, aportes de los estudiantes y reiteran la disponibilidad de contacto futuro.</div>
+                  <a href="https://www.youtube.com/watch?v=1fFUiRZdh4w&start=7803" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:10:03)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 16: RECURSO HUMANO EN MINERÍA - 2dA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

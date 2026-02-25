@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción a la sesión y objetivos generales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación de la clase, asistentes y roles</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Saludo inicial y confirmación de conectados por parte del moderador y la asesora académica.</div>
+                  <div class="content-text">Indicación de canales de consulta: chat y micrófono.</div>
+                  <div class="content-text">Entrega de la palabra al profesor para iniciar la presentación y verificación de la pantalla compartida.</div>
+                  <a href="https://www.youtube.com/watch?v=jAonYziS3DI&start=96" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:01:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Temas a tratar y su relevancia para profesionales mineros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Anuncio de los temas: normativa y legislación ambiental, y minería responsable, y su importancia para quienes trabajan en minería.</div>
+                  <div class="content-text">Necesidad de conocer la normativa para atender visitas de organismos estatales (ANA, OEFA) con respuestas claras y concretas.</div>
+                  <div class="content-text">Invitación a actualización constante frente a fiscalizaciones y visitas institucionales.</div>
+                  <a href="https://www.youtube.com/watch?v=jAonYziS3DI&start=260" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:04:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Recomendación de fuentes oficiales y herramienta SPIG</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Indicación de que normas, decretos supremos y leyes están disponibles gratuitamente en la plataforma del Ministerio de Justicia.</div>
+                  <div class="content-text">Instrucción para buscar las siglas SPIG (SPIJ) en el celular y ubicar la página del Minjus para acceder a normativa vigente.</div>
+                  <div class="content-text">Uso de SPIG para consultar ECA (estándares de calidad ambiental) y antecedentes normativos actualizados.</div>
+                  <a href="https://www.youtube.com/watch?v=jAonYziS3DI&start=404" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:06:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Definición de etapas mineras y actividades relacionadas con impacto ambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Conceptos de exploración, explotación y desarrollo minero</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Exploración: actividad destinada a demostrar dimensiones, posición, características y reservas del yacimiento.</div>
+                  <div class="content-text">Explotación: actividad de extracción de minerales contenidos en un yacimiento.</div>
+                  <div class="content-text">Desarrollo: operaciones necesarias para hacer posible la explotación del mineral y su distinción según la ley minera.</div>
+                  <a href="https://www.youtube.com/watch?v=jAonYziS3DI&start=775" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:55)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Actividades específicas en exploración y su clasificación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cateo y prospección: trabajos físicos iniciales con diferente nivel de detalle y uso de materiales y equipos.</div>
+                  <div class="content-text">Paralelismo de actividades: posibilidad de que una empresa realice exploración, construcción y explotación simultáneamente y la clasificación según actividad predominante por área.</div>
+                  <a href="https://www.youtube.com/watch?v=jAonYziS3DI&start=810" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:13:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Tipos de minería y la relación con seguridad y procesos de beneficio</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Minado subterráneo y tajo abierto: ejemplos y diferencias operativas.</div>
+                  <div class="content-text">Relevancia de la seguridad: mayor complejidad en minería subterránea frente a tajo abierto.</div>
+                  <div class="content-text">Etapas de beneficio: preparación mecánica, metalurgia y refinación, con ejemplos de molinos de bolas y espesadores en plantas concentradoras.</div>
+                  <a href="https://www.youtube.com/watch?v=jAonYziS3DI&start=892" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:14:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Definición de etapas mineras y actividades relacionadas con impacto ambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Conceptos de exploración, explotación y desarrollo minero</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Exploración: actividad destinada a demostrar dimensiones, posición, características y reservas del yacimiento.</div>
+                  <div class="content-text">Explotación: actividad de extracción de minerales contenidos en un yacimiento.</div>
+                  <div class="content-text">Desarrollo: operaciones necesarias para hacer posible la explotación del mineral y su distinción según la ley minera.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=775](https://www.youtube.com/watch?v=jAonYziS3DI&start=775)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:55)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Actividades específicas en exploración y su clasificación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cateo y prospección: trabajos físicos iniciales con diferente nivel de detalle y uso de materiales y equipos.</div>
+                  <div class="content-text">Paralelismo de actividades: posibilidad de que una empresa realice exploración, construcción y explotación simultáneamente y la clasificación según actividad predominante por área.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=810](https://www.youtube.com/watch?v=jAonYziS3DI&start=810)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:13:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Tipos de minería y la relación con seguridad y procesos de beneficio</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Minado subterráneo y tajo abierto: ejemplos y diferencias operativas.</div>
+                  <div class="content-text">Relevancia de la seguridad: mayor complejidad en minería subterránea frente a tajo abierto.</div>
+                  <div class="content-text">Etapas de beneficio: preparación mecánica, metalurgia y refinación, con ejemplos de molinos de bolas y espesadores en plantas concentradoras.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=892](https://www.youtube.com/watch?v=jAonYziS3DI&start=892)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:14:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Evolución normativa y principales hitos legales ambientales en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Normas precursoras y marco constitucional que favoreció crecimiento minero</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ordenanzas locales para saneamiento y reglas sobre aguas, desagües industriales y Ley General de Aguas.</div>
+                  <div class="content-text">Hito de la Constitución de 1993 como punto de crecimiento de la actividad minera y expansión legislativa subsecuente.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=1159](https://www.youtube.com/watch?v=jAonYziS3DI&start=1159)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:19:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Cronología de normas ambientales relevantes y su función</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Decreto legislativo 757: directrices para establecer competencias ambientales principales y la idea de ventanilla única.</div>
+                  <div class="content-text">Órganos y autoridades sectoriales competentes: ministerios y organismos fiscalizadores según sector de actividad, sin perjuicio de gobiernos regionales y locales.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=1382](https://www.youtube.com/watch?v=jAonYziS3DI&start=1382)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:23:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Problemas de tramitología y plazos de desarrollo de proyectos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Concepto de tramitología: exceso de trámites que retrasan proyectos mineros; ejemplos de plazos promedio en Perú frente a otros países.</div>
+                  <div class="content-text">Efecto sobre inversiones: demoras que inhiben la llegada de proyectos por procedimientos prolongados y dificultades para implementar ventanilla única.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=1236](https://www.youtube.com/watch?v=jAonYziS3DI&start=1236)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:36)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Instrumentos de gestión ambiental y participación ciudadana</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Definición y propósito de instrumentos de gestión ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Instrumentos como medios operativos para ejecutar la política ambiental según principios legales.</div>
+                  <div class="content-text">Propósito: efectivizar cumplimiento de normativa ambiental, incluyendo aspectos ambientales, sociales, arqueológicos y de seguridad dentro del EIA (estudio de impacto ambiental).</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2353](https://www.youtube.com/watch?v=jAonYziS3DI&start=2353)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:39:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Tipos de instrumentos y su relación con la Política Nacional Ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplos de instrumentos: Estudio de Impacto Ambiental (EIA), Estudios semidetallados y detallados, IGAS, ITS, estándares de calidad ambiental, certificación ambiental e instrumentos económicos.</div>
+                  <div class="content-text">Relación jerárquica: instrumentos subordinados a la Política Nacional Ambiental y diseñados para planificación, prevención, control y financiamiento.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2466](https://www.youtube.com/watch?v=jAonYziS3DI&start=2466)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Participación ciudadana y actividades complementarias como monitoreo participativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Obligación de someter instrumentos al conocimiento y participación ciudadana según normativa vigente.</div>
+                  <div class="content-text">Importancia de visitas guiadas y monitoreos participativos para mostrar a la población las áreas incorporadas al proyecto y cómo se protegerán los recursos hídricos y territorios.</div>
+                  <div class="content-text">Inclusión de actores locales con credibilidad (docentes, médicos, representantes de la iglesia) en monitoreos para generar confianza entre comunidad y empresa.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2538](https://www.youtube.com/watch?v=jAonYziS3DI&start=2538)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:42:18)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Estándares, responsabilidades y fiscalización ambiental en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Responsabilidad del titular minero y monitoreos ambientales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La Ley General de Minería establece responsabilidad del titular por emisiones, vertimientos y disposición de desechos derivados de sus procesos.</div>
+                  <div class="content-text">Importancia de ejecutar y transparentar monitoreos ambientales, incluyendo participación comunitaria y contratación de terceros para toma de muestras.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2754](https://www.youtube.com/watch?v=jAonYziS3DI&start=2754)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Límite Máximo Permisible (LMPS) y su aplicación práctica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definición de LMPS como valores máximos que no deben excederse en parámetros de calidad de agua, aire, ruido y suelo.</div>
+                  <div class="content-text">LMPS establecidos en los ECA y su consulta en SPIG para preparar respuestas ante autoridades o consultas de la comunidad.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2999](https://www.youtube.com/watch?v=jAonYziS3DI&start=2999)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:49:59)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Reglamentos específicos para exploración y criterios para estudios ambientales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Reglamento ambiental para actividades de exploración y términos de referencia para categorías 1 y 2.</div>
+                  <div class="content-text">Determinación de si corresponde un DIA (Declaración de Impacto Ambiental) o un EIA semidetallado según categoría y número de plataformas o taladros programados.</div>
+                  <div class="content-text">Clasificación y requisitos vinculados a la magnitud de las actividades de exploración.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=3148](https://www.youtube.com/watch?v=jAonYziS3DI&start=3148)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:52:28)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Fiscalización, gestión regional de la pequeña minería y medidas de intervención</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Competencias de gobierno regional y local sobre pequeña minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ministerio y entes centrales atienden gran y mediana minería; gobiernos regionales y locales son responsables de pequeña minería y minería artesanal.</div>
+                  <div class="content-text">Oficinas regionales conformadas por ingenieros que realizan visitas y promueven la formalización de pequeños mineros.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=1575](https://www.youtube.com/watch?v=jAonYziS3DI&start=1575)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:26:15)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Intervenciones regionales para reducción de impactos y mejoras tecnológicas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplo de campaña en Arequipa para reducir uso de mercurio en extracción artesanal de oro.</div>
+                  <div class="content-text">Promoción de tecnologías alternativas y mejoras para minimizar impactos en salud y medio ambiente, con visitas y capacitación a productores.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=1636](https://www.youtube.com/watch?v=jAonYziS3DI&start=1636)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Medidas coercitivas y problemáticas de seguridad en fiscalización de minería informal</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Acciones de interdicción por el Ministerio del Interior para destruir medios de producción de mineros ilegales.</div>
+                  <div class="content-text">Dificultades operativas: riesgos de seguridad para fiscalizadores al ingresar a zonas con alta concentración de mineros informales y presencia masiva de personas que impiden actuación directa.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=1847](https://www.youtube.com/watch?v=jAonYziS3DI&start=1847)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:47)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Comunicación, cierre de minas y aspectos sociales en la gestión ambiental</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Legislación sobre cierre de minas y pasivos ambientales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Normativa vigente desde 2005 sobre cierre de minas y manejo de pasivos ambientales.</div>
+                  <div class="content-text">Necesidad de explicar a comunidades la duración y fases del cierre, ya que actividad puede continuar longitudinalmente durante proceso de cierre.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2241](https://www.youtube.com/watch?v=jAonYziS3DI&start=2241)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:37:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Responsabilidad social empresarial y obligatoriedad progresiva</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Desarrollo de la normativa sobre responsabilidad social desde 2003 y propuestas recientes para hacer obligatoria la declaración detallada de inversión social por parte de empresas.</div>
+                  <div class="content-text">Importancia de transparencia en inversión social y su impacto en comunidades cercanas.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2204](https://www.youtube.com/watch?v=jAonYziS3DI&start=2204)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:36:44)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Comunicación con comunidades y credibilidad en procesos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Necesidad de mejorar comunicación con comunidades para evitar malentendidos sobre términos técnicos y procesos (por ejemplo, qué implica “cierre”).</div>
+                  <div class="content-text">Identificación de actores clave locales que generen confianza para validar actividades ambientales y sociales, y su papel en monitoreos participativos.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=2277](https://www.youtube.com/watch?v=jAonYziS3DI&start=2277)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:37:57)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Cierre de la sesión y organización de la continuidad académica</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Pausa, registro de asistencia y logística de la sesión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Anuncio de pausa de 5 minutos para descanso y resolución de problemas técnicos en la moderación.</div>
+                  <div class="content-text">Recordatorio de envío de enlace para registrar asistencia del día y continuar con la siguiente parte de la sesión al retorno.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=3182](https://www.youtube.com/watch?v=jAonYziS3DI&start=3182)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:53:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Resumen operativo de lo tratado hasta el break y pasos siguientes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Síntesis de temas discutidos: herramientas normativas (SPIG), etapas mineras, instrumentos de gestión ambiental, participación ciudadana, responsabilidades y regulaciones para exploración.</div>
+                  <div class="content-text">Preparación para retomar con detalle de categorías de exploración, términos de referencia y estudios ambientales en la continuación de la clase.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=3220](https://www.youtube.com/watch?v=jAonYziS3DI&start=3220)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:53:40)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Normativa ambiental y límites máximos permisibles</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Reglamento de participación ciudadana en el subsector minero y norma que lo precisa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona el reglamento de participación ciudadana específico del subsector minero y la norma 304 del 2008 que lo precisa como marco normativo.</div>
+                  <div class="content-text">Importancia de normas históricas que regulan límites máximos permisibles y su evolución desde 1996 para afluentes mineros.</div>
+                  <div class="content-text">Mención de normas sobre emisiones de la actividad minera-metalúrgica y decretos supremos del MINAM que establecen límites y procedimientos.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=3672](https://www.youtube.com/watch?v=jAonYziS3DI&start=3672)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:01:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Principales temas de preocupación para comunidades altoandinas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El agua y las descargas de efluentes líquidos como preocupación primaria por su impacto en riego y salud ambiental de pobladores.</div>
+                  <div class="content-text">El polvo como otro foco de conflicto por su efecto en cultivos, riego y bienestar de la población.</div>
+                  <div class="content-text">Las normas datan en algunos casos desde 1996 y existen decretos más recientes que buscan regular con mayor claridad.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=3720](https://www.youtube.com/watch?v=jAonYziS3DI&start=3720)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Programa de Adecuación y Manejo Ambiental (PAMA) y su aplicación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El PAMA contiene acciones de inversión para incorporar tecnologías y medidas que reduzcan o eliminen emisiones y cumplir límites máximos permisibles.</div>
+                  <div class="content-text">Casos como La Oroya muestran incumplimiento reiterado de adecuaciones PAMA a pesar de sucesivas oportunidades.</div>
+                  <div class="content-text">Existencia de precedentes judiciales internacionales por incumplimiento de estándares y PAMA que generan narrativas sobre justicia ambiental.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=3762](https://www.youtube.com/watch?v=jAonYziS3DI&start=3762)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:42)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Planificación de cierre de minas y reutilización de infraestructura</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Definición y alcance del plan de cierre de minas como instrumento de gestión ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El plan de cierre comprende acciones técnicas y legales antes, durante y después del cierre para rehabilitar áreas perturbadas por actividades mineras.</div>
+                  <div class="content-text">Objetivo de lograr ecosistemas compatibles con vida y preservación paisajística mediante medidas de rehabilitación y control ambiental.</div>
+                  <div class="content-text">Importancia de incluir compromisos sociales y cumplimiento de acuerdos con comunidades para evitar reclamos futuros.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=3953](https://www.youtube.com/watch?v=jAonYziS3DI&start=3953)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:05:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Opciones para reutilizar instalaciones de minas cerradas y ejemplos discutidos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Debate sobre posibles usos de instalaciones como plantaciones, centros de formación técnica o académica especializados en minería.</div>
+                  <div class="content-text">Ejemplos concretos: Toquepala con dormitorios, comedores, colegios y hospital que permitirían generar un centro de capacitación o valor adicional.</div>
+                  <div class="content-text">Mención de experiencias previas como Pierina donde el primer cierre no consideró reutilizaciones integrales pero futuras operaciones podrían incorporar alternativas.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=4057](https://www.youtube.com/watch?v=jAonYziS3DI&start=4057)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:07:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Requisitos y duración del postcierre y obligaciones de monitoreo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El plan de cierre debe detallar medidas de rehabilitación, costos, plazos, métodos de control y verificación en operación, cierre final y postcierre.</div>
+                  <div class="content-text">Periodo de monitoreo postcierre puede ser extenso, ejemplo de Pierina con alrededor de 40 años de monitoreo para garantizar cumplimiento de estándares.</div>
+                  <div class="content-text">Deben eliminarse o mitigar efectos adversos de residuos sólidos, líquidos y gaseosos, con verificación continua y cumplimiento financiero.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=4534](https://www.youtube.com/watch?v=jAonYziS3DI&start=4534)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:15:34)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Estudios ambientales y procesos de evaluación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Tipos de estudios requeridos en etapas de exploración y explotación minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En exploración se requiere Declaración de Impacto Ambiental (DIA) o Estudio de Impacto Ambiental semidetallado según magnitud de actividades.</div>
+                  <div class="content-text">En explotación se exige Estudio de Impacto Ambiental (EIA), Programa de Adecuación y Manejo Ambiental (PAMA) y en cierre el plan de cierre incluyendo pasivos.</div>
+                  <div class="content-text">La tabla de requisitos especifica qué instrumento corresponde a cada actividad y su alcance técnico y participativo.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=4563](https://www.youtube.com/watch?v=jAonYziS3DI&start=4563)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:16:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Contenido, línea de base y responsabilidades en la elaboración del Estudio de Impacto Ambiental</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El EIA contiene evaluación de aspectos físicos, biológicos, socioeconómicos y culturales, describiendo condiciones existentes y capacidades del medio.</div>
+                  <div class="content-text">Debe recopilar línea de base rigurosa del estado previo a la actividad minera para evaluar impactos y proponer medidas de prevención, mitigación y compensación.</div>
+                  <div class="content-text">Normalmente lo realiza una consultora registrada; sin embargo, el equipo interno de la empresa debe supervisar activamente y participar en recolección de datos.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=4719](https://www.youtube.com/watch?v=jAonYziS3DI&start=4719)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:18:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Modificatorias del EIA, tiempos y criterio de significancia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El EIA puede modificarse mediante una modificatoria; plazos de elaboración bien trabajada pueden ser 8 a 10 meses dependiendo de dedicación.</div>
+                  <div class="content-text">Aplican modificatorias cuando los cambios en esquema productivo no son significativos en extensión o impacto, por ejemplo mejoras tecnológicas de pequeña escala.</div>
+                  <div class="content-text">La participación ciudadana y la autoridad siguen siendo exigencias en procesos de modificatoria para mantener transparencia y control.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=5008](https://www.youtube.com/watch?v=jAonYziS3DI&start=5008)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:23:28)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Participación ciudadana, derechos y mecanismos de información pública</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Base normativa y derechos garantizados en procesos ambientales y consulta</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La participación nace de la Ley General del Ambiente y del Convenio 169 de la OIT sobre pueblos indígenas y tribales, aplicado en consulta previa y procesos de información.</div>
+                  <div class="content-text">Otros marcos: Ley 27446 del Sistema Nacional de Evaluación Ambiental y decretos sobre transparencia, acceso a la información pública ambiental y participación.</div>
+                  <div class="content-text">Constitución identifica derecho a participar en decisiones que incidan en la gestión ambiental, con responsabilidades y transparencia recíproca.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=5634](https://www.youtube.com/watch?v=jAonYziS3DI&start=5634)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:33:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Desarrollo práctico de la participación ciudadana y herramientas comunicativas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Procesos incluyen antecedentes, observaciones en clasificación del proyecto, plan de participación, consulta formal y audiencias públicas según el tipo de instrumento ambiental.</div>
+                  <div class="content-text">El acceso a la información debe garantizarse modernamente mediante entregas digitales, USB, correos o WhatsApp para facilitar lectura y aportes.</div>
+                  <div class="content-text">Existen limitaciones históricas de acceso por volumen de documentos; hoy la transparencia y formatos accesibles facilitan la participación efectiva.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=5901](https://www.youtube.com/watch?v=jAonYziS3DI&start=5901)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:38:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Estrategias para generar participación efectiva y evitar conflictos culturales o organizativos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso de medios adaptados a la comunidad (radio, folletos, teatro) según cobertura y preferencias locales para informar y convocar.</div>
+                  <div class="content-text">Mecanismos simples como buzones físicos o digitales para recibir quejas y propuestas, y diseñar talleres que respondan preguntas sobre empleo, riego y mitigación.</div>
+                  <div class="content-text">Importancia de comprometer alta dirección para asegurar cumplimiento de compromisos prometidos en procesos participativos.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=6004](https://www.youtube.com/watch?v=jAonYziS3DI&start=6004)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:40:04)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Relacionamiento social, vigilancia ciudadana y gestión de actores locales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Vigilancia ciudadana, compliance y seguimiento de compromisos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las poblaciones tienen derecho a controlar y supervisar medidas, acciones y compromisos adoptados por el titular minero, ejerciendo vigilancia sobre cumplimiento.</div>
+                  <div class="content-text">El concepto de compliance se refiere al cumplimiento estricto de acuerdos plasmados en planes de gestión social y ambiental.</div>
+                  <div class="content-text">Ante incumplimientos la autoridad puede intervenir y las comunidades pueden presentar quejas o denuncias que desencadenen fiscalización y sanciones.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=6674](https://www.youtube.com/watch?v=jAonYziS3DI&start=6674)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:51:14)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Identificación y gestión de actores de influencia y riesgo local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El diálogo continuo entre autoridades competentes, titulares mineros y poblaciones es esencial para mantener relacionamiento social y prevenir conflictos.</div>
+                  <div class="content-text">Identificar actores con influencia y recursos (alcaldes, líderes con acceso a maquinaria o transporte) es clave para evaluar riesgos y diseñar estrategias de mitigación.</div>
+                  <div class="content-text">Elaboración de matrices de riesgo social para priorizar atención a actores y escenarios que pueden movilizar a la población.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=6802](https://www.youtube.com/watch?v=jAonYziS3DI&start=6802)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:53:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Área de influencia, clasificación de poblaciones afectadas y monitoreo participativo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Área de influencia definida como espacio geográfico donde actividades mineras generan impactos ambientales y sociales que pueden afectar a poblaciones cercanas.</div>
+                  <div class="content-text">Poblaciones en área de influencia directa son las que sufrirían impactos inmediatos ante eventos como derrames o liberación de lodos y aguas.</div>
+                  <div class="content-text">Durante ejecución se requiere monitoreo participativo y oficinas de información comunitaria, con presencia del equipo social para identificar necesidades y emergencias con prontitud.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=6950](https://www.youtube.com/watch?v=jAonYziS3DI&start=6950)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:55:50)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Aspectos culturales, comunicación y convivencia en procesos minero-comunitarios</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Diversidad cultural, idioma y respeto en reuniones y negociaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La participación debe respetar diversidad cultural y no discriminación; el idioma (quechua u otros) es un factor sensible en reuniones y negociaciones.</div>
+                  <div class="content-text">Saber el idioma puede ser ventaja o desventaja: entender quechua permite comprender, pero si la comunidad percibe que el interlocutor domina el idioma puede cambiar la dinámica.</div>
+                  <div class="content-text">Es clave valorar la identidad cultural pero priorizar el contenido de negociación: beneficios concretos y condiciones ofrecidas por la empresa.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=5817](https://www.youtube.com/watch?v=jAonYziS3DI&start=5817)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:36:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Manejo de rivalidades locales y organización de talleres para evitar conflictos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existen rivalidades entre comunidades o dirigentes que pueden impedir el desarrollo armonioso de talleres; es necesario conocer relaciones locales antes de agrupar asistentes.</div>
+                  <div class="content-text">Si hay tensiones entre comunidades, conviene organizar talleres en paralelo o separarlos espacialmente para evitar confrontaciones y garantizar participación adecuada.</div>
+                  <div class="content-text">El equipo social debe mapear actores y relaciones internas para diseñar metodologías participativas seguras y efectivas.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=6520](https://www.youtube.com/watch?v=jAonYziS3DI&start=6520)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:48:40)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Comunicación pública, publicidad de planes y modernización de canales de atención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Publicidad y difusión son vitales, especialmente en etapas de cierre donde abundan afiches y materiales informativos; en otras etapas suele ser escasa.</div>
+                  <div class="content-text">Modernizar canales de recepción de observaciones (buzones digitales, WhatsApp autorizados) mejora accesibilidad y facilita la respuesta a la población joven que usa tecnología.</div>
+                  <div class="content-text">Mantener oficina de información en la comunidad y personal cercano facilita la detección de emergencias, necesidades y proyectos para generar impacto social positivo.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7133](https://www.youtube.com/watch?v=jAonYziS3DI&start=7133)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:53)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Concepto de desarrollo y perspectivas personales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Definición de desarrollo según experiencias individuales y acumuladas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cada persona proyecta y entiende el desarrollo a partir de experiencias, información acumulada y teorías consultadas en el tiempo.</div>
+                  <div class="content-text">El desarrollo implica formular una visión propia sobre el futuro y cómo implementarla desde la posición que cada uno ocupa.</div>
+                  <div class="content-text">Reconocimiento de la multiplicidad de enfoques teóricos y la necesidad de una interpretación personal aplicable a la práctica.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7221](https://www.youtube.com/watch?v=jAonYziS3DI&start=7221)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Desarrollo como generación de oportunidades y ampliación de libertades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Citación de Martí Acem: el desarrollo entendido como la generación de oportunidades para la población.</div>
+                  <div class="content-text">Enfoque en ampliar libertades concretas que permitan a la persona decidir sobre su vida y proyectos personales.</div>
+                  <div class="content-text">Relación entre oportunidades y la capacidad de elegir educación, salud y lugar de residencia sin imposiciones externas.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7278](https://www.youtube.com/watch?v=jAonYziS3DI&start=7278)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Objetivo de la empresa minera en su área de influencia para mejorar calidad de vida</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La empresa minera debe apuntar a mejorar sostenidamente la calidad de vida de las personas en su zona de influencia.</div>
+                  <div class="content-text">Importancia de acciones no puntuales sino sostenidas para que los pobladores cuenten con recursos para educación y salud.</div>
+                  <div class="content-text">Meta de permitir a la población elegir dónde y cómo recibir servicios, evitando soluciones impuestas por el sistema.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7323](https://www.youtube.com/watch?v=jAonYziS3DI&start=7323)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:03)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Recursos económicos, sectores y enfoques necesarios para el desarrollo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Papel de los recursos económicos en posibilitar el desarrollo sostenible</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sin recursos económicos no es factible aspirar a generar desarrollo en la comunidad.</div>
+                  <div class="content-text">El sector minero puede generar recursos que de otro modo serían escasos en la zona.</div>
+                  <div class="content-text">Carencia de recursos conduce a beneficios insuficientes para comuneros y población local.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7412](https://www.youtube.com/watch?v=jAonYziS3DI&start=7412)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Ventajas del sector privado para proponer y ejecutar proyectos de desarrollo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El sector privado suele tener mayor facilidad para generar proyectos e ideas que influyan positivamente en la zona.</div>
+                  <div class="content-text">Oportunidad para que empresas impulsen iniciativas que aporten a la visión de desarrollo local.</div>
+                  <div class="content-text">Necesidad de reflexionar sobre el enfoque propio y cómo cada actor puede contribuir desde su posición.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7452](https://www.youtube.com/watch?v=jAonYziS3DI&start=7452)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Consideración de múltiples dimensiones del desarrollo más allá de lo tradicional</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En teoría clásica se considera social, económico y ambiental como factores de desarrollo.</div>
+                  <div class="content-text">Pregunta sobre si estos tres factores son suficientes o si conviene añadir otros elementos para una visión integral.</div>
+                  <div class="content-text">Invitación a debatir y ampliar el marco conceptual del desarrollo sostenible según necesidades locales.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7515](https://www.youtube.com/watch?v=jAonYziS3DI&start=7515)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:15)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Dimensiones adicionales imprescindibles: ética y política</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Inclusión del aspecto ético para transparencia y confianza</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Propuesta de añadir la ética como dimensión clave para alcanzar transparencia en la gestión.</div>
+                  <div class="content-text">Observación de que la ética debería darse por descontada, aunque en la práctica suele faltar.</div>
+                  <div class="content-text">La ética profesional en cargos públicos y privados es un factor determinante en el éxito de proyectos.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7579](https://www.youtube.com/watch?v=jAonYziS3DI&start=7579)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Influencia del actor político y la voluntad de autoridades en proyectos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El rol del gobierno local, regional y central influye en la posibilidad de implementar cambios y proyectos.</div>
+                  <div class="content-text">Ejemplo práctico: resistencia política a comprar insumos locales impidió inicialmente una solución que beneficiaría a productores.</div>
+                  <div class="content-text">La decisión política y la voluntad de las autoridades pueden ser la palanca que permite o bloquea proyectos sostenibles.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7620](https://www.youtube.com/watch?v=jAonYziS3DI&start=7620)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Interacción entre ética, política y actores locales para generar espacios de desarrollo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Combinación de voluntad política y ética en funcionarios clave facilita la creación de oportunidades.</div>
+                  <div class="content-text">Relevancia de involucrar a autoridades y actores locales para que decisiones públicas apoyen iniciativas privadas.</div>
+                  <div class="content-text">Necesidad de sumar otros elementos y actores en discusiones posteriores sobre desarrollo sostenible.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7780](https://www.youtube.com/watch?v=jAonYziS3DI&start=7780)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:40)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Propuestas prácticas y experiencias sobre minería informal y formalización</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Preocupación por expansión de la minería ilegal y el volumen comercializado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Observación de que la comercialización de minerales ilegales ha alcanzado niveles comparables a la formalidad legal.</div>
+                  <div class="content-text">Pregunta sobre las probabilidades y estrategias para contrarrestar la minería ilegal y su importante participación económica.</div>
+                  <div class="content-text">Reconocimiento de la presencia de bandas criminales y la complejidad del problema para el Estado.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7885](https://www.youtube.com/watch?v=jAonYziS3DI&start=7885)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:25)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Comprensión del ciclo del minero informal y su relación con intermediarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El minero artesanal extrae material con técnicas rudimentarias y no prioriza leyes bajas, busca entrar a la veta y vender.</div>
+                  <div class="content-text">El minero necesita vender a intermediarios que a menudo son poco confiables y suelen explotar al productor.</div>
+                  <div class="content-text">Propuesta de identificar compradores formales que garanticen pago justo y continuidad en la comercialización.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=7946](https://www.youtube.com/watch?v=jAonYziS3DI&start=7946)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:26)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Estrategia de integración: empresas formales comprando material de mineros artesanales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sugerencia de que el Estado y empresas mineras formales compren el oro de mineros artesanales para integrarlos a la cadena formal.</div>
+                  <div class="content-text">Beneficios esperados: formalización del minero, pago inmediato y justo, reducción de robos y explotación por intermediarios.</div>
+                  <div class="content-text">Experiencias previas con Minera Caravelí en Pat mostraron que esa práctica redujo conflictos y funcionó sin problemas.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=8018](https://www.youtube.com/watch?v=jAonYziS3DI&start=8018)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:13:38)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Seguridad, actores locales y voluntad institucional para combatir minería ilegal</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Papel de la ronda campesina y colaboración en seguridad local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La ronda campesina posee conocimiento local sobre rutas de escape y almacenamiento del material robado.</div>
+                  <div class="content-text">Se plantea su incorporación en estrategias de seguridad como actor clave y experto en vigilancia.</div>
+                  <div class="content-text">A pesar de su capacidad, su colaboración con fuerzas policiales y autoridades ha sido vista como inviable por falta de voluntad.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=8112](https://www.youtube.com/watch?v=jAonYziS3DI&start=8112)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:15:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Necesidades básicas para una estrategia efectiva: seguridad, precio justo y acceso al mercado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Combinación de seguridad en la transacción, garantía de precio justo y accesibilidad al comprador formal es esencial.</div>
+                  <div class="content-text">Si la empresa formal ofrece comprar el material de bajo contenido, se reduce la necesidad del minero de vender a intermediarios.</div>
+                  <div class="content-text">Estas condiciones podrían formalizar la producción artesanal y disminuir la minería ilegal si existe voluntad institucional.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=8178](https://www.youtube.com/watch?v=jAonYziS3DI&start=8178)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:16:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title">Insistencia en la voluntad política y la posibilidad real de solución</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Argumento final: solucionar parte del problema no es extremadamente complejo, pero falta voluntad de los responsables.</div>
+                  <div class="content-text">Reiteración de que la voluntad institucional y política es la pieza que falta para implementar las soluciones discutidas.</div>
+                  <div class="content-text">Se concluye que con decisiones adecuadas se puede avanzar en contrarrestar la minería ilegal y promover la formalización.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=8211](https://www.youtube.com/watch?v=jAonYziS3DI&start=8211)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:16:51)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="20">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">20</span>
+              <span class="section-title">Cierre de la sesión y continuidad de la discusión en próximas clases</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.1</span>
+                  <span class="subsection-title">Mensaje de cierre, agradecimientos y convocatoria a la siguiente clase</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se agradece la participación y se cierra la reunión de hoy con la invitación a la próxima clase el día viernes.</div>
+                  <div class="content-text">Intervenciones finales de despedida y agradecimientos entre participantes y el moderador.</div>
+                  <div class="content-text">Indicación implícita de que los temas tratados continuarán en las siguientes sesiones académicas.</div>
+                  <a href="[https://www.youtube.com/watch?v=jAonYziS3DI&start=8230](https://www.youtube.com/watch?v=jAonYziS3DI&start=8230)" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:17:10)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 10: MEDIO AMBIENTE Y NORMATIVA RELACIONADA A LA MINERÍA - 2dA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

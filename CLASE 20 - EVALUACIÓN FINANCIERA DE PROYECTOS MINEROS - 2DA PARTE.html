@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Inicio y presentación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Bienvenida y objetivos de la sesión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Apertura de la sesión número 20 del Diplomado en Gestión Minera con presentación del equipo docente y canales de consulta vía chat y correo</div>
+                  <div class="content-text">Objetivos centrados en el dominio de modelos financieros análisis de sensibilidad e introducción a la simulación Monte Carlo y escenarios</div>
+                  <div class="content-text">Enfoque metodológico aplicado estrictamente al sector minero con recordatorio de disponibilidad de materiales y grabaciones previas</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=193" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:03:13)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Concepto y propósito de los modelos financieros</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Definición y objetivo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Modelos financieros como representaciones numéricas que determinan el comportamiento temporal del proyecto y evalúan impactos de gestión</div>
+                  <div class="content-text">Inclusión de proyecciones de producción precios y costos para la estimación de flujos de caja y métricas críticas como VAN y TIR</div>
+                  <div class="content-text">Aplicación en proyectos operativos de seguridad adquisición de equipos y modelos específicos para minería superficial y plantas de beneficio</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=275" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:04:35)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Componentes básicos del modelo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estructura de CAPEX que abarca inversiones iniciales en flota pesada infraestructura de planta chancado molienda y costos de construcción</div>
+                  <div class="content-text">Definición de OPEX mediante costos operativos recurrentes en energía mantenimiento insumos mano de obra y gastos administrativos</div>
+                  <div class="content-text">Proyección de ingresos basada en la ley del mineral recuperación metalúrgica precios de mercado y el balance metalúrgico para determinar precios equivalentes</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=349" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:05:49)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Importancia del flujo de caja y roles profesionales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Flujo de caja y responsabilidades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Modelado de entradas y salidas de efectivo a lo largo de la vida útil para garantizar la viabilidad y sostenibilidad financiera del proyecto</div>
+                  <div class="content-text">Recomendación de equipos multidisciplinarios con economistas para proyecciones de tendencias e ingenieros para la gestión técnica y escalas productivas</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=499" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:08:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Componentes analíticos en la evaluación de proyectos mineros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso de indicadores clásicos de rentabilidad VAN y TIR como KPIs fundamentales para la toma de decisiones de inversión estratégica</div>
+                  <div class="content-text">Ejecución de análisis de sensibilidad y riesgo cualitativo cuantitativo para abordar variables técnicas operativas ambientales y sociales</div>
+                  <div class="content-text">Integración de modelos evaluativos de activos planes de cierre de mina y provisiones para obligaciones ambientales futuras</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=692" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:11:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Propósitos y beneficios del análisis de sensibilidad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">¿Por qué realizar análisis de sensibilidad?</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Medición del impacto de variaciones en el retorno de inversión para priorizar proyectos y evaluar tolerancias dentro de un portafolio</div>
+                  <div class="content-text">Identificación de variables críticas como el precio del metal y costos energéticos para optimizar recursos y dirigir esfuerzos de monitoreo</div>
+                  <div class="content-text">Mejora de la toma de decisiones mediante la visualización de escenarios optimistas pesimistas y realistas integrando riesgos potenciales</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=858" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:14:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Seguimiento y periodicidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Revisiones frecuentes cada 3 a 12 meses en fases iniciales según el nivel de riesgo con reportes periódicos y registros de inventarios</div>
+                  <div class="content-text">Designación de coordinadores responsables para el control semestral o anual y la actualización constante de los supuestos del modelo</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=898" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:14:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Variables críticas en proyectos mineros</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Factores geológicos y de recurso</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Influencia directa de la ley del mineral en la rentabilidad y el cumplimiento de contratos operativos a largo plazo</div>
+                  <div class="content-text">Definición del horizonte operativo mediante el volumen de reservas explotables y la calidad o pureza de la composición mineral</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1132" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:18:52)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Factores técnicos y de explotación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Selección del método de explotación según la geometría del yacimiento condicionando la cantidad de perforadoras palas y camiones requeridos</div>
+                  <div class="content-text">Impacto del costo de transporte e infraestructura logística en el OPEX dependiendo de la proximidad a plantas y vías férreas</div>
+                  <div class="content-text">Consideraciones geotécnicas y de esterilidad que afectan directamente la seguridad y los costos de movilización de tierras</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1227" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Costos operativos y tecnología</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sensibilidad a regímenes laborales y variaciones salariales junto al costo de formación derivado de la rotación de personal</div>
+                  <div class="content-text">Dependencia del precio de energía y combustible sumado a la disponibilidad de suministros de proveedores nacionales o internacionales</div>
+                  <div class="content-text">Adopción de tecnologías de Industria 4.0 automatización y mantenimiento predictivo para la optimización de costes y reducción de fallas</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1321" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:22:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.4</span>
+                  <span class="subsection-title">Factores económicos y sociales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Monitoreo de fluctuaciones internacionales en precios de metales y tipos de cambio que alteran los ingresos proyectados</div>
+                  <div class="content-text">Evaluación de cambios regulatorios en impuestos regalías y leyes ambientales que condicionan la viabilidad del financiamiento</div>
+                  <div class="content-text">Gestión del impacto social derechos de comunidades y cumplimiento normativo frente a la minería informal y formalización</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1435" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:23:55)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Naturaleza de la sensibilidad y sensibilidad a cambios</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Comportamiento ante variaciones pequeñas y grandes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Necesidad de control estricto en sistemas de alta sensibilidad ante cambios pequeños en variables de entrada críticas</div>
+                  <div class="content-text">Evaluación de alternativas rígidas o soluciones menos sensibles frente a variaciones de gran magnitud según la capacidad financiera</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1562" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:26:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Enfoque práctico para gestión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Priorización de áreas de intervención en mantenimiento inventarios y contratos para evitar la pérdida de continuidad operativa</div>
+                  <div class="content-text">Mitigación de riesgos de desestabilización que generen retrasos o penalizaciones contractuales por cambios no controlados</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1618" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:26:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Ejemplo didáctico: decisión de tamaño de complejo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Planteamiento del problema y alternativas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Empresa evalúa tres tamaños de complejo (pequeño, mediano, grande) según demanda (fuerte o débil)</div>
+                  <div class="content-text">Tabla de resultados con beneficios según estado de la demanda y cálculos de valor esperado</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1669" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Método del valor esperado y árbol de decisión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cálculo del valor esperado para cada alternativa usando probabilidades</div>
+                  <div class="content-text">Interpretación según probabilidades optimistas o pesimistas y cambio de alternativa óptima según P(demanda fuerte)</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=1895" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:31:35)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Cambio de probabilidades y sensibilidad de la decisión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Inversión de probabilidades modifica el VE y puede cambiar la recomendación</div>
+                  <div class="content-text">Ejemplo: escenario pesimista favorece opción pequeña</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=2047" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:34:07)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Método gráfico de análisis de sensibilidad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Formulación y representación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Representar probabilidad P de estado favorable y 1−P de estado adverso</div>
+                  <div class="content-text">Trazado de curvas de VE en función de P; intersecciones indican regiones óptimas</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=2191" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:36:31)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Interpretación de tipos de proyectos según curvas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Proyectos tipo 1: estables y poco sensibles</div>
+                  <div class="content-text">Proyectos tipo 2: requieren inversión inicial y crecimiento posterior</div>
+                  <div class="content-text">Proyectos tipo 3: grandes inversiones con periodo negativo largo; necesidad de financiamiento y tolerancia al tiempo</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=2304" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:38:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Cálculo de puntos de cambio</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Solución de igualdades entre funciones para obtener umbrales de P</div>
+                  <div class="content-text">Determina qué alternativa domina según probabilidad estimada</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=2462" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:02)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Análisis cuantitativo de sensibilidad y umbrales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Evaluación de cuánto debe variar una variable para mantener la óptima</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplo: umbrales mínimos de ganancia requeridos para justificar alternativas riesgosas</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=2703" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Robustez de la solución y conclusiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Aunque una alternativa puede variar, puede permanecer como mejor opción si probabilidades y magnitudes la favorecen</div>
+                  <div class="content-text">La sensibilidad determina necesidad de seguimiento y condiciones para la ejecución</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=2914" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:48:34)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Evolución de escenarios y toma de decisiones</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Elementos a evaluar antes de decidir</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Evaluación de variables operativas y estratégicas como el precio del mineral volumen productivo costo factores ambientales sociales y geológicos</div>
+                  <div class="content-text">Integración de dimensiones técnicas para cálculo de equipos económica para financiamiento VAN TIR y ambiental para mitigación y cumplimiento legal</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=3474" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:57:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Aplicaciones prácticas en gestión minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Activación inmediata de protocolos de seguridad planes de contingencia e inventarios críticos frente a situaciones de emergencia o plazos operativos límite</div>
+                  <div class="content-text">Evaluación de proyectos de expansión mediante un análisis profundo de la capacidad técnica y el monitoreo continuo de las variables económicas y geológicas</div>
+                  <div class="content-text">Ejecución de ajustes estratégicos basados en la evolución real de los riesgos detectados para garantizar la continuidad operativa y la seguridad en la mina</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=3481" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:58:01)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Escenarios: optimista, pesimista y realista</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Definición y usos de escenarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Escenario optimista basado en condiciones ideales de máxima producción con leyes de mineral altas y precios de mercado en auge para maximizar el VAN</div>
+                  <div class="content-text">Aprovechamiento de economías de escala en el escenario favorable para diluir costos fijos y reducir drásticamente el costo unitario por tonelada procesada</div>
+                  <div class="content-text">Escenario pesimista enfocado en la detección temprana de riesgos como fallas técnicas imprevistas caída de la demanda internacional o reducción de la ley</div>
+                  <div class="content-text">Diseño de planes de contingencia productiva mediante multimetallicidad y diversificación para mitigar los impactos financieros del escenario adverso</div>
+                  <div class="content-text">Escenario realista fundamentado en proyecciones históricas y tendencias probables que sirve como base para el presupuesto anual y la planificación táctica</div>
+                  <div class="content-text">Integración de tiempos operativos reales como la logística de inventarios y ciclos de mantenimiento para asegurar la viabilidad técnica del plan maestro</div>
+                  <div class="content-text">Uso de los tres escenarios para establecer rangos de tolerancia financiera y definir los límites de exposición al riesgo del portafolio de inversión</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=3639" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:00:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Aplicaciones prácticas de escenarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso en planificación estratégica y operativa: definir inventarios, tiempos de conteo y recursos necesarios; preparar contingencias productivas (multimetallicidad)</div>
+                  <div class="content-text">Ejemplos de preguntas de escenario en clase: impacto de variaciones de precio del cobre ±10/20%, aumento del costo de combustible, cambios regulatorios y beneficios estatales</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=4016" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:06:56)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Producción, personal y contratos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Volumen productivo y su impacto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso del volumen para optimizar la sincronía operativa pudiendo reducir costos unitarios entre el 30 y 50 por ciento mediante economías de escala</div>
+                  <div class="content-text">Mitigación de riesgos de penalizaciones contractuales y pérdida de clientes derivados de incumplimientos en los niveles de entrega pactados</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=3607" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:00:07)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Ejercicios de aula sobre precio, costos y regulaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dinámica con participantes para evaluar respuestas ante cambios: precio del cobre, combustible/energía, y nueva ley ambiental</div>
+                  <div class="content-text">Respuestas indican que disminución de precios reduce rentabilidad; subida de precios puede aumentar costos de insumos si se compra después</div>
+                  <div class="content-text">Ejemplo hipotético: impuesto o cargo del 8% por daños tendría mayor efecto en minería formal; incentivos estatales (5% condicionado a obras) promoverían formalización</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=4101" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:08:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Gestión de personal y regímenes laborales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Control de la rotación en regímenes 14-7 o 30-10 para evitar el incremento en costos de capacitación y asegurar la eficiencia operativa continua</div>
+                  <div class="content-text">Soporte organizacional mediante programas de salud recreación y estabilidad emocional para garantizar el rendimiento del capital humano</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=5015" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:23:35)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Introducción a Monte Carlo y simulación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Fundamentos y pasos del método Monte Carlo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Simulación basada en variables aleatorias y modelos estadísticos de Gauss o Poisson para gestionar la incertidumbre mediante datos históricos y software</div>
+                  <div class="content-text">Identificación del experimento y definición de hipótesis de distribución para construir funciones de probabilidad acumulada aplicables al modelo minero</div>
+                  <div class="content-text">Generación de números aleatorios mediante transformación inversa para ejecutar repeticiones masivas del experimento y obtener resultados probabilísticos</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=5309" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:28:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Software y alternativas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Uso de herramientas especializadas como Crystal Ball y @Risk integradas en Excel junto a validaciones de bondad de ajuste como chi-cuadrado</div>
+                  <div class="content-text">Aplicación de Solver para optimización de recursos con restricciones operativas permitiendo maximizar objetivos como el VAN bajo condiciones de continuidad</div>
+                  <div class="content-text">Combinación de técnicas gráficas para análisis exploratorio con simulaciones de Monte Carlo para establecer intervalos de certeza a largo plazo</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=7097" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:17)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Caso práctico Monte Carlo: ejemplo numérico</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Datos del proyecto y estructura del modelo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estructura con producción de un millón de toneladas anuales e integración de parámetros de reservas leyes recuperación concentrado y costos de tratamiento</div>
+                  <div class="content-text">Flujo de caja que incluye CAPEX inicial ingresos por metal costos productivos gastos administrativos amortización impuestos y reinversión obligatoria</div>
+                  <div class="content-text">Simulación de distribuciones de variables críticas para capturar la incertidumbre financiera y generar intervalos de certeza en horizontes de cinco años</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=5571" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:32:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Resultados de la simulación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejecución con Crystal Ball mediante repeticiones aleatorias para obtener estadísticos de media mediana desviación estándar varianza y valores extremos del VAN</div>
+                  <div class="content-text">Interpretación de la media del VAN positiva como indicador de atractivo del proyecto considerando los rangos que muestran probabilidades de resultados negativos</div>
+                  <div class="content-text">Ajuste de distribuciones y cálculo del índice de fiabilidad beta para estimar con precisión la probabilidad de éxito y el grado de confianza del modelo</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=5798" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:36:38)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Índice de fiabilidad y probabilidad de éxito</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cálculo del índice Beta mediante la esperanza el valor crítico y la desviación estándar para determinar la viabilidad matemática de la inversión</div>
+                  <div class="content-text">Conversión a probabilidad de éxito con resultados cercanos al 98.27 por ciento de obtener un VAN positivo bajo los supuestos técnicos del caso</div>
+                  <div class="content-text">Aplicación práctica para establecer requerimientos de mitigación de riesgo vinculados directamente al seguimiento del TIR y los controles operativos</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=6215" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:43:35)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Modelado operativo y simulador de costos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Cálculo de equipos y costos unitarios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dimensionamiento de flota basado en diámetro densidad y producción diaria ejemplificado en el caso Las Bambas con nueve perforadoras ocho palas y cuarenta camiones</div>
+                  <div class="content-text">Estimación del CAPEX mina y costos de planta abarcando procesos de flotación chancado molienda relaves suministro de agua y subestaciones eléctricas</div>
+                  <div class="content-text">Integración de totales de inversión y planta para consolidar el presupuesto inicial necesario para el despliegue de la infraestructura operativa</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=6741" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:52:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Integración a flujo descontado y modelado de bloques</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejecución del balance metalúrgico para hallar el precio equivalente y generar las entradas al flujo de caja descontado en un horizonte de veinte años</div>
+                  <div class="content-text">Obtención de KPIs finales y envolvente económica mediante matrices de leyes aplicando el método de bloques de Lerchs-Grossmann para la decisión técnica</div>
+                  <div class="content-text">Decisión de inversión fundamentada en la combinación de simulaciones y métricas de VAN y TIR con el respaldo de pruebas de sensibilidad adicionales</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=6974" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:56:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Herramientas prácticas en Excel: Solver y complementos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Uso de Solver para optimización y restricciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Integración de Solver para resolver problemas de optimización maximizando objetivos de producción VAN o utilidades bajo condiciones de continuidad</div>
+                  <div class="content-text">Configuración del complemento en Excel mediante la definición de variables de decisión funciones objetivo y restricciones de capacidad de equipos o límites de inversión</div>
+                  <div class="content-text">Aplicación en modelos financieros y operativos para obtener resultados interpretables ante restricciones de balances operacionales y plazos del proyecto</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=7200" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Complemento y flujo de trabajo combinado con simulación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Combinación de análisis de sensibilidad gráfico para exploración inicial con Solver para soluciones determinísticas y Monte Carlo para gestionar la incertidumbre profunda</div>
+                  <div class="content-text">Generación de intervalos de certeza para evaluar la continuidad de proyectos a largo plazo mediante el uso simultáneo de simulaciones y optimización de recursos</div>
+                  <div class="content-text">Priorización del método gráfico en proyectos con plazos definidos reservando Monte Carlo para análisis que exijan mayor profundidad y disponibilidad de recursos</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=7204" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:04)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Conclusiones finales y recomendaciones</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Puntos clave para la gestión minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Integrar análisis de escenarios, sensibilidad y Monte Carlo para una visión robusta de riesgos y oportunidades</div>
+                  <div class="content-text">Mantener monitoreo constante de precios internacionales, costos energéticos, disponibilidad de personal y estado de equipos</div>
+                  <div class="content-text">Diseñar planes de contingencia productiva y diversificación metalúrgica para mitigar choques de mercado</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=7040" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Herramientas y próximos pasos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Recomendación de usar simuladores en Excel y software especializado (Crystal Ball, @Risk, SPS, Minitab) según alcance del proyecto</div>
+                  <div class="content-text">Continuar con la próxima sesión sobre simulación Monte Carlo aplicada y practicar con modelos y datos reales; suscribirse al canal y revisar material complementario</div>
+                  <div class="content-text">Envío de la grabación de la clase y contactos de coordinación académica y atención a diplomados</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=7074" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Mensajes finales y agradecimientos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Revisión final de los contenidos expuestos y resolución de dudas técnicas antes de la clausura de la sesión número veinte del diplomado</div>
+                  <div class="content-text">Agradecimientos entre el docente y los participantes con invitación abierta a revisar el material complementario disponible en la plataforma</div>
+                  <div class="content-text">Finalización formal del encuentro con recordatorio de los canales de atención administrativa para la gestión de diplomas y consultas generales</div>
+                  <a href="https://www.youtube.com/watch?v=kBWpWM6HzEE&start=7401" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:21)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 20: EVALUACIÓN FINANCIERA DE PROYECTOS MINEROS - 2DA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

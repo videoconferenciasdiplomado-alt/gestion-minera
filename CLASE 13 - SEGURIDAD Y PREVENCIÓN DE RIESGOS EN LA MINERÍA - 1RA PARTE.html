@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Importancia del Día del Minero y presentación del tema</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Reconocimiento del Día del Minero y motivo de reflexión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El ponente recuerda que es el Día del Minero y señala que mucha gente desconoce la fecha, por lo que invita a reconocer la labor del sector y reflexionar sobre su importancia.</div>
+                  <div class="content-text">Se enfatiza que la actividad minera es sumamente importante para el país por su abundante riqueza mineral y su aporte al producto interno bruto y exportaciones.</div>
+                  <div class="content-text">Se plantea el orgullo de ser minero y la necesidad de que la sociedad valore el trabajo y las condiciones del personal minero, especialmente en fechas con mayor riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=990" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Presentación del diplomado y enfoque de la sesión en gestión ambiental y seguridad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona que la sesión forma parte del Diplomado de Arte y Especialización en Gestión Ambiental para el Sector Minero Industrial y que el enfoque incluirá fundamentos de gestión ambiental vinculados a seguridad.</div>
+                  <div class="content-text">Se anuncia que habrá un breve repaso de láminas pendientes de la reunión anterior antes de abordar el tema principal de seguridad y salud ocupacional.</div>
+                  <div class="content-text">Se indica que las láminas contienen información relevante publicada por instituciones sobre amenazas a la minería formal, y que se compartirá material y experiencias prácticas.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1002" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:42)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Condiciones laborales y riesgos personales del trabajador minero</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se describe la rutina y sacrificio de quienes trabajan en mina, señalando ausencias prolongadas de la familia, guardias largas y la necesidad de comprensión familiar.</div>
+                  <div class="content-text">Se enumeran riesgos laborales directos como gaseamiento, mala ventilación, derrumbes y falta de experiencia de algunos trabajadores, subrayando que la actividad exige alta concentración.</div>
+                  <div class="content-text">Se advierte que diciembre es un mes con mayor índice de accidentes por distracciones por festividades y por guardias que permanecen en faena durante Navidad y Año Nuevo.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1067" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:47)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Evolución de las amenazas a la minería formal y contexto de inseguridad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Informe sobre amenazas: terrorismo, conflictos sociales y crimen organizado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se cita información de un informe de noviembre de 2024 que analiza la evolución de amenazas a la minería formal y su impacto en estabilidad y desarrollo.</div>
+                  <div class="content-text">Se señala la transición histórica desde el terrorismo en los años 80 y 90 hacia conflictos sociales y crimen organizado en el siglo XXI, afectando operaciones y comunidades.</div>
+                  <div class="content-text">Se indica que la combinación de violencia, ilegalidad y extorsión pone en riesgo tanto a empresas mineras como a poblaciones cercanas y a la actividad económica nacional.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1298" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:21:38)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Minería ilegal, redes criminales y debilidad del Estado en zonas rurales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se describe cómo la minería ilegal genera una economía ilícita millonaria fuera del control estatal y compite de forma desleal con la minería formal.</div>
+                  <div class="content-text">Se detallan las prácticas del crimen organizado: extorsión, robo de minerales, invasión de concesiones y establecimiento de redes criminales que vulneran operaciones.</div>
+                  <div class="content-text">Se explica la limitada presencia del Estado en áreas rurales mineras y la dependencia de empresas de seguridad privada y un contingente policial reducido para la defensa.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1464" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:24:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Ejemplos y límites de respuesta frente al crimen organizado y tácticas innovadoras</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se señalan los límites en las respuestas estatales y la necesidad de identificar actores y diseñar estrategias innovadoras fuera del protocolo tradicional.</div>
+                  <div class="content-text">Se expone un ejemplo internacional (fábrica en Panamá) donde se autorizó una medida extrema para salvar al personal, ilustrando la importancia de decisiones rápidas y no convencionales.</div>
+                  <div class="content-text">Se plantea la necesidad de esquemas adicionales a los protocolos establecidos para reducir riesgos y proteger al personal y las instalaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1657" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:37)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Experiencias prácticas de seguridad ante invasiones y conflicto social</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Caso en Pataz: bloqueo de vías, negociaciones y alternativa local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se relata que en Pataz hubo bloqueos de vías y paralización por 30 días, con piquetes y puente bloqueado que impedían la circulación y el transporte de mineral.</div>
+                  <div class="content-text">Se explica la alternativa planteada de contratar vigilantes locales propuestos por líderes de la Ronda Campesina, aprovechando su respeto y conocimiento del territorio.</div>
+                  <div class="content-text">Se detalla que la contratación permitió escoltar convoyes en camionetas, sin armas, y evitar confrontaciones directas por la autoridad moral de las rondas sobre la población local.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1768" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:29:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Ventajas de contratar personal local y uso de capital social para protección</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La ventaja principal fue que los vigilantes locales, exmiembros de Rondas, impedían agresiones gracias a su reconocimiento comunitario y posibilitaban la identificación de agresores para denuncias.</div>
+                  <div class="content-text">Se destaca que esta estrategia no es común en las empresas, pero permitió "salir de la caja", pensar distinto y mantener la operación sin poner en riesgo al personal.</div>
+                  <div class="content-text">Se subraya que en determinadas zonas la autoridad efectiva no es la policía sino las rondas campesinas, y que integrar actores locales puede aumentar la seguridad operativa.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1839" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Reflexiones sobre pensar fuera de los protocolos tradicionales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se enfatiza la necesidad de diseñar estrategias adaptadas al contexto local y no depender exclusivamente de esquemas estandarizados de seguridad.</div>
+                  <div class="content-text">Se advierte que la respuesta frente a invasiones multitudinarias puede requerir decisiones descentralizadas y facultades de acción rápida en campo.</div>
+                  <div class="content-text">Se recomienda incluir a actores comunitarios respetados en los arreglos de seguridad cuando sea pertinente y legalmente posible.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1670" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:27:50)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Cierre: aplicaciones prácticas, consulta y seguimiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Invitación a consultas y participación de asistentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El ponente abre la posibilidad de consultas sobre el tema mostrado y solicita la colaboración de asistentes que hayan trabajado en mina para aportar experiencias.</div>
+                  <div class="content-text">Se registra la presencia de varios participantes y se constata que pocos habían estado en mina, invitando a quienes sí tengan experiencia a colaborar en la exposición.</div>
+                  <div class="content-text">Se anuncia la continuidad de la presentación con láminas y material adicional que fue guardado de la sesión anterior para completar la clase.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1983" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:33:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Resumen de objetivos de la sesión y próximos pasos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se reitera que el propósito de la sesión es ver fundamentos de gestión ambiental vinculados a seguridad y que se dará paso a contenidos técnicos y prácticos.</div>
+                  <div class="content-text">Se informa que se mostrarán láminas cortas y ejemplos reales que complementan la formación del diplomado para fortalecer la capacidad de los participantes.</div>
+                  <div class="content-text">Se finaliza con saludos a los mineros presentes y con la intención de continuar con el desarrollo del temario y la interacción entre expositor y asistentes.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=1241" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:41)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Componentes de la gestión de seguridad y salud ocupacional en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Contenido del curso: gestión, riesgos, capacitación, emergencias y normativa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se presenta el contenido previsto: gestión de seguridad y salud ocupacional, identificación de riesgos operacionales y controles críticos, capacitación, simulacros y respuesta ante emergencias, normativa y fiscalización ambiental.</div>
+                  <div class="content-text">Se enfatiza que la minería subterránea, a tajo abierto y las distintas escalas de operación exponen a múltiples riesgos que requieren legislación y medidas protectoras.</div>
+                  <div class="content-text">Se apunta que las clases buscan proteger la integridad de los asistentes, promover la cultura de seguridad y preparar al personal para minimizar riesgos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2163" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:36:03)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Organización y roles en seguridad ocupacional y patrimonial</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se distingue entre seguridad y salud ocupacional (protección del trabajador, salud) y seguridad patrimonial (protección contra robos, hurtos y amenazas externas), indicando que son áreas separadas con funciones específicas.</div>
+                  <div class="content-text">Se explica que la estructura organizativa suele incluir gerentes o superintendentes de seguridad y salud ocupacional, responsables de planificación y ejecución de medidas preventivas.</div>
+                  <div class="content-text">Se aclara que el personal especializado en seguridad y salud es escaso y altamente cotizado, por lo que grandes obras y empresas contratan gerencia dedicada a estos asuntos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2271" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:37:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Inspecciones, auditorías y simulacros como herramientas preventivas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se recomienda realizar inspecciones periódicas y auditorías internas para identificar situaciones críticas potenciales y prepararse ante inspecciones de autoridades.</div>
+                  <div class="content-text">Se añade que la preparación ante emergencias incluye simulacros periódicos que pueden contemplar terremotos, invasiones, incidentes dentro de la mina y otros escenarios específicos.</div>
+                  <div class="content-text">Se subraya la necesidad de coordinación entre gerentes, jefes de área y equipos técnicos para anticiparse a riesgos y aplicar controles mitigantes.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2501" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:41)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Documentación, fiscalización y preparación para inspecciones</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Fiscalización inopinada y necesidad de documentación al día</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se alerta que el tema de seguridad es fiscalizable y que las entidades estatales pueden realizar monitoreos inopinados, por lo que la empresa debe mantener la documentación actualizada.</div>
+                  <div class="content-text">Se sugiere que las inspecciones pueden llegar en cualquier momento y que estar "al día" implica contar con registros, protocolos y evidencia de cumplimiento de normativas.</div>
+                  <div class="content-text">Se enfatiza la realización de auditorías internas periódicas para prepararse y corregir desviaciones antes de una supervisión externa.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2381" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:39:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Preparación y personal requerido según tamaño y tipo de mina</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se señala que la dimensión del equipo de seguridad varía según el tamaño de la mina, pero siempre debe existir un gerente o superintendente responsable de seguridad y salud ocupacional.</div>
+                  <div class="content-text">Se indica que este personal debe estar capacitado en seguridad y salud y que la carencia de especialistas es una limitación en el sector.</div>
+                  <div class="content-text">Se menciona que obras grandes, como el aeropuerto de Chinchero, cuentan con gerentes dedicados a estas funciones por la complejidad y exigencia normativa.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2409" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:40:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Diferenciación entre seguridad ocupacional y patrimonial ante inspecciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se reitera la distinción entre el área que vela por la salud y seguridad del trabajador y la que atiende la seguridad patrimonial relativa a robos, intrusiones y manejo de personal externo.</div>
+                  <div class="content-text">Se advierte que no deben confundirse funciones ni responsabilidades y que cada área requiere protocolos y métricas específicas para su fiscalización.</div>
+                  <div class="content-text">Se recomienda coordinar ambas áreas para asegurar la protección integral de la operación ante auditorías o visitas de autoridades.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2590" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:43:10)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Preparación ante emergencias y rehabilitación del personal</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Planificación de respuesta y ejercicio de simulacros frecuentes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se plantea la inclusión de la preparación ante emergencias como componente esencial del sistema de gestión, que incluye simulacros y procedimientos concretos.</div>
+                  <div class="content-text">Los simulacros deben contemplar distintos escenarios: sismos, invasiones, incidentes subterráneos y otros riesgos relevantes a la operación específica.</div>
+                  <div class="content-text">La periodicidad de ejercicios y su alcance deben permitir la reacción coordinada de todos los equipos y la mejora continua de los protocolos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2468" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:08)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Rehabilitación y atención post-accidente de trabajadores y contratistas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona la rehabilitación del personal como parte de la preparación ante emergencias, garantizando atención médica, seguimiento y medidas de recuperación.</div>
+                  <div class="content-text">Se requiere que el plan contemple recursos, personal y procedimientos para la estabilización, evacuación y cuidado posterior de los afectados.</div>
+                  <div class="content-text">Se deben asegurar pólizas, cobertura y coordinación con servicios de salud externos cuando sea necesario para garantizar la atención adecuada.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2473" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Identificación de controles críticos y su monitoreo constante</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se subraya la identificación de riesgos operacionales y la definición de controles críticos que deben aplicarse y verificarse continuamente.</div>
+                  <div class="content-text">Los controles críticos incluyen medidas técnicas, administrativas y de comportamiento que evitan que los riesgos se materialicen en incidentes graves.</div>
+                  <div class="content-text">El monitoreo y la actualización de controles forman parte del ciclo de mejora y requieren asignación de presupuesto y responsabilidades claras.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2277" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:37:57)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Cultura de seguridad, prácticas de campo y comportamientos de riesgo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Observaciones sobre conductas inseguras y necesidad de cultura de seguridad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se relata el caso de un funcionario que movió un letrero de peligro para una foto, ejemplificando la falta de cultura de seguridad y la necesidad de difusión y concienciación.</div>
+                  <div class="content-text">Se recuerda que la cultura de seguridad se desarrolla con el tiempo, mediante la experiencia y la formación continua en procedimientos correctos.</div>
+                  <div class="content-text">Se exige que el personal de seguridad actúe con autoridad para corregir comportamientos inseguros cuando ocurren, protegiendo tanto a la persona como al conjunto del equipo.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2986" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:49:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Políticas de consumo y control de sustancias: alcohol cero en faena</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se establece la política de cero alcohol en las operaciones mineras y el uso de alcoholímetros en garita de ingreso como control estricto.</div>
+                  <div class="content-text">Se advierte que la detección de alcohol en el ingreso suele implicar el despido inmediato o sanciones severas, mostrando la tolerancia cero frente a consumo que comprometa la seguridad.</div>
+                  <div class="content-text">Se reconoce que mantener estos controles es parte de la gestión de salud ocupacional para prevenir accidentes y proteger la integridad del equipo humano.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2728" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Salud ocupacional en campamentos: alimentación, enfermedades y prevención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se aporta la observación de que trabajadores que comen fuera del campamento suelen presentar problemas gastrointestinales, lo que indica riesgos por consumo en lugares no controlados.</div>
+                  <div class="content-text">Se recomienda que los trabajadores utilicen los servicios de alimentación del campamento o adopten prácticas preventivas para evitar enfermedades que afecten la operación.</div>
+                  <div class="content-text">Se vincula la salud ocupacional con medidas prácticas y estadísticas del área de salud, que permiten identificar problemas recurrentes y proponer medidas correctivas.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2674" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:44:34)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Riesgos operacionales concretos, gestión integral y ejemplos técnicos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Definición y procedimiento de gestión de riesgos en minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se define la gestión de riesgos como el procedimiento que, una vez caracterizado el riesgo, aplica medidas adecuadas para reducir y mitigar riesgos buscando los resultados esperados.</div>
+                  <div class="content-text">Se menciona la importancia de caracterizar el riesgo, aplicar controles, monitorear su eficacia y ajustar medidas en un ciclo de mejora continua.</div>
+                  <div class="content-text">Se destaca la necesidad de integrar conocimientos técnicos, sociales y operativos para que la gestión de riesgos sea efectiva y preventiva.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3124" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:52:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Caso técnico de riesgo geológico y medidas de contención con gaviones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se describe un caso en Pataxi donde la mina estaba en la base de un risco fracturado y cohesionado por caliza, lo que al mojarse por lluvias podía provocar desprendimientos y riesgo de embalse aguas abajo.</div>
+                  <div class="content-text">La empresa, con estudios de INGEMMET (mencionado como INGEMIL en el texto), implementó un enrocado con gaviones de unos 8 metros para contener bloques de roca y evitar que el material llegara al río y arrasara poblaciones.</div>
+                  <div class="content-text">Se concluye que la visión del gerente de mina y la implementación técnica preventiva evitaron daños humanos mayores y permitieron acuerdos con las comunidades por daños materiales controlados.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3150" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:52:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Enfoque integral: participación de geólogos, ingenieros y redes comunitarias</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La gestión de riesgos debe incluir no solo al jefe de seguridad y salud, sino también geólogos, ingenieros de minas y equipos de relaciones comunitarias para abordar impactos técnicos y sociales.</div>
+                  <div class="content-text">Se indica que la coordinación interdepartamental permitió evaluar afectaciones, comunicarlas y llegar a acuerdos con poblaciones afectadas por daños derivados del evento geológico.</div>
+                  <div class="content-text">Se remarca que la planificación de medidas preventivas y correctivas requiere una visión amplia que considere tanto la protección de personas como la mitigación de impactos a terceros.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3363" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:56:03)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Marco normativo, políticas internas y cultura de seguridad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Normativa aplicable y decretos supremos relevantes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se mencionan normas específicas: Decreto Supremo 024-2016 (Reglamento de Seguridad y Salud Ocupacional), modificatorias como Decreto Supremo 023-2017 y Decreto Supremo 024-2023 del Ministerio de Energía y Minas.</div>
+                  <div class="content-text">Se cita la Ley N° 29.783 del 2011 (Ley de Seguridad y Salud en el Trabajo) y sus modificatorias como marco legal que busca proteger al trabajador en actividades de alto riesgo.</div>
+                  <div class="content-text">Se insiste en que existe abundante legislación destinada a minimizar eventos de alto potencial y salvaguardar la vida y bienestar del capital humano.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3537" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:58:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Políticas empresariales, objetivos y ciclo de mejora continua</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se explica que un sistema de gestión de seguridad y salud en el trabajo consta de elementos interrelacionados que establecen políticas y objetivos en seguridad, con mecanismos y acciones definidos.</div>
+                  <div class="content-text">Se propone aplicar el ciclo planear-hacer-verificar-actuar para la mejora continua, citando la referencia del criterio supremo 005 de 2012 como línea de gestión.</div>
+                  <div class="content-text">Se alienta a revisar las políticas de seguridad publicadas por las empresas para verificar si incorporan objetivos y acciones claras en materia de seguridad y salud ocupacional.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3422" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:57:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Control de acceso, seguros de trabajos de alto riesgo y excepciones para autoridades</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se indica que todo trabajador o visitante que ingresa a mina debe contar con seguro SCPR (Seguro de Trabajos de Alto Riesgo) y pasar por las charlas de seguridad previas al ingreso.</div>
+                  <div class="content-text">Se aclara que la regla de acceso y obligatoriedad del SCPR aplica a todos, incluyendo autoridades y congresistas, salvo excepciones normadas para autoridades fiscalizadoras que deben ejercer protocolos de investigación.</div>
+                  <div class="content-text">En el caso de autoridades fiscalizadoras que ingresan por investigación, se les acompaña y restringe a zonas sin riesgo o se les provee protección y supervisión del personal de seguridad.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=2808" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:46:48)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Accidente en Antamina por falla de sistema de advertencia</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Descripción del accidente y circunstancias que lo rodearon</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Un superintendente realizó una supervisión inopinada acompañado de un ayudante que conducía la camioneta en zonas de equipo pesado, exponiéndolos a riesgo por ingreso sin permisos.</div>
+                  <div class="content-text">La camioneta fue aplastada por una unidad en retroceso debido a que el detector de acercamiento del equipo pesado no funcionaba correctamente.</div>
+                  <div class="content-text">La investigación determinó que la causa no fue mal manejo, sino la falta de un sistema de advertencia en buen estado que provocó la muerte de dos ocupantes.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3602" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:00:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Importancia de permisos, tiempos y protocolos en inspecciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">No se debe ingresar a zonas de trabajo sin los permisos y medidas de control correspondientes, sin importar el rango jerárquico del personal solicitante.</div>
+                  <div class="content-text">Las operaciones mineras se rigen por tiempos específicos y demorar o acelerar sin control puede causar accidentes en cuestión de segundos.</div>
+                  <div class="content-text">El ejemplo evidencia que intentar "pasar rápido" o sin seguir protocolos es peligroso y distinto de lo que aparenta desde fuera.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3702" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:01:42)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Aplicación de la negativa al trabajo por riesgo evidente</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Existe el derecho del trabajador a negarse a realizar labores de alto riesgo si detecta condiciones inseguras, ejemplo: lluvia, truenos y presencia de unidades operando.</div>
+                  <div class="content-text">La negativa al trabajo puede generar fricciones con superiores, pero está contemplada y debe basarse en la evaluación del riesgo presente.</div>
+                  <div class="content-text">En las inducciones se informa sobre este derecho, aunque su aplicación práctica es limitada; el caso se presenta como real y ejemplar.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3770" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:02:50)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Beneficios y estructura del sistema de gestión de seguridad y salud ocupacional</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Marco normativo y guía básica del sistema</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona el Decreto Supremo 050-2013 y su Anexo 3 como guía básica para implementar el sistema de gestión de seguridad y salud en el trabajo.</div>
+                  <div class="content-text">El sistema garantiza cumplimiento legal, establece normas y procedimientos escritos que las empresas deben seguir.</div>
+                  <div class="content-text">La documentación del sistema es requisito para supervisiones y fiscalizaciones por parte de autoridades competentes.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3872" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:04:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Beneficios para la empresa y los trabajadores al implementar el sistema</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Garantiza el cumplimiento de requisitos legales y mejora la coordinación entre áreas, reduciendo costos directos e indirectos por accidentes.</div>
+                  <div class="content-text">Reduce ausentismo laboral al disminuir lesiones y días perdidos, mejora estadísticas y facilita acceso a tasas preferenciales de seguros.</div>
+                  <div class="content-text">Incrementa la moral, motivación y retención del personal mediante un ambiente más seguro y mayor calidad de imagen en el mercado.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3897" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:04:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Mejora de relaciones laborales y formación de equipos preocupados por la seguridad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La implementación requiere coordinación entre áreas como legal, mina y relaciones comunitarias para análisis conjunto de riesgos.</div>
+                  <div class="content-text">La gestión promueve la formación de equipos comprometidos con la seguridad y la salud de la gente en todas las áreas.</div>
+                  <div class="content-text">Las auditorías internas y recorridos de inspección fortalecen la percepción y cultura de riesgo dentro de la organización.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=3923" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:05:23)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Procedimientos, análisis de riesgos y requisitos de capacitación en minería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Procedimientos estándar escritos (PETS/PEDS) y su uso práctico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los procedimientos escritos para trabajos seguros incluyen listas de verificación diarias para vehículos y equipos, revisando llantas, combustible, aceite y sistemas de ventilación.</div>
+                  <div class="content-text">Al encender un vehículo se realiza un check list formal; estos procedimientos sirven para documentar y prevenir situaciones peligrosas.</div>
+                  <div class="content-text">Los procedimientos deben adaptarse a actividades rutinarias y no rutinarias mediante análisis de riesgos y controles específicos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=5162" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:26:02)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">HIPERCE: investigación de peligros, evaluación de riesgos y controles</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">HIPERCE implica identificar peligros, evaluar el nivel de riesgo y aplicar controles concretos, como realizar un desquinche para remover material peligroso.</div>
+                  <div class="content-text">No basta identificar el peligro; es obligatorio implementar la medida de control que elimine o reduzca el riesgo para el equipo.</div>
+                  <div class="content-text">Recomendación de revisar capítulos clave para cualquier mina, ya que son aplicables en distintos contextos y operaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=5230" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:27:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Programas de capacitación, inducción y requisitos para trabajadores nuevos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Titulares y contratistas deben desarrollar programas anuales de capacitación, con inducción obligatoria para trabajadores nuevos y capacitación teórico-práctica en el área.</div>
+                  <div class="content-text">Las capacitaciones incluyen múltiples temas (prevención de accidentes, gases, desprendimiento de rocas, higiene, equipo de protección) que se actualizan cada año.</div>
+                  <div class="content-text">Se enfatiza la obligatoriedad de la inducción y el código de conducta que los trabajadores deben firmar, con sanciones por incumplimiento en casos reales.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=5924" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:38:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Liderazgo, compromiso de la alta gerencia y responsabilidades del titular minero</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Rol de la alta gerencia en la implementación del sistema</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El liderazgo debe nacer desde la alta gerencia, que debe asignar recursos y priorizar la seguridad a la par de la producción.</div>
+                  <div class="content-text">La falta de alineación de la gerencia dificulta la implementación de controles y se refleja negativamente en las estadísticas de la empresa.</div>
+                  <div class="content-text">La gerencia no solo contrata profesionales especializados, sino que busca resultados y vocación por integrar la seguridad de forma transversal.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=5316" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:28:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Obligaciones legales del titular respecto a contratistas y documentación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El titular debe contar con el acta de aprobación del programa anual y remitirla a la autoridad correspondiente antes del 21 de diciembre de cada año.</div>
+                  <div class="content-text">La política y el programa aplican tanto al titular como a las empresas contratistas bajo su dirección; la responsabilidad legal es del contratante.</div>
+                  <div class="content-text">La documentación del Comité de Seguridad y Salud (actas, quórum, firmas) debe estar disponible para inspecciones y fiscalizaciones.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=5552" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:32:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Composición y requisitos para el gerente de seguridad y comité</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El gerente de seguridad debe ser un profesional con experiencia acreditada y capacidad de liderazgo, con no menos de 5 años en minería y 3 años en seguridad y salud.</div>
+                  <div class="content-text">Se requieren especializaciones de al menos 240 horas en seguridad y salud ocupacional para el personal responsable.</div>
+                  <div class="content-text">El Comité de Seguridad y Salud debe constituirse en unidades mineras con 20 o más trabajadores y aprobar reglamentos y actas periódicamente.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=5875" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:37:55)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Identificación de riesgos, controles y monitoreos en ambiente laboral</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Jerarquía de controles y uso del equipo de protección personal (EPP/EDP)</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El uso del EDP es la última medida de control; primero se deben implementar controles para eliminar o reducir riesgos antes de depender de EPP.</div>
+                  <div class="content-text">En zonas de tránsito vehicular se deben diseñar barreras, rutas peatonales y controles que minimicen contacto directo entre personas y unidades de transporte.</div>
+                  <div class="content-text">Los procedimientos incluyen restricciones operacionales y criterios para evaluar la aptitud del personal antes de iniciar tareas.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=6300" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:45:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">IPERC y salidas de campo para identificar peligros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El IPERC (identificación y evaluación de riesgos) descrito en el anexo 8 obliga al titular a identificar y evaluar riesgos permanentemente con participación de trabajadores.</div>
+                  <div class="content-text">Salidas de campo periódicas con equipo multidisciplinario permiten identificar riesgos en planta, producción o áreas específicas como fundición.</div>
+                  <div class="content-text">Trabajo en equipo y participación activa fomentan la cultura de protección y permiten implementar medidas preventivas eficaces.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=6382" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:46:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Formatos y contenidos para procedimientos escritos de trabajo seguro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los formatos deben incluir evaluación del personal, herramientas, equipos de protección, procedimientos, restricciones y control de actividades.</div>
+                  <div class="content-text">Ejemplos de contenidos: triángulos y conos de seguridad en vehículos, señales acústicas específicas para adelante y retroceso, restricciones de combustible o estado del conductor.</div>
+                  <div class="content-text">Los formatos ayudan a documentar condiciones (sueño del conductor, restricciones) y a decidir acciones como cambiar conductor o posponer la salida.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=6460" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:47:40)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Monitoreos de agentes, salud ocupacional y exámenes médicos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Monitoreo de agentes físicos, químicos, biológicos y psicosociales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se realizarán monitoreos periódicos de agentes físicos, químicos, biológicos, ergonómicos y psicosociales para identificar riesgos y preparar respuestas.</div>
+                  <div class="content-text">Las sustancias peligrosas deben contar con hojas de datos (MSDS/HSDM) que describan la sustancia, medidas de emergencia y contraindicaciones médicas.</div>
+                  <div class="content-text">También se monitoriza la ergonomía y factores psicosociales que afectan la capacidad de decisión y seguridad del trabajador en situaciones de estrés o conflicto.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=6628" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:50:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Exámenes preocupacionales, periódicos y de retiro obligatorios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Todos los trabajadores deben someterse a exámenes preocupacionales antes de ingresar: audición, visión, evaluación psicológica, odontológica y cardiopulmonar según el puesto.</div>
+                  <div class="content-text">Exámenes médicos anuales permiten detectar efectos laborales acumulativos; el examen de retiro es obligatorio antes de finalizar relación laboral.</div>
+                  <div class="content-text">Los resultados son gestionados por el área de seguridad y salud ocupacional para recomendaciones sobre aptitud y medidas de control personal.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=6970" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:56:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Vigilancia de condiciones psicosociales y atención a cambios conductuales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es importante detectar cambios en el comportamiento del trabajador (depresión, distracción) que puedan aumentar el riesgo de accidentes.</div>
+                  <div class="content-text">Ejemplo práctico: trabajador afectado por duelo fue retirado de su máquina para evitar potencial accidente y se gestionó su salida.</div>
+                  <div class="content-text">La vigilancia psicosocial complementa monitoreos químicos y físicos y requiere intervención para proteger la seguridad colectiva.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=6724" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:52:04)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Señalización, código de conducta y control de actividades en zonas de riesgo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Clasificación de señales y reglas de tránsito interno</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se revisan señales de advertencia, prohibitivas e informativas aplicables en las instalaciones mineras para prevenir conductas de riesgo.</div>
+                  <div class="content-text">Señales prohibitivas incluyen prohibido fumar, prohibido usar celular o conducir motocicletas en áreas específicas.</div>
+                  <div class="content-text">El conocimiento de señales y reglas es evaluado en exámenes de manejo y forma parte de las normas internas de seguridad vial.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7116" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Código de conducta, sanciones y ejemplos de aplicación real</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El código de conducta se firma tras la inducción y especifica normas de convivencia dentro y fuera del campamento, con sanciones por incumplimiento.</div>
+                  <div class="content-text">Ejemplo real: trabajador despedido temporalmente por una relación sentimental con una persona de la comunidad, demostrando la aplicación de políticas.</div>
+                  <div class="content-text">Es importante leer y respetar el código pues no es un documento meramente formal; su incumplimiento tiene consecuencias laborales.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=5977" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:39:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Control de usos de equipos y autorizaciones para operar maquinaria</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Solo el personal autorizado debe operar equipos específicos; enseñar a otros o manejar máquinas sin autorización conlleva sanciones.</div>
+                  <div class="content-text">Casos con contratistas muestran que la falta de autorización puede llevar a suspensión temporal del trabajo del operario.</div>
+                  <div class="content-text">La asignación de equipos y su uso responsable forman parte de las medidas de control operativo y de prevención de incidentes.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=6236" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:43:56)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Requisitos y comunicación obligatoria en trabajos de alto riesgo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Necesidad de procedimiento técnico y PTA para trabajos críticos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El titular de la actividad minera debe contar con un Procedimiento de Trabajo Autorizado (PTA) para actividades consideradas críticas y de alto riesgo.</div>
+                  <div class="content-text">El PTA funciona como procedimiento estándar que detalla prácticas, autorizaciones y requisitos específicos para cada tarea de riesgo elevado.</div>
+                  <div class="content-text">La existencia del PTA permite estandarizar controles y responsabilidades antes de ejecutar actividades peligrosas dentro de la operación.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7246" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Sistema de comunicaciones obligatorio entre áreas de la operación minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es obligatorio disponer de un sistema de comunicación entre las diferentes áreas de la operación para coordinar trabajos y emergencias.</div>
+                  <div class="content-text">Se especifica el uso habitual de radios por la falta de cobertura celular y la sonoridad propia de la mina que dificulta otros medios.</div>
+                  <div class="content-text">Debe existir un listado permanente y actualizado de usuarios del sistema de comunicaciones situado en un lugar visible y accesible.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7253" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Importancia de la radio para ubicación y respuesta</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La radio es indispensable y de uso obligatorio para conocer la ubicación del personal en la operación minera.</div>
+                  <div class="content-text">Fallos en la comunicación o en el funcionamiento de equipos pueden contribuir a accidentes, como se menciona en casos previos.</div>
+                  <div class="content-text">Mantener equipos operativos y personal formado en su uso es parte esencial del control operacional.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7282" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:22)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Inspecciones, auditorías y controles periódicos de seguridad operacional</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Inspecciones diarias para identificar zonas y condiciones de riesgo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se debe identificar diariamente las zonas y condiciones que puedan ocasionar riesgo a los trabajadores dentro del área de trabajo.</div>
+                  <div class="content-text">La identificación diaria incluye observación de condiciones cambiantes, presencia de equipos y señalización de peligros inmediatos.</div>
+                  <div class="content-text">Estas inspecciones son la primera línea preventiva antes de iniciar actividades y deben registrarse para seguimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7326" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Inspecciones semanales en bodegas, talleres y polvorines</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las inspecciones semanales se centran en bodegas, talleres y polvorines, donde se almacenan detonantes y materiales peligrosos.</div>
+                  <div class="content-text">Revisiones incluyen condiciones de almacenamiento, control de accesos y medidas específicas para explosivos y sustancias peligrosas.</div>
+                  <div class="content-text">La periodicidad semanal busca detectar deterioros o incumplimientos que puedan generar incidentes mayores.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7378" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:58)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title">Inspecciones mensuales en equipos y sistemas críticos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Inspecciones mensuales abarcan escaleras portátiles, cables de izaje, sistemas de alarma, sistemas contra incendios y sistemas de bombeo.</div>
+                  <div class="content-text">Verificación de operatividad de elementos que influyen directamente en la seguridad de maniobras y evacuaciones.</div>
+                  <div class="content-text">Registros mensuales permiten programar mantenimientos y reemplazos preventivos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7404" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.4</span>
+                  <span class="subsection-title">Inspecciones trimestrales y auditorías de alta gerencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Inspecciones trimestrales revisan herramientas manuales usadas por el personal y se realizan inspecciones internas por la alta gerencia.</div>
+                  <div class="content-text">Estas revisiones buscan detección de riesgos sistémicos y cumplimiento de políticas corporativas.</div>
+                  <div class="content-text">Los articulados normativos mencionados (artículos 137 y 130) describen obligaciones y alcances de dichas inspecciones.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7419" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:39)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="20">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">20</span>
+              <span class="section-title">Plan de preparación y respuesta de emergencia y primeros auxilios</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.1</span>
+                  <span class="subsection-title">Protocolos de respuesta y capacitación de brigadas de emergencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El plan considera protocolos de respuesta a eventos con mayor probabilidad de ocurrencia en la unidad minera y su área de influencia.</div>
+                  <div class="content-text">Debe informar y capacitar a las brigadas de emergencia en procedimientos de actuación para incendios, derrumbes y otros incidentes.</div>
+                  <div class="content-text">Se requiere definir roles, rutas de evacuación alternativas y puntos de encuentro para garantizar la evacuación segura.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7434" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.2</span>
+                  <span class="subsection-title">Rutas de evacuación, verificación y alternativas ante bloqueos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Es obligatorio contar con tres o cuatro rutas de evacuación verificadas y mantenidas para evitar sorpresas en emergencias.</div>
+                  <div class="content-text">Las rutas deben revisarse periódicamente para identificar posibles bloqueos por caída de rocas o derrumbes.</div>
+                  <div class="content-text">Exigir alternativas de salida garantiza continuidad de la respuesta ante diversos escenarios que afecten el campamento.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7446" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.3</span>
+                  <span class="subsection-title">Atención médica, botiquines y ambulancia operativa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Debe contarse con asistencia médica, botiquines, ambulancia operativa y personal instruido en primeros auxilios dentro de la empresa.</div>
+                  <div class="content-text">Los trabajadores médicos realizan capacitaciones por áreas sobre RCP (Reanimación Cardio-Pulmonar) y maniobras para desobstrucción de vías respiratorias.</div>
+                  <div class="content-text">Existencia de brigadas de apoyo no médicas, capacitadas para asistir en urgencias hasta la llegada de personal sanitario profesional.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7490" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">20.4</span>
+                  <span class="subsection-title">Capacitación en RCP y maniobras de desobstrucción</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se enfatiza la importancia del RCP y de maniobras como la Heimlich (mencionada como maniobra para desobstrucción) para atender atragantamientos.</div>
+                  <div class="content-text">Estas prácticas se realizan con formación teórica y práctica, al menos una vez al año según se indica.</div>
+                  <div class="content-text">La formación periódica asegura que trabajadores no sanitarios puedan actuar correctamente en situaciones críticas.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7507" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:07)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="21">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">21</span>
+              <span class="section-title">Investigación de incidentes y reporte estadístico mensual por autoridad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.1</span>
+                  <span class="subsection-title">Secuencia de acciones tras un incidente: respuesta e investigación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tras cualquier incidente existe una secuencia de acciones: respuesta inicial, comunicación, evaluación potencial y aviso a la autoridad cuando proceda.</div>
+                  <div class="content-text">Se realiza una investigación del incidente, elaboración de un informe y seguimiento para determinar medidas correctivas.</div>
+                  <div class="content-text">El objetivo de la investigación no es sancionar, sino identificar causas raíz y prevenir recurrencias mediante acciones específicas.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7583" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:23)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.2</span>
+                  <span class="subsection-title">Ejemplo práctico de investigación y seguimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se expone el caso de un trabajador que se golpeó un dedo: se investigó la magnitud del daño, la derivación médica y la contabilización de horas perdidas.</div>
+                  <div class="content-text">Tras el incidente se elaboró un informe y se realizó seguimiento hasta determinar medidas y consecuencias laborales.</div>
+                  <div class="content-text">La supervisión del área es responsable de investigar para encontrar causas raíz y proponer medidas preventivas.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7625" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:05)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">21.3</span>
+                  <span class="subsection-title">Reportes estadísticos mensuales por la Dirección General de Minería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La Dirección General de Minería presenta cuadros estadísticos sobre incidentes peligrosos, accidentes leves, accidentes incapacitantes y enfermedades ocupacionales.</div>
+                  <div class="content-text">Estos reportes deben presentarse dentro de los últimos diez días de cada mes y sirven como referencia para autoridades y empresas.</div>
+                  <div class="content-text">Se muestra un formato de referencia que las empresas pueden utilizar para sus reportes y análisis estadísticos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7701" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:21)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="22">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">22</span>
+              <span class="section-title">Bienestar, transporte, vivienda y servicios sociales para trabajadores mineros</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.1</span>
+                  <span class="subsection-title">Transporte gratuito hacia el centro poblado más cercano</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El titular de la actividad minera debe transportar gratuitamente al personal desde y hacia el centro poblado más cercano.</div>
+                  <div class="content-text">No está permitido abandonar al trabajador en la garita o dejarlo sin condiciones mínimas de traslado al finalizar la jornada.</div>
+                  <div class="content-text">Proveer transporte adecuado forma parte de las obligaciones de la empresa en materia de bienestar laboral.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7740" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.2</span>
+                  <span class="subsection-title">Condiciones de vivienda para trabajadores en zonas alejadas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La normativa exige que trabajadores en zonas alejadas tengan espacios para descansar, aunque las construcciones sean reducidas.</div>
+                  <div class="content-text">Históricamente compañías con larga presencia ofrecían viviendas, colegios y servicios dentro de campamentos, aunque esto es menos frecuente hoy.</div>
+                  <div class="content-text">La empresa define las condiciones de las viviendas múltiples en el centro de trabajo, respetando los mínimos normativos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7779" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.3</span>
+                  <span class="subsection-title">Servicios comunitarios y recreación en campamentos históricos y actuales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Empresas tradicionales ofrecían bancos, comisaría, supermercados, colegios, canchas y centros recreativos dentro de campamentos mineros.</div>
+                  <div class="content-text">La recreación es exigida por ley en ciertos casos (mineras con más de 200 trabajadores) y se espera espacio para deporte y actividades sociales.</div>
+                  <div class="content-text">Espacios de recreación, salas de esparcimiento y canchas ayudan a mantener la salud mental de trabajadores en regímenes de permanencia prolongada.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=7827" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">22.4</span>
+                  <span class="subsection-title">Asistencia social y rol del asistente social en la empresa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En minas con más de 100 trabajadores debe existir asistencia social que facilite apoyo al trabajador en situaciones familiares o personales.</div>
+                  <div class="content-text">El asistente social intercede ante gerencia y recursos humanos para gestionar permisos, pasajes u otras facilidades cuando sean necesarios.</div>
+                  <div class="content-text">La cercanía y confianza del trabajador con el asistente social contribuye a la fidelización y al bienestar general de la plantilla.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8072" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:14:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="23">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">23</span>
+              <span class="section-title">Riesgos operacionales, gestión de riesgos críticos y actividades de alto riesgo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.1</span>
+                  <span class="subsection-title">Objetivos y alcance de la gestión de riesgos críticos en la operación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La gestión de riesgos críticos articula actividades destinadas a prevenir accidentes laborales en cumplimiento de la legislación aplicable.</div>
+                  <div class="content-text">Involucra a todo el personal que opera en las instalaciones: personal propio, contratistas, subcontratistas, fijo y móvil.</div>
+                  <div class="content-text">Debe abordarse mediante planificación, implementación, mapeo de procesos y consideración de intereses corporativos y externos.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8267" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:17:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.2</span>
+                  <span class="subsection-title">Definición de riesgo y trabajo de riesgo con ejemplos prácticos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Riesgo se define como la probabilidad de que ocurra un evento no deseado; trabajo de riesgo es toda actividad con factores que puedan causar daño físico.</div>
+                  <div class="content-text">Ejemplos: trabajo en altura, bloqueo de energía, espacios confinados, manejo de sustancias químicas y vehículos o equipos móviles.</div>
+                  <div class="content-text">Identificar y classificar trabajos de riesgo permite priorizar controles y medidas preventivas específicas para cada actividad.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8331" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:18:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.3</span>
+                  <span class="subsection-title">Actividades consideradas críticas por su historial en minería e industria</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Actividades críticas incluyen bloqueo de energía, trabajo en espacios confinados, trabajo en altura, cargas suspendidas y trabajo con sustancias químicas.</div>
+                  <div class="content-text">Estas actividades han sido causales recurrentes de accidentes graves en minería y por ello requieren controles reforzados.</div>
+                  <div class="content-text">Para cada actividad crítica se exige autorización específica, formación, exámenes médicos y procedimientos documentados.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8390" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:19:50)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.4</span>
+                  <span class="subsection-title">Control y supervisión en espacios confinados para evitar efectos en cadena</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En espacios confinados se exige vigilancia permanente (vigía) para supervisar condiciones, detección de gases y respuesta inmediata en caso de accidente.</div>
+                  <div class="content-text">La entrada a cisternas o tanques que contienen agua o combustible presenta riesgos elevados por atmósferas tóxicas o asfixiantes.</div>
+                  <div class="content-text">Las fallas en equipos de protección o la entrada de compañeros sin medidas pueden generar múltiples víctimas por desconocimiento del riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8493" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:21:33)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">23.5</span>
+                  <span class="subsection-title">Requisitos para trabajo en altura y bloqueo de energía con medidas técnicas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El trabajo en altura, desde más de 1,80 metros, se considera de alto riesgo y requiere autorización, exámenes médicos y entrenamiento especializado.</div>
+                  <div class="content-text">El bloqueo de energía (lockout/tagout) debe realizarse por personal especializado, con candados de colores, tarjetas de bloqueo y procedimientos claros.</div>
+                  <div class="content-text">Además, señalización, hojas SMS (seguridad, medio ambiente y salud) y fichas DMS con identificación de peligrosidad de sustancias son parte del control técnico.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8558" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:22:38)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="24">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">24</span>
+              <span class="section-title">Cierre de la clase y continuidad de la formación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">24.1</span>
+                  <span class="subsection-title">Conclusión de la sesión y anuncio de continuación en la siguiente clase</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se finaliza la lámina en la que se quedó y se anuncia la continuación del tema en la siguiente clase.</div>
+                  <div class="content-text">Se invita a consultas, se agradece la asistencia y se felicita a los participantes por su tiempo y participación.</div>
+                  <div class="content-text">Se recuerda el anuncio de feriados y la expectativa de retomar en la próxima sesión.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8626" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:23:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">24.2</span>
+                  <span class="subsection-title">Logística postclase: distribución de grabación y control de asistencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El docente comunicará en minutos la grabación de la clase por el grupo de WhatsApp para quienes deseen revisar el contenido.</div>
+                  <div class="content-text">También compartirá el enlace para la hoja de asistencia que los participantes deberán llenar.</div>
+                  <div class="content-text">Con esto se cierra formalmente la clase y se dispone la continuidad administrativa y formativa.</div>
+                  <a href="https://www.youtube.com/watch?v=y8NUI2sOomY&start=8714" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:25:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GESTIÓN MINERA".toUpperCase();
+      const TITULO_CLASE = "CLASE 13: SEGURIDAD Y PREVENCIÓN DE RIESGOS EN LA MINERÍA - 1RA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>
